@@ -1184,30 +1184,134 @@ fn shared_first_name_people(
     token: &str,
     exclude_a: i64,
     exclude_b: i64,
-) -> Result<Vec<(i64, String, String)>> {
-    if token.is_empty() {
-        return Ok(Vec::new());
-    }
+) -> Result<Vec<crate::engine::EntityCandidate>> {
     let mut st = db.sql().prepare(
         "SELECT id,name,type FROM entities
          WHERE type='person' COLLATE NOCASE
            AND (norm=?1 OR norm LIKE ?1 || ' %')",
     )?;
-    let rows = st.query_map([token], |r| {
-        Ok((
-            r.get::<_, i64>(0)?,
-            r.get::<_, String>(1)?,
-            r.get::<_, String>(2)?,
-        ))
-    })?;
-    let mut out = Vec::new();
-    for row in rows {
-        let (id, name, kind) = row?;
-        if id != exclude_a && id != exclude_b {
-            out.push((id, name, kind));
+    let mut out: Vec<crate::engine::EntityCandidate> = st
+        .query_map([token], |r| Ok(candidate(r.get(0)?, r.get(1)?, r.get(2)?)))?
+        .collect::<rusqlite::Result<_>>()?;
+    out.retain(|c| c.id != exclude_a && c.id != exclude_b);
+    Ok(out)
+}
+
+/// A rename candidate card (no description, no score).
+fn candidate(id: i64, name: String, kind: String) -> crate::engine::EntityCandidate {
+    crate::engine::EntityCandidate {
+        id,
+        name,
+        kind,
+        description: String::new(),
+        score: None,
+    }
+}
+
+/// `(name, type)` of one entity row.
+fn name_and_type(db: &Db, id: i64) -> Result<(String, String)> {
+    Ok(db
+        .sql()
+        .query_row("SELECT name,type FROM entities WHERE id=?1", [id], |r| {
+            Ok((r.get(0)?, r.get(1)?))
+        })?)
+}
+
+/// Mark every resolution of `norm` "ambiguous" with `candidates`, built only
+/// when one matches.
+fn mark_ambiguous(
+    resolutions: &mut [EntityResolution],
+    norm: &str,
+    candidates: impl FnOnce() -> Result<Vec<crate::engine::EntityCandidate>>,
+) -> Result<()> {
+    let mut hits = resolutions
+        .iter_mut()
+        .filter(|r| text::norm_name(&r.name) == norm)
+        .peekable();
+    if hits.peek().is_some() {
+        let candidates = candidates()?;
+        for r in hits {
+            r.candidates = candidates.clone();
+            r.status = "ambiguous".into();
         }
     }
-    Ok(out)
+    Ok(())
+}
+
+/// `(norm old, norm new, old id, new id)` of a rename pair this write
+/// resolved, or None when a name is unresolved or both land on one entity.
+fn rename_ids(
+    ids: &HashMap<String, i64>,
+    old_name: &str,
+    new_name: &str,
+) -> Option<(String, String, i64, i64)> {
+    let norm_old = text::norm_name(old_name);
+    let norm_new = text::norm_name(new_name);
+    if norm_old.is_empty() || norm_old == norm_new {
+        return None;
+    }
+    let old_id = *ids.get(&norm_old)?;
+    let new_id = *ids.get(&norm_new)?;
+    (old_id != new_id).then_some((norm_old, norm_new, old_id, new_id))
+}
+
+/// `((old name, old type), (new name, new type))` of a rename pair.
+type RenameEnds = ((String, String), (String, String));
+
+/// Both rename ends, or None after a hint when both are typed and the types
+/// differ.
+fn rename_ends(
+    db: &Db,
+    old_id: i64,
+    new_id: i64,
+    hints: &mut Vec<String>,
+) -> Result<Option<RenameEnds>> {
+    let (old_display, old_type) = name_and_type(db, old_id)?;
+    let (new_display, new_type) = name_and_type(db, new_id)?;
+    if !old_type.is_empty() && !new_type.is_empty() && old_type != new_type {
+        hints.push(format!(
+            "rename skipped: \"{old_display}\" ({old_type}) and \"{new_display}\" ({new_type}) have different types"
+        ));
+        return Ok(None);
+    }
+    Ok(Some(((old_display, old_type), (new_display, new_type))))
+}
+
+/// Several entities under `norm`: mark its resolutions ambiguous with all of
+/// them, hint, and return true (the rename merges nothing).
+fn rename_ambiguous(
+    db: &Db,
+    resolutions: &mut [EntityResolution],
+    norm: &str,
+    display: &str,
+    hints: &mut Vec<String>,
+) -> Result<bool> {
+    let named: Vec<i64> = {
+        let mut st = db.sql().prepare(
+            "SELECT DISTINCT x FROM (
+                 SELECT entity_id AS x FROM entity_aliases WHERE alias_norm=?1
+                 UNION SELECT id FROM entities WHERE norm=?1)",
+        )?;
+        let rows = st.query_map([norm], |r| r.get::<_, i64>(0))?;
+        rows.collect::<rusqlite::Result<_>>()?
+    };
+    if named.len() <= 1 {
+        return Ok(false);
+    }
+    mark_ambiguous(resolutions, norm, || {
+        named
+            .iter()
+            .map(|&id| {
+                let (name, kind) = name_and_type(db, id)?;
+                Ok(candidate(id, name, kind))
+            })
+            .collect()
+    })?;
+    hints.push(format!(
+        "rename not applied: \"{display}\" names {} entities; merge it explicitly with neocortex merge",
+        named.len()
+    ));
+    Ok(true)
 }
 
 /// One rename candidate `(old name, new name, is_bare_now)` as stated in a
@@ -1489,15 +1593,14 @@ fn rename_pairs_text(
     out
 }
 
-/// Structured rename pairs stated by the caller as relations with a rename
-/// predicate. The caller has already judged this is a rename, so only the
-/// explicit `negated` flag suppresses a pair; content hedges, questions and
-/// reversions do not (the guard list here is about WHICH entity, not whether
-/// it is a name). Direction: old-first predicates
-/// (`renamed to`, `now called`, ...) read source=old/target=new, new-first
-/// predicates (`formerly called`, `renamed from`, ...) read the reverse.
-fn rename_pairs_structured(relations: &[RelationIn]) -> Vec<RenameCandidate> {
-    let mut out: Vec<RenameCandidate> = Vec::new();
+/// Structured rename pairs `(old name, new name)` stated by the caller as
+/// relations with a rename predicate, each pair once in either order. The
+/// caller has already judged this is a rename, so only the explicit `negated`
+/// flag suppresses a pair; content hedges, questions and reversions do not.
+/// Direction: `renamed to` reads source=old/target=new, `renamed from` the
+/// reverse.
+fn rename_pairs_structured(relations: &[RelationIn]) -> Vec<(String, String)> {
+    let mut out: Vec<(String, String)> = Vec::new();
     let mut seen: HashSet<(String, String)> = HashSet::new();
     for r in relations {
         if r.negated == Some(true) {
@@ -1520,7 +1623,7 @@ fn rename_pairs_structured(relations: &[RelationIn]) -> Vec<RenameCandidate> {
         if seen.contains(&(key.1.clone(), key.0.clone())) {
             continue;
         }
-        out.push((old, new, false));
+        out.push((old, new));
     }
     out
 }
@@ -1542,55 +1645,21 @@ fn apply_rename_text_hint(
     hints: &mut Vec<String>,
     bare_now: bool,
 ) -> Result<()> {
-    let norm_old = text::norm_name(old_name);
-    let norm_new = text::norm_name(new_name);
-    if norm_old.is_empty() || norm_old == norm_new {
-        return Ok(());
-    }
-    let Some(old_id) = ids.get(&norm_old).copied() else {
+    let Some((norm_old, norm_new, old_id, new_id)) = rename_ids(ids, old_name, new_name) else {
         return Ok(());
     };
-    let Some(new_id) = ids.get(&norm_new).copied() else {
+    let Some(((old_display, old_type), (new_display, new_type))) =
+        rename_ends(db, old_id, new_id, hints)?
+    else {
         return Ok(());
     };
-    if old_id == new_id {
-        return Ok(());
-    }
-    let old_display: String =
-        db.sql()
-            .query_row("SELECT name FROM entities WHERE id=?1", [old_id], |r| {
-                r.get(0)
-            })?;
-    let new_display: String =
-        db.sql()
-            .query_row("SELECT name FROM entities WHERE id=?1", [new_id], |r| {
-                r.get(0)
-            })?;
-    let old_type: String =
-        db.sql()
-            .query_row("SELECT type FROM entities WHERE id=?1", [old_id], |r| {
-                r.get(0)
-            })?;
-    let new_type: String =
-        db.sql()
-            .query_row("SELECT type FROM entities WHERE id=?1", [new_id], |r| {
-                r.get(0)
-            })?;
-    if !old_type.is_empty() && !new_type.is_empty() && old_type != new_type {
-        hints.push(format!(
-            "rename skipped: \"{old_display}\" ({old_type}) and \"{new_display}\" ({new_type}) have different types"
-        ));
-        return Ok(());
-    }
     // A common-noun phrase or file name never joins two proper names
     // ("the branch", "the meeting", "README.md" merge nothing). The closed
     // list is a safety net only; the written-form check below is the guard.
-    if rename_is_generic(&old_display, &norm_old) || rename_is_generic(&new_display, &norm_new) {
-        let which = if rename_is_generic(&old_display, &norm_old) {
-            &old_display
-        } else {
-            &new_display
-        };
+    if let Some((which, _)) = [(&old_display, &norm_old), (&new_display, &norm_new)]
+        .into_iter()
+        .find(|(display, norm)| rename_is_generic(display, norm))
+    {
         hints.push(format!(
             "rename skipped: \"{which}\" is a generic noun or file name, not a proper name"
         ));
@@ -1601,14 +1670,10 @@ fn apply_rename_text_hint(
     // ("the repo", "is now deprecated"), even off the list. This blocks
     // "The repo was renamed to Helios" and "is now deprecated" while keeping
     // "The Zürich Hub project..." (capitalised/uncased) merging.
-    let written_old = name_written_generic(content, old_name);
-    let written_new = name_written_generic(content, new_name);
-    if written_old || written_new {
-        let which = if written_old {
-            &old_display
-        } else {
-            &new_display
-        };
+    if let Some((which, _)) = [(&old_display, old_name), (&new_display, new_name)]
+        .into_iter()
+        .find(|(_, name)| name_written_generic(content, name))
+    {
         hints.push(format!(
             "rename skipped: \"{which}\" is written as a common noun, not a proper name"
         ));
@@ -1618,175 +1683,53 @@ fn apply_rename_text_hint(
     // is capitalised/uncased in the text (a lowercase new name is already
     // caught above) and is typed the same as the old name. A state word
     // ("is now Deprecated") arrives untyped and returns candidates.
-    if bare_now {
-        let types_match = !old_type.is_empty()
-            && !new_type.is_empty()
-            && old_type.eq_ignore_ascii_case(&new_type);
-        if !types_match {
-            let positions: Vec<usize> = resolutions
-                .iter()
-                .enumerate()
-                .filter(|(_, r)| text::norm_name(&r.name) == norm_new)
-                .map(|(i, _)| i)
-                .collect();
-            for pos in positions {
-                resolutions[pos].candidates = vec![crate::engine::EntityCandidate {
-                    id: old_id,
-                    name: old_display.clone(),
-                    kind: old_type.clone(),
-                    description: String::new(),
-                    score: None,
-                }];
-                resolutions[pos].status = "ambiguous".into();
-            }
-            hints.push(format!(
-                "rename not applied: bare \"is now\" target \"{new_display}\" needs the same type as \"{old_display}\" (got \"{new_type}\" vs \"{old_type}\"); use a strong cue or merge it explicitly with neocortex merge"
-            ));
+    let types_match =
+        !old_type.is_empty() && !new_type.is_empty() && old_type.eq_ignore_ascii_case(&new_type);
+    if bare_now && !types_match {
+        mark_ambiguous(resolutions, &norm_new, || {
+            Ok(vec![candidate(
+                old_id,
+                old_display.clone(),
+                old_type.clone(),
+            )])
+        })?;
+        hints.push(format!(
+            "rename not applied: bare \"is now\" target \"{new_display}\" needs the same type as \"{old_display}\" (got \"{new_type}\" vs \"{old_type}\"); use a strong cue or merge it explicitly with neocortex merge"
+        ));
+        return Ok(());
+    }
+    // Several entities under the old or the new name: merge nothing, offer candidates.
+    for (norm, display) in [(&norm_old, &old_display), (&norm_new, &new_display)] {
+        if rename_ambiguous(db, resolutions, norm, display, hints)? {
             return Ok(());
         }
-    }
-    // Several entities under the old name: merge nothing, offer candidates.
-    let named: Vec<i64> = {
-        let mut st = db.sql().prepare(
-            "SELECT DISTINCT x FROM (
-                 SELECT entity_id AS x FROM entity_aliases WHERE alias_norm=?1
-                 UNION SELECT id FROM entities WHERE norm=?1)",
-        )?;
-        let rows = st.query_map([&norm_old], |r| r.get::<_, i64>(0))?;
-        rows.collect::<rusqlite::Result<_>>()?
-    };
-    if named.len() > 1 {
-        let positions: Vec<usize> = resolutions
-            .iter()
-            .enumerate()
-            .filter(|(_, r)| text::norm_name(&r.name) == norm_old)
-            .map(|(i, _)| i)
-            .collect();
-        for pos in positions {
-            let mut candidates = Vec::new();
-            for id in &named {
-                let (name, kind): (String, String) = db.sql().query_row(
-                    "SELECT name,type FROM entities WHERE id=?1",
-                    [id],
-                    |r| Ok((r.get(0)?, r.get(1)?)),
-                )?;
-                candidates.push(crate::engine::EntityCandidate {
-                    id: *id,
-                    name,
-                    kind,
-                    description: String::new(),
-                    score: None,
-                });
-            }
-            resolutions[pos].candidates = candidates;
-            resolutions[pos].status = "ambiguous".into();
-        }
-        hints.push(format!(
-            "rename not applied: \"{old_display}\" names {} entities; merge it explicitly with neocortex merge",
-            named.len()
-        ));
-        return Ok(());
-    }
-    // Several entities under the NEW name: the same guard, symmetrically.
-    let named_new: Vec<i64> = {
-        let mut st = db.sql().prepare(
-            "SELECT DISTINCT x FROM (
-                 SELECT entity_id AS x FROM entity_aliases WHERE alias_norm=?1
-                 UNION SELECT id FROM entities WHERE norm=?1)",
-        )?;
-        let rows = st.query_map([&norm_new], |r| r.get::<_, i64>(0))?;
-        rows.collect::<rusqlite::Result<_>>()?
-    };
-    if named_new.len() > 1 {
-        let positions: Vec<usize> = resolutions
-            .iter()
-            .enumerate()
-            .filter(|(_, r)| text::norm_name(&r.name) == norm_new)
-            .map(|(i, _)| i)
-            .collect();
-        for pos in positions {
-            let mut candidates = Vec::new();
-            for id in &named_new {
-                let (name, kind): (String, String) = db.sql().query_row(
-                    "SELECT name,type FROM entities WHERE id=?1",
-                    [id],
-                    |r| Ok((r.get(0)?, r.get(1)?)),
-                )?;
-                candidates.push(crate::engine::EntityCandidate {
-                    id: *id,
-                    name,
-                    kind,
-                    description: String::new(),
-                    score: None,
-                });
-            }
-            resolutions[pos].candidates = candidates;
-            resolutions[pos].status = "ambiguous".into();
-        }
-        hints.push(format!(
-            "rename not applied: \"{new_display}\" names {} entities; merge it explicitly with neocortex merge",
-            named_new.len()
-        ));
-        return Ok(());
     }
     // A bare first name never renames: "Maya changed her name to Rio" stays
     // a conflict when Maya Chen and Maya Patel share the first name (and a
     // lone bare first name is still not a full-name rename). Full names
     // sharing a first name ("Kim Lee" -> "Kim Stone") are unaffected.
-    for (norm, typ, display) in [
-        (&norm_old, &old_type, &old_display),
-        (&norm_new, &new_type, &new_display),
+    for (norm, id, display, typ) in [
+        (&norm_old, old_id, &old_display, &old_type),
+        (&norm_new, new_id, &new_display, &new_type),
     ] {
         let mut tokens = norm.split_whitespace();
-        let (Some(first), second) = (tokens.next(), tokens.next()) else {
+        let (Some(first), None) = (tokens.next(), tokens.next()) else {
             continue;
         };
-        if second.is_some() {
-            continue;
-        }
         let shared = shared_first_name_people(db, first, old_id, new_id)?;
-        let is_first_name = typ.eq_ignore_ascii_case("person") || !shared.is_empty();
-        if !is_first_name {
+        if !typ.eq_ignore_ascii_case("person") && shared.is_empty() {
             continue;
         }
-        let positions: Vec<usize> = resolutions
-            .iter()
-            .enumerate()
-            .filter(|(_, r)| text::norm_name(&r.name) == *norm)
-            .map(|(i, _)| i)
-            .collect();
-        let mut candidates = Vec::new();
-        for (id, name, kind) in &shared {
-            candidates.push(crate::engine::EntityCandidate {
-                id: *id,
-                name: name.clone(),
-                kind: kind.clone(),
-                description: String::new(),
-                score: None,
-            });
-        }
-        if candidates.is_empty() {
-            let id = if norm == &norm_old { old_id } else { new_id };
-            let (name, kind): (String, String) =
-                db.sql()
-                    .query_row("SELECT name,type FROM entities WHERE id=?1", [id], |r| {
-                        Ok((r.get(0)?, r.get(1)?))
-                    })?;
-            candidates.push(crate::engine::EntityCandidate {
-                id,
-                name,
-                kind,
-                description: String::new(),
-                score: None,
-            });
-        }
-        for pos in positions {
-            resolutions[pos].candidates = candidates.clone();
-            resolutions[pos].status = "ambiguous".into();
-        }
+        let people = shared.len();
+        mark_ambiguous(resolutions, norm, || {
+            Ok(if shared.is_empty() {
+                vec![candidate(id, display.clone(), typ.clone())]
+            } else {
+                shared
+            })
+        })?;
         hints.push(format!(
-            "rename not applied: \"{display}\" is a first name naming {} people; use a full name or merge it explicitly with neocortex merge",
-            shared.len()
+            "rename not applied: \"{display}\" is a first name naming {people} people; use a full name or merge it explicitly with neocortex merge"
         ));
         return Ok(());
     }
@@ -1797,33 +1740,20 @@ fn apply_rename_text_hint(
         && entity_has_live_facts(db, new_id, memory_id)?
         && !rename_sentence_has_date(content)
     {
-        for (norm, other_id, other_display) in [
-            (&norm_old, new_id, &new_display),
-            (&norm_new, old_id, &old_display),
-        ] {
-            let (name, kind): (String, String) = db.sql().query_row(
-                "SELECT name,type FROM entities WHERE id=?1",
-                [other_id],
-                |r| Ok((r.get(0)?, r.get(1)?)),
-            )?;
-            let _ = other_display;
-            let positions: Vec<usize> = resolutions
-                .iter()
-                .enumerate()
-                .filter(|(_, r)| text::norm_name(&r.name) == *norm)
-                .map(|(i, _)| i)
-                .collect();
-            for pos in positions {
-                resolutions[pos].candidates = vec![crate::engine::EntityCandidate {
-                    id: other_id,
-                    name: name.clone(),
-                    kind: kind.clone(),
-                    description: String::new(),
-                    score: None,
-                }];
-                resolutions[pos].status = "ambiguous".into();
-            }
-        }
+        mark_ambiguous(resolutions, &norm_old, || {
+            Ok(vec![candidate(
+                new_id,
+                new_display.clone(),
+                new_type.clone(),
+            )])
+        })?;
+        mark_ambiguous(resolutions, &norm_new, || {
+            Ok(vec![candidate(
+                old_id,
+                old_display.clone(),
+                old_type.clone(),
+            )])
+        })?;
         hints.push(format!(
             "rename not applied: \"{old_display}\" and \"{new_display}\" each have live facts and the sentence states no date; merge it explicitly with neocortex merge"
         ));
@@ -1835,17 +1765,23 @@ fn apply_rename_text_hint(
     Ok(())
 }
 
-/// Write the "formerly called" holder fact for a confirmed (structured)
-/// rename. The holder carries the old display name but no alias/name-token
-/// row, so name lookups keep landing on the survivor while the fact reads
-/// "Lantern formerly called Harbor". Returns the new relation id. The fact
-/// is evidence of `memory_id`, so `forget`/`invalidate` retracts it like
-/// any other relation; a merge itself is never undone by forget.
+/// Merge `old_id` into `new_id` for a caller-asserted rename: facts move to
+/// the survivor (`engine::merge_entities_in`), the old name stays its alias,
+/// and a "new formerly called old" holder fact keeps the old name answerable.
+/// The holder carries the old display name but no alias/name-token row, so
+/// name lookups keep landing on the survivor. The fact is evidence of
+/// `memory_id`, so `forget`/`invalidate` retracts it like any other relation;
+/// the merge itself is never undone by forget. Ended exclusive competitors
+/// are reported in `invalidated` and in the hint.
 #[allow(clippy::too_many_arguments)]
-fn write_formerly_called_fact(
+fn merge_renamed(
     db: &Db,
+    ids: &mut HashMap<String, i64>,
+    resolutions: &mut [EntityResolution],
+    old_id: i64,
     new_id: i64,
     old_display: &str,
+    new_display: &str,
     norm_old: &str,
     new_type: &str,
     holder_vector: &[f32],
@@ -1853,7 +1789,23 @@ fn write_formerly_called_fact(
     memory_id: i64,
     valid_from: i64,
     now: i64,
-) -> Result<i64> {
+    hints: &mut Vec<String>,
+    invalidated: &mut Vec<i64>,
+) -> Result<()> {
+    let done = crate::engine::merge_entities_in(db, new_id, old_id, now)?;
+    let ended_note = if done.invalidated.is_empty() {
+        String::new()
+    } else {
+        let ended: Vec<String> = done.invalidated.iter().map(|r| format!("r{r}")).collect();
+        format!("; ended {}", ended.join(", "))
+    };
+    invalidated.extend(done.invalidated);
+    for id in ids.values_mut().filter(|id| **id == old_id) {
+        *id = new_id;
+    }
+    for r in resolutions.iter_mut().filter(|r| r.id == old_id) {
+        r.id = new_id;
+    }
     let holder: i64 = db.sql().query_row(
         "SELECT COALESCE(MAX(homonym),-1)+1 FROM entities WHERE norm=?1 AND type=?2",
         params![norm_old, new_type],
@@ -1904,11 +1856,6 @@ fn write_formerly_called_fact(
             params![pred_id, db.vec_blob(content_vector)],
         )?;
     }
-    let new_display: String =
-        db.sql()
-            .query_row("SELECT name FROM entities WHERE id=?1", [new_id], |r| {
-                r.get(0)
-            })?;
     let fact = format!("{new_display} formerly called {old_display}");
     db.sql().execute(
         "INSERT INTO relations(src,dst,predicate_id,predicate_text,subj,fact,weight,evidence_count,valid_from,created_at,polarity)
@@ -1932,15 +1879,17 @@ fn write_formerly_called_fact(
         params![rid, db.vec_blob(content_vector)],
     )?;
     kg::project_relation(db, rid, new_id, holder, "formerly called")?;
-    Ok(rid)
+    hints.push(format!(
+        "renamed: {old_display} -> {new_display}; kept \"{old_display}\" as an alias, formerly-called fact r{rid}{ended_note}"
+    ));
+    Ok(())
 }
 
 /// Structured (caller-asserted) rename: merge old into new. Only the guards
 /// about WHICH entity remain — different types skip, an ambiguous norm
 /// reports candidates. Name-shaped guards (word lists, written case, bare
 /// `now`, bare first name, both-live undated) do not apply: the caller has
-/// already judged this is a name. When the merge ends exclusive
-/// competitors they are reported in `invalidated` and in the hint.
+/// already judged this is a name.
 #[allow(clippy::too_many_arguments)]
 fn apply_rename_merge(
     db: &Db,
@@ -1956,110 +1905,26 @@ fn apply_rename_merge(
     hints: &mut Vec<String>,
     invalidated: &mut Vec<i64>,
 ) -> Result<()> {
-    let norm_old = text::norm_name(old_name);
-    let norm_new = text::norm_name(new_name);
-    if norm_old.is_empty() || norm_old == norm_new {
-        return Ok(());
-    }
-    let Some(old_id) = ids.get(&norm_old).copied() else {
+    let Some((norm_old, norm_new, old_id, new_id)) = rename_ids(ids, old_name, new_name) else {
         return Ok(());
     };
-    let Some(new_id) = ids.get(&norm_new).copied() else {
+    let Some(((old_display, _), (new_display, new_type))) = rename_ends(db, old_id, new_id, hints)?
+    else {
         return Ok(());
     };
-    if old_id == new_id {
-        return Ok(());
-    }
-    let old_display: String =
-        db.sql()
-            .query_row("SELECT name FROM entities WHERE id=?1", [old_id], |r| {
-                r.get(0)
-            })?;
-    let new_display: String =
-        db.sql()
-            .query_row("SELECT name FROM entities WHERE id=?1", [new_id], |r| {
-                r.get(0)
-            })?;
-    let old_type: String =
-        db.sql()
-            .query_row("SELECT type FROM entities WHERE id=?1", [old_id], |r| {
-                r.get(0)
-            })?;
-    let new_type: String =
-        db.sql()
-            .query_row("SELECT type FROM entities WHERE id=?1", [new_id], |r| {
-                r.get(0)
-            })?;
-    if !old_type.is_empty() && !new_type.is_empty() && old_type != new_type {
-        hints.push(format!(
-            "rename skipped: \"{old_display}\" ({old_type}) and \"{new_display}\" ({new_type}) have different types"
-        ));
-        return Ok(());
-    }
     for (norm, display) in [(&norm_old, &old_display), (&norm_new, &new_display)] {
-        let named: Vec<i64> = {
-            let mut st = db.sql().prepare(
-                "SELECT DISTINCT x FROM (
-                     SELECT entity_id AS x FROM entity_aliases WHERE alias_norm=?1
-                     UNION SELECT id FROM entities WHERE norm=?1)",
-            )?;
-            let rows = st.query_map([norm], |r| r.get::<_, i64>(0))?;
-            rows.collect::<rusqlite::Result<_>>()?
-        };
-        if named.len() > 1 {
-            let positions: Vec<usize> = resolutions
-                .iter()
-                .enumerate()
-                .filter(|(_, r)| text::norm_name(&r.name) == *norm)
-                .map(|(i, _)| i)
-                .collect();
-            for pos in positions {
-                let mut candidates = Vec::new();
-                for id in &named {
-                    let (name, kind): (String, String) = db.sql().query_row(
-                        "SELECT name,type FROM entities WHERE id=?1",
-                        [id],
-                        |r| Ok((r.get(0)?, r.get(1)?)),
-                    )?;
-                    candidates.push(crate::engine::EntityCandidate {
-                        id: *id,
-                        name,
-                        kind,
-                        description: String::new(),
-                        score: None,
-                    });
-                }
-                resolutions[pos].candidates = candidates;
-                resolutions[pos].status = "ambiguous".into();
-            }
-            hints.push(format!(
-                "rename not applied: \"{display}\" names {} entities; merge it explicitly with neocortex merge",
-                named.len()
-            ));
+        if rename_ambiguous(db, resolutions, norm, display, hints)? {
             return Ok(());
         }
     }
-    let done = crate::engine::merge_entities_in(db, new_id, old_id, now)?;
-    let mut ended_note = String::new();
-    if !done.invalidated.is_empty() {
-        let ids: Vec<String> = done.invalidated.iter().map(|r| format!("r{r}")).collect();
-        ended_note = format!("; ended {}", ids.join(", "));
-    }
-    invalidated.extend(done.invalidated);
-    for id in ids.values_mut() {
-        if *id == old_id {
-            *id = new_id;
-        }
-    }
-    for r in resolutions.iter_mut() {
-        if r.id == old_id {
-            r.id = new_id;
-        }
-    }
-    let rid = write_formerly_called_fact(
+    merge_renamed(
         db,
+        ids,
+        resolutions,
+        old_id,
         new_id,
         &old_display,
+        &new_display,
         &norm_old,
         &new_type,
         old_vector,
@@ -2067,16 +1932,13 @@ fn apply_rename_merge(
         memory_id,
         valid_from,
         now,
-    )?;
-    hints.push(format!(
-        "renamed: {old_display} -> {new_display}; kept \"{old_display}\" as an alias, formerly-called fact r{rid}{ended_note}"
-    ));
-    Ok(())
+        hints,
+        invalidated,
+    )
 }
 
-/// Is `target` (`same_as` value: a name, alias or `e<id>`) a different live
-/// entity from `resolved_id` the mention already landed on? Used to skip
-/// self-pairs. Alias rows count; the entity row is the merge endpoint.
+/// The entity a `same_as` value (a name, alias or `e<id>`) names: an `e<id>`
+/// must exist, a name resolves through its alias rows (lowest id first).
 fn same_as_target_id(db: &Db, target: &str) -> Result<Option<i64>> {
     if let Some(id) = crate::engine::parse_id(target, 'e') {
         let exists: bool = db.sql().query_row(
@@ -2103,7 +1965,7 @@ fn same_as_target_id(db: &Db, target: &str) -> Result<Option<i64>> {
 /// Structured `same_as` rename: `{name:new, same_as:old}` merges old into new
 /// when both names already have their own entity row (the hint-confirm case:
 /// the text write created both). A fresh new name keeps the plain-alias
-/// semantics (old survives, no formerly fact). Returns true when a merge ran.
+/// semantics (old survives, no formerly fact).
 #[allow(clippy::too_many_arguments)]
 fn apply_same_as_merge(
     db: &Db,
@@ -2117,22 +1979,23 @@ fn apply_same_as_merge(
     now: i64,
     hints: &mut Vec<String>,
     invalidated: &mut Vec<i64>,
-) -> Result<bool> {
+) -> Result<()> {
     let Some(target) = entity.same_as.as_deref() else {
-        return Ok(false);
+        return Ok(());
     };
     let norm_new = text::norm_name(&entity.name);
     if norm_new.is_empty() {
-        return Ok(false);
+        return Ok(());
     }
     let Some(old_id) = same_as_target_id(db, target)? else {
-        return Ok(false);
+        return Ok(());
     };
-    let Some(resolved_new) = ids.get(&norm_new).copied() else {
-        return Ok(false);
-    };
-    // The mention resolved via same_as to the old entity. The new name's own
-    // row, if it already exists, is the orphan that must survive.
+    if !ids.contains_key(&norm_new) {
+        return Ok(());
+    }
+    // The mention usually resolved via same_as to the old entity (the write
+    // aliased the new name to it); either way the new name's own row is the
+    // one that must survive, so the display is the new name.
     let orphans: Vec<i64> = {
         let mut st = db
             .sql()
@@ -2148,135 +2011,31 @@ fn apply_same_as_merge(
                 orphans.len()
             ));
         }
-        return Ok(false);
+        return Ok(());
     }
     let new_id = orphans[0];
-    if resolved_new != old_id {
-        // Already separate rows without aliasing (defensive): normal merge.
-        let old_display: String =
-            db.sql()
-                .query_row("SELECT name FROM entities WHERE id=?1", [old_id], |r| {
-                    r.get(0)
-                })?;
-        let new_display: String =
-            db.sql()
-                .query_row("SELECT name FROM entities WHERE id=?1", [new_id], |r| {
-                    r.get(0)
-                })?;
-        let old_type: String =
-            db.sql()
-                .query_row("SELECT type FROM entities WHERE id=?1", [old_id], |r| {
-                    r.get(0)
-                })?;
-        let new_type: String =
-            db.sql()
-                .query_row("SELECT type FROM entities WHERE id=?1", [new_id], |r| {
-                    r.get(0)
-                })?;
-        if !old_type.is_empty() && !new_type.is_empty() && old_type != new_type {
-            hints.push(format!(
-                "rename skipped: \"{old_display}\" ({old_type}) and \"{new_display}\" ({new_type}) have different types"
-            ));
-            return Ok(false);
-        }
-        let done = crate::engine::merge_entities_in(db, new_id, old_id, now)?;
-        let mut ended_note = String::new();
-        if !done.invalidated.is_empty() {
-            let ended: Vec<String> = done.invalidated.iter().map(|r| format!("r{r}")).collect();
-            ended_note = format!("; ended {}", ended.join(", "));
-        }
-        invalidated.extend(done.invalidated);
-        for id in ids.values_mut() {
-            if *id == old_id {
-                *id = new_id;
-            }
-        }
-        for r in resolutions.iter_mut() {
-            if r.id == old_id {
-                r.id = new_id;
-            }
-        }
-        let norm_old = text::norm_name(&old_display);
-        let rid = write_formerly_called_fact(
-            db,
-            new_id,
-            &old_display,
-            &norm_old,
-            &new_type,
-            old_vector,
-            content_vector,
-            memory_id,
-            valid_from,
-            now,
-        )?;
-        hints.push(format!(
-            "renamed: {old_display} -> {new_display}; kept \"{old_display}\" as an alias, formerly-called fact r{rid}{ended_note}"
-        ));
-        return Ok(true);
-    }
-    // The alias case (the usual hint-confirm): the write aliased the new name
-    // to the old id; move that id into the orphan new row so the display is
-    // the new name.
-    let old_display: String =
-        db.sql()
-            .query_row("SELECT name FROM entities WHERE id=?1", [old_id], |r| {
-                r.get(0)
-            })?;
-    let new_display: String =
-        db.sql()
-            .query_row("SELECT name FROM entities WHERE id=?1", [new_id], |r| {
-                r.get(0)
-            })?;
-    let old_type: String =
-        db.sql()
-            .query_row("SELECT type FROM entities WHERE id=?1", [old_id], |r| {
-                r.get(0)
-            })?;
-    let new_type: String =
-        db.sql()
-            .query_row("SELECT type FROM entities WHERE id=?1", [new_id], |r| {
-                r.get(0)
-            })?;
-    if !old_type.is_empty() && !new_type.is_empty() && old_type != new_type {
-        hints.push(format!(
-            "rename skipped: \"{old_display}\" ({old_type}) and \"{new_display}\" ({new_type}) have different types"
-        ));
-        return Ok(false);
-    }
-    let done = crate::engine::merge_entities_in(db, new_id, old_id, now)?;
-    let mut ended_note = String::new();
-    if !done.invalidated.is_empty() {
-        let ended: Vec<String> = done.invalidated.iter().map(|r| format!("r{r}")).collect();
-        ended_note = format!("; ended {}", ended.join(", "));
-    }
-    invalidated.extend(done.invalidated);
-    for id in ids.values_mut() {
-        if *id == old_id {
-            *id = new_id;
-        }
-    }
-    for r in resolutions.iter_mut() {
-        if r.id == old_id {
-            r.id = new_id;
-        }
-    }
-    let norm_old = text::norm_name(&old_display);
-    let rid = write_formerly_called_fact(
+    let Some(((old_display, _), (new_display, new_type))) = rename_ends(db, old_id, new_id, hints)?
+    else {
+        return Ok(());
+    };
+    merge_renamed(
         db,
+        ids,
+        resolutions,
+        old_id,
         new_id,
         &old_display,
-        &norm_old,
+        &new_display,
+        &text::norm_name(&old_display),
         &new_type,
         old_vector,
         content_vector,
         memory_id,
         valid_from,
         now,
-    )?;
-    hints.push(format!(
-        "renamed: {old_display} -> {new_display}; kept \"{old_display}\" as an alias, formerly-called fact r{rid}{ended_note}"
-    ));
-    Ok(true)
+        hints,
+        invalidated,
+    )
 }
 
 /// Conservative negation cue for one relation: the clause must name the
@@ -4405,35 +4164,30 @@ fn write_prepared(
     // Structured merges run first so a confirmed pair emits no text hint.
     let mut rename_hints: Vec<String> = Vec::new();
     if duplicate_of.is_none() {
-        let mut claimed: HashSet<(String, String)> = HashSet::new();
-        for (old_name, new_name, _) in rename_pairs_structured(&relations) {
-            let key = (text::norm_name(&old_name), text::norm_name(&new_name));
-            if key.0.is_empty() || key.0 == key.1 {
-                continue;
-            }
-            if claimed.contains(&key) || claimed.contains(&(key.1.clone(), key.0.clone())) {
-                continue;
-            }
-            claimed.insert(key.clone());
-            let norm_old = text::norm_name(&old_name);
+        let structured = rename_pairs_structured(&relations);
+        let claimed: HashSet<(String, String)> = structured
+            .iter()
+            .map(|(old, new)| (text::norm_name(old), text::norm_name(new)))
+            .collect();
+        for (old_name, new_name) in &structured {
+            let norm_old = text::norm_name(old_name);
             let seen_entity = entities
                 .iter()
                 .any(|e| text::norm_name(&e.name) == norm_old)
                 || extra_index.contains_key(&norm_old);
             let old_vector = if seen_entity {
-                endpoint_vector(&old_name).to_vec()
+                endpoint_vector(old_name)
             } else {
-                vectors[0].clone()
+                &vectors[0]
             };
-            let content_vector = vectors[0].clone();
             apply_rename_merge(
                 db,
                 &mut ids,
                 &mut resolutions,
-                &old_name,
-                &new_name,
-                &old_vector,
-                &content_vector,
+                old_name,
+                new_name,
+                old_vector,
+                &vectors[0],
                 id,
                 valid_from,
                 now,
@@ -4442,19 +4196,13 @@ fn write_prepared(
             )?;
         }
         for entity in entities.iter().filter(|e| e.same_as.is_some()) {
-            let norm_new = text::norm_name(&entity.name);
-            if norm_new.is_empty() {
-                continue;
-            }
-            let old_vector = endpoint_vector(&entity.name).to_vec();
-            let content_vector = vectors[0].clone();
             apply_same_as_merge(
                 db,
                 &mut ids,
                 &mut resolutions,
                 entity,
-                &old_vector,
-                &content_vector,
+                endpoint_vector(&entity.name),
+                &vectors[0],
                 id,
                 valid_from,
                 now,
