@@ -996,22 +996,31 @@ fn raw_surface_tokens(raw: &str) -> (Vec<String>, Vec<String>, Vec<String>) {
     (folded, surface, gaps)
 }
 
-/// `(has_cased, all_lower, has_upper)` for one surface token. Uncased scripts
-/// (CJK, etc.) report `has_cased == false`.
-fn surface_case(surface: &str) -> (bool, bool, bool) {
-    let mut has_cased = false;
-    let mut all_lower = true;
-    let mut has_upper = false;
-    for c in surface.chars() {
-        if c.is_lowercase() {
-            has_cased = true;
-        } else if c.is_uppercase() {
-            has_cased = true;
-            all_lower = false;
-            has_upper = true;
+/// Rename cue words: a sentence without one states no rename.
+const RENAME_CUE_WORDS: &[&str] = &[
+    "renamed",
+    "rename",
+    "called",
+    "formerly",
+    "previously",
+    "changed",
+    "known",
+    "now",
+];
+
+/// Sentence chunks of `content` with their terminator (`' '` for the last).
+fn rename_sentences(content: &str) -> Vec<(String, char)> {
+    let mut sentences = Vec::new();
+    let mut current = String::new();
+    for ch in content.chars() {
+        if matches!(ch, '.' | ';' | '!' | '?' | '\n') {
+            sentences.push((std::mem::take(&mut current), ch));
+        } else {
+            current.push(ch);
         }
     }
-    (has_cased, has_cased && all_lower, has_upper)
+    sentences.push((current, ' '));
+    sentences
 }
 
 /// True when `name` as WRITTEN in this write's text is a common noun rather
@@ -1031,31 +1040,15 @@ fn name_written_generic(content: &str, name: &str) -> bool {
         return false;
     }
     let is_single = name_tokens.len() == 1;
-    let mut sentences: Vec<String> = Vec::new();
-    let mut current = String::new();
-    for ch in content.chars() {
-        if matches!(ch, '.' | ';' | '!' | '?' | '\n') {
-            sentences.push(std::mem::take(&mut current));
-        } else {
-            current.push(ch);
-        }
-    }
-    sentences.push(current);
-    let cue_words = [
-        "renamed",
-        "rename",
-        "called",
-        "formerly",
-        "previously",
-        "changed",
-        "known",
-        "now",
-    ];
+    let sentences = rename_sentences(content);
     let mut per_sentence: Vec<(Vec<String>, Vec<String>, Vec<String>)> = Vec::new();
     let mut cue_sentences: Vec<usize> = Vec::new();
-    for (idx, s) in sentences.iter().enumerate() {
+    for (idx, (s, _)) in sentences.iter().enumerate() {
         let (folded, surface, gaps) = raw_surface_tokens(s);
-        if folded.iter().any(|w| cue_words.contains(&w.as_str())) {
+        if folded
+            .iter()
+            .any(|w| RENAME_CUE_WORDS.contains(&w.as_str()))
+        {
             cue_sentences.push(idx);
         }
         per_sentence.push((folded, surface, gaps));
@@ -1071,57 +1064,32 @@ fn name_written_generic(content: &str, name: &str) -> bool {
         if folded.len() < name_tokens.len() {
             continue;
         }
-        // (start, all_lower, has_upper, is_initial, hyphen, pred_det)
-        let mut occs: Vec<(usize, bool, bool, bool, bool, bool)> = Vec::new();
+        // (all_lower, has_upper, is_initial, hyphen, pred_det) per occurrence;
+        // uncased scripts (CJK, etc.) are neither lower nor upper.
+        let mut occs: Vec<(bool, bool, bool, bool, bool)> = Vec::new();
         for s in 0..=folded.len() - name_tokens.len() {
-            if folded[s..s + name_tokens.len()] != name_tokens[..] {
+            let end = s + name_tokens.len();
+            if folded[s..end] != name_tokens[..] {
                 continue;
             }
-            let mut has_cased_any = false;
-            let mut all_lower_span = true;
-            let mut has_upper_span = false;
-            for k in 0..name_tokens.len() {
-                let (has_cased, all_lower_tok, has_upper_tok) = surface_case(&surface[s + k]);
-                if has_cased {
-                    has_cased_any = true;
-                }
-                if has_cased && !all_lower_tok {
-                    all_lower_span = false;
-                }
-                if has_upper_tok {
-                    has_upper_span = true;
-                }
-            }
-            let all_lower = has_cased_any && all_lower_span;
-            let is_initial = s == 0;
-            let mut hyphen = false;
-            if s + name_tokens.len() < gaps.len() && gaps[s + name_tokens.len()].contains('-') {
-                hyphen = true;
-            }
-            for k in 1..name_tokens.len() {
-                if gaps[s + k].contains('-') {
-                    hyphen = true;
-                }
-            }
+            let span = &surface[s..end];
+            let has_upper = span.iter().any(|t| t.chars().any(char::is_uppercase));
+            let all_lower = !has_upper && span.iter().any(|t| t.chars().any(char::is_lowercase));
+            let hyphen = (end < gaps.len() && gaps[end].contains('-'))
+                || (s + 1..end).any(|k| gaps[k].contains('-'));
             let pred_det = s > 0 && RENAME_DETERMINERS.contains(&folded[s - 1].as_str());
-            occs.push((s, all_lower, has_upper_span, is_initial, hyphen, pred_det));
+            occs.push((all_lower, has_upper, s == 0, hyphen, pred_det));
         }
-        for (idx, (_, all_lower, _, is_initial, hyphen, _)) in occs.iter().enumerate() {
-            let _ = idx;
-            if *all_lower && !*is_initial && !*hyphen {
-                return true;
-            }
+        if occs
+            .iter()
+            .any(|&(all_lower, _, is_initial, hyphen, _)| all_lower && !is_initial && !hyphen)
+        {
+            return true;
         }
         if is_single {
-            for (idx, (_, _, has_upper, _, _, pred_det)) in occs.iter().enumerate() {
-                if *pred_det && *has_upper {
-                    let lower_else = occs
-                        .iter()
-                        .enumerate()
-                        .any(|(j, (_, low2, _, _, _, _))| j != idx && *low2);
-                    if lower_else {
-                        return true;
-                    }
+            for (idx, &(_, has_upper, _, _, pred_det)) in occs.iter().enumerate() {
+                if pred_det && has_upper && occs.iter().enumerate().any(|(j, o)| j != idx && o.0) {
+                    return true;
                 }
             }
         }
@@ -1130,28 +1098,19 @@ fn name_written_generic(content: &str, name: &str) -> bool {
 }
 
 /// Clause end (word index, exclusive) after `cue_pos`: the next clause starts
-/// at a `,`/`;` gap or at an "and"/"but" token, so the hedge scan stops
-/// there. `folded` and `gaps` must come from `raw_surface_tokens`.
-fn clause_end_raw(cue_pos: usize, folded: &[String], gaps: &[String]) -> usize {
-    for (i, w) in folded.iter().enumerate().skip(cue_pos + 1) {
-        if w == "and" || w == "but" {
-            return i;
-        }
-        if gaps[i].contains(',') || gaps[i].contains(';') {
-            return i;
-        }
-    }
-    folded.len()
-}
-
-/// Same clause idea on folded words alone (no raw gaps): stop at "and"/"but".
-fn clause_end_words(words: &[String], cue_pos: usize) -> usize {
-    for (i, w) in words.iter().enumerate().skip(cue_pos + 1) {
-        if w == "and" || w == "but" {
-            return i;
-        }
-    }
-    words.len()
+/// at an "and"/"but" token or at a `,`/`;` gap, so the hedge scan stops
+/// there. `gaps[i]` is the raw text before word `i` (`raw_surface_tokens`);
+/// pass none when the raw tokens do not align with `words`.
+fn clause_end(words: &[String], cue_pos: usize, gaps: &[String]) -> usize {
+    (cue_pos + 1..words.len())
+        .find(|&i| {
+            words[i] == "and"
+                || words[i] == "but"
+                || gaps
+                    .get(i)
+                    .is_some_and(|g| g.contains(',') || g.contains(';'))
+        })
+        .unwrap_or(words.len())
 }
 
 /// True when the rename sentence states a date that can order a rename
@@ -1355,19 +1314,8 @@ fn rename_pairs_text(
             .collect()
     };
     let word_of: Vec<Vec<String>> = names.iter().map(|n| tokens(n)).collect();
-    // Sentence chunks with their terminator: a question ("Was Harbor
-    // renamed to Lantern?") is never a rename statement.
-    let mut sentences: Vec<(String, char)> = Vec::new();
-    let mut current = String::new();
-    for ch in content.chars() {
-        if matches!(ch, '.' | ';' | '!' | '?' | '\n') {
-            sentences.push((std::mem::take(&mut current), ch));
-        } else {
-            current.push(ch);
-        }
-    }
-    sentences.push((current, ' '));
-    for (sentence, terminator) in sentences {
+    // A question ("Was Harbor renamed to Lantern?") is never a rename statement.
+    for (sentence, terminator) in rename_sentences(content) {
         if terminator == '?' {
             continue;
         }
@@ -1382,19 +1330,7 @@ fn rename_pairs_text(
             continue;
         }
         // Fast path: most memories say nothing about a rename.
-        if !words.iter().any(|w| {
-            matches!(
-                w.as_str(),
-                "renamed"
-                    | "rename"
-                    | "called"
-                    | "formerly"
-                    | "previously"
-                    | "changed"
-                    | "known"
-                    | "now"
-            )
-        }) {
+        if !words.iter().any(|w| RENAME_CUE_WORDS.contains(&w.as_str())) {
             continue;
         }
         // Surface tokens for the clause-limited hedge scan: when they align
@@ -1413,7 +1349,7 @@ fn rename_pairs_text(
                 }
             }
         }
-        // (candidate index, start, len, is_bare_now, cue) for each pair.
+        // (old candidate, new candidate, cue position, is_bare_now) per pair.
         let mut pairs: Vec<(usize, usize, usize, bool)> = Vec::new();
         let contains = |gap: &[String], cue: &[&str]| -> Option<usize> {
             if cue.is_empty() || gap.len() < cue.len() {
@@ -1568,15 +1504,11 @@ fn rename_pairs_text(
             }
         }
         for (oi, ni, cue, bare_now) in pairs {
-            if oi == ni || (oi, ni) == (ni, oi) {
+            if oi == ni {
                 continue;
             }
-            let clause_end = if aligned {
-                clause_end_raw(cue, &surf_folded, &gaps)
-            } else {
-                clause_end_words(&words, cue)
-            };
-            if rename_blocked(&words[..clause_end.min(words.len())], cue) {
+            let end = clause_end(&words, cue, if aligned { &gaps } else { &[] });
+            if rename_blocked(&words[..end], cue) {
                 continue;
             }
             let key = (text::norm_name(&names[oi]), text::norm_name(&names[ni]));
