@@ -939,27 +939,31 @@ const REV_HOP_FACTS: usize = 2;
 /// says nothing about the question and would flood the fact list.
 const REV_HOP_HUB: i64 = 200;
 
-/// Ordering key of one reverse-hop candidate: a predicate the question shares
-/// a word with first, then a seeded group, then the earlier (more grounded)
-/// bridge, then overlap size, recency and id.
-fn rank_key(
-    candidate: &(bool, bool, usize, usize, i64, i64),
-) -> (
+/// Ordering key of one reverse-hop candidate, best largest: a predicate the
+/// question shares a word with first, then a seeded group, then the earlier
+/// (more grounded) bridge, then overlap size, recency and the lower id.
+type RevHopKey = (
     bool,
     bool,
     std::cmp::Reverse<usize>,
     usize,
     i64,
     std::cmp::Reverse<i64>,
-) {
-    (
-        candidate.0,
-        candidate.1,
-        std::cmp::Reverse(candidate.2),
-        candidate.3,
-        candidate.4,
-        std::cmp::Reverse(candidate.5),
-    )
+);
+
+/// The newest evidence memory of each relation (none when it has none).
+fn latest_evidence(db: &Db, ids: &[i64]) -> Result<Vec<i64>> {
+    let mut st = db.sql().prepare_cached(
+        "SELECT memory_id FROM relation_evidence WHERE relation_id=?1
+         ORDER BY memory_id DESC LIMIT 1",
+    )?;
+    let mut out = Vec::new();
+    for id in ids {
+        if let Some(memory_id) = st.query_row([id], |r| r.get::<_, i64>(0)).optional()? {
+            out.push(memory_id);
+        }
+    }
+    Ok(out)
 }
 
 /// Reverse-hop answer-type pull: the answer frame names a type, so look
@@ -983,12 +987,12 @@ fn rev_hop_facts(
         return Ok((Vec::new(), Vec::new()));
     };
     let mut bridges: Vec<i64> = Vec::new();
+    let mut mentions_st = engine
+        .db
+        .sql()
+        .prepare_cached("SELECT entity_id FROM mentions WHERE memory_id=?1")?;
     for memory in memories.iter().take(5) {
-        let mut st = engine
-            .db
-            .sql()
-            .prepare("SELECT entity_id FROM mentions WHERE memory_id=?1")?;
-        for id in st.query_map([memory.id], |r| r.get::<_, i64>(0))? {
+        for id in mentions_st.query_map([memory.id], |r| r.get::<_, i64>(0))? {
             let id = id?;
             if !anchors.contains(&id) && !bridges.contains(&id) {
                 bridges.push(id);
@@ -1012,9 +1016,7 @@ fn rev_hop_facts(
          WHERE (src=?1 OR dst=?1) AND expired_at IS NULL
            AND (valid_to IS NULL OR valid_to>?2)",
     )?;
-    let marks = std::iter::repeat_n("?", types.len())
-        .collect::<Vec<_>>()
-        .join(",");
+    let marks = vec!["?"; types.len()].join(",");
     let sql = format!(
         "SELECT r.id,r.src,r.dst,p.group_id,p.seeded,
                 COALESCE(NULLIF(r.predicate_text,''),NULLIF(p.display,''),p.canonical),
@@ -1033,25 +1035,20 @@ fn rev_hop_facts(
         .iter()
         .flat_map(|token| word_forms(token))
         .collect();
-    let mut ranked: Vec<(bool, bool, usize, usize, i64, i64)> = Vec::new();
+    let mut ranked: Vec<RevHopKey> = Vec::new();
     for (bridge_at, bridge) in bridges.iter().enumerate() {
         let live: i64 = degree.query_row(params![bridge, cutoff], |r| r.get(0))?;
         if live > REV_HOP_HUB {
             continue;
         }
-        let mut params: Vec<Box<dyn rusqlite::ToSql>> = vec![Box::new(*bridge), Box::new(cutoff)];
-        params.extend(
-            types
-                .iter()
-                .map(|t| Box::new(t.to_string()) as Box<dyn rusqlite::ToSql>),
-        );
-        params.extend(
-            types
-                .iter()
-                .map(|t| Box::new(t.to_string()) as Box<dyn rusqlite::ToSql>),
-        );
-        let mut rows = rel_st.query(params_from_iter(params.iter().map(|p| p.as_ref())))?;
-        let mut best: HashMap<i64, (bool, bool, usize, usize, i64, i64)> = HashMap::new();
+        let type_params = types.iter().map(|t| t as &dyn rusqlite::ToSql);
+        let mut rows = rel_st.query(params_from_iter(
+            [bridge as &dyn rusqlite::ToSql, &cutoff]
+                .into_iter()
+                .chain(type_params.clone())
+                .chain(type_params),
+        ))?;
+        let mut best: HashMap<i64, RevHopKey> = HashMap::new();
         while let Some(row) = rows.next()? {
             let id: i64 = row.get(0)?;
             let src: i64 = row.get(1)?;
@@ -1071,42 +1068,31 @@ fn rev_hop_facts(
                 .iter()
                 .filter(|token| !word_forms(token).is_disjoint(&query_forms))
                 .count();
-            let candidate = (overlap > 0, seeded == 1, bridge_at, overlap, valid_from, id);
-            let better = best
-                .get(&group)
-                .is_none_or(|old| rank_key(&candidate) > rank_key(old));
-            if better {
-                best.insert(group, candidate);
+            let key = (
+                overlap > 0,
+                seeded == 1,
+                std::cmp::Reverse(bridge_at),
+                overlap,
+                valid_from,
+                std::cmp::Reverse(id),
+            );
+            if best.get(&group).is_none_or(|old| key > *old) {
+                best.insert(group, key);
             }
         }
         ranked.extend(best.into_values());
     }
-    ranked.sort_by_key(|a| std::cmp::Reverse(rank_key(a)));
+    ranked.sort_by_key(|key| std::cmp::Reverse(*key));
     let ids: Vec<i64> = ranked
         .into_iter()
         .take(REV_HOP_FACTS)
-        .map(|row| row.5)
+        .map(|key| key.5 .0)
         .collect();
     if ids.is_empty() {
         return Ok((Vec::new(), Vec::new()));
     }
     let facts = paths::facts_by_ids(&engine.db, &ids, cutoff, REV_HOP_FACTS)?;
-    let mut evidence = Vec::new();
-    for id in &ids {
-        if let Some(memory_id) = engine
-            .db
-            .sql()
-            .query_row(
-                "SELECT memory_id FROM relation_evidence WHERE relation_id=?1
-                 ORDER BY memory_id DESC LIMIT 1",
-                [id],
-                |r| r.get::<_, i64>(0),
-            )
-            .optional()?
-        {
-            evidence.push(memory_id);
-        }
-    }
+    let evidence = latest_evidence(&engine.db, &ids)?;
     if std::env::var_os("NEOCORTEX_DEBUG_FACTS").is_some() {
         eprintln!(
             "rev_hop bridges={} pulled={} kept={}",
@@ -1243,22 +1229,7 @@ fn bridge_pull_facts(
     });
     let ids: Vec<i64> = ranked.into_iter().take(2).map(|(_, _, _, id)| id).collect();
     let facts = paths::facts_by_ids(&engine.db, &ids, cutoff, 2)?;
-    let mut evidence = Vec::new();
-    for id in &ids {
-        if let Some(memory_id) = engine
-            .db
-            .sql()
-            .query_row(
-                "SELECT memory_id FROM relation_evidence WHERE relation_id=?1
-                 ORDER BY memory_id DESC LIMIT 1",
-                [id],
-                |r| r.get::<_, i64>(0),
-            )
-            .optional()?
-        {
-            evidence.push(memory_id);
-        }
-    }
+    let evidence = latest_evidence(&engine.db, &ids)?;
     if std::env::var_os("NEOCORTEX_DEBUG_FACTS").is_some() {
         eprintln!(
             "bridge_pull pulled={} kept={} already-present={}",
