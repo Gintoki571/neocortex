@@ -2546,55 +2546,21 @@ pub fn recall(engine: &Engine, input: &RecallInput) -> Result<RecallOutput> {
     // the 8-fact budget instead of ranked: it carries the answer, and a
     // ranking channel displaces answers that already rank. Scale-gated like
     // `rev_hop`: below 50k the forward channels already carry the chain.
-    let chain_pulled = if chain_channel_on(&engine.cfg, store_n)
-        && !negated
-        && chain_terms(&query_text) >= 3
-    {
-        let types = answer_frame_types(&query_text).unwrap_or_default();
-        let mut facts =
-            paths::chain_facts(&engine.db, &lexical_hits, &types, cutoff, CHAIN_FACTS)?;
-        for fact in paths::chain_facts(&engine.db, &sem_hits, &types, cutoff, CHAIN_FACTS)? {
-            if !facts.iter().any(|existing| existing.id == fact.id) {
-                facts.push(fact);
-            }
-        }
-        facts.truncate(CHAIN_FACTS);
-        if std::env::var_os("NEOCORTEX_DEBUG_CHAIN").is_some() {
-            eprintln!("DBGCHAIN q={query_text:?} terms={} types={types:?}", chain_terms(&query_text));
-            for (tag, hits) in [("lex", &lexical_hits), ("sem", &sem_hits)] {
-                for hit in hits.iter().filter(|hit| hit.steps.len() >= 3) {
-                    let step = hit.steps.last().expect("non-empty");
-                    let pforms: HashSet<String> = text::tokens(&step.predicate)
-                        .iter()
-                        .flat_map(|token| word_forms(token))
-                        .collect();
-                    let overlap = text::tokens(&query_text)
-                        .iter()
-                        .flat_map(|token| word_forms(token))
-                        .filter(|form| pforms.contains(form))
-                        .count();
-                    eprintln!(
-                        "DBGCHAIN   {tag} steps={} cov={} score={:.3} rel={} ov={} fact={}",
-                        hit.steps.len(),
-                        hit.coverage,
-                        hit.score,
-                        step.relation_id,
-                        overlap,
-                        step.fact
-                    );
+    let chain_pulled =
+        if chain_channel_on(&engine.cfg, store_n) && !negated && chain_terms(&query_text) >= 3 {
+            let types = answer_frame_types(&query_text).unwrap_or_default();
+            let mut facts =
+                paths::chain_facts(&engine.db, &lexical_hits, &types, cutoff, CHAIN_FACTS)?;
+            for fact in paths::chain_facts(&engine.db, &sem_hits, &types, cutoff, CHAIN_FACTS)? {
+                if !facts.iter().any(|existing| existing.id == fact.id) {
+                    facts.push(fact);
                 }
             }
-            for fact in &facts {
-                eprintln!(
-                    "DBGCHAIN   PICK r{} {} --{}--> {} | {}",
-                    fact.id, fact.source, fact.predicate, fact.target, fact.fact
-                );
-            }
-        }
-        facts
-    } else {
-        Vec::new()
-    };
+            facts.truncate(CHAIN_FACTS);
+            facts
+        } else {
+            Vec::new()
+        };
     // The evidence memory of a pulled fact is a candidate in its own right
     // (same rule as `bridge_pull`): the fact line carries the answer, the
     // memory carries the context around it.
