@@ -3298,7 +3298,7 @@ mod prose_wide_tests {
     /// The knob's default is on (scale-gated in `recall`), and the
     /// eval/config surface names it.
     #[test]
-    fn the_knob_defaults_off() {
+    fn the_knob_defaults_on() {
         let cfg = crate::engine::Config::default();
         assert!(cfg.prose_wide);
         let mut cfg = cfg;

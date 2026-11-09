@@ -1609,10 +1609,9 @@ pub fn recall(engine: &Engine, input: &RecallInput) -> Result<RecallOutput> {
         .collect::<Vec<_>>()
         .join(" ");
     let query_vec = engine.emb.embed(&[&query_text], Mode::Query)?.remove(0);
-    // One store-size probe drives every scale gate in this recall (anchor
-    // channel, semantic-beam widening lives in `paths`, and the semantic
-    // channel weight below), instead of each gate paying its own
-    // `SELECT count(*)`.
+    // One store-size probe drives this recall's scale gates (the anchor
+    // channel, `rev_hop` and `prose_wide`); the semantic beam's widening
+    // probes on its own in `paths`.
     let store_n: i64 = engine
         .db
         .sql()
