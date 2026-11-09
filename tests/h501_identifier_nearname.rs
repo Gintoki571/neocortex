@@ -275,9 +275,12 @@ fn old_db_identifier_row_rementioned_by_exact_name_resolves() {
 // --- Part 2: read-side tie-break on same-norm pairs ---
 
 fn tmp_db(label: &str) -> std::path::PathBuf {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    static N: AtomicU64 = AtomicU64::new(0);
+    let n = N.fetch_add(1, Ordering::Relaxed);
     let base = std::env::var("TMPDIR").unwrap_or_else(|_| "/tmp".into());
     let dir =
-        std::path::PathBuf::from(base).join(format!("nc-h501-{label}-{}", std::process::id()));
+        std::path::PathBuf::from(base).join(format!("nc-h501-{label}-{}-{n}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
     dir.join("db.db")
