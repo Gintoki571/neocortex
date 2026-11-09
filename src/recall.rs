@@ -149,6 +149,24 @@ fn fetch_rows(db: &Db, ids: &[i64]) -> Result<HashMap<i64, MemoryRow>> {
     Ok(out)
 }
 
+/// A memory that enters the results as the evidence of a pulled fact.
+fn evidence_hit(id: i64, row: &MemoryRow, cutoff: i64, reason: &str) -> MemoryHit {
+    MemoryHit {
+        id,
+        kind: row.2.clone(),
+        content: row.1.clone(),
+        valid_from: row.9,
+        valid_to: row.10,
+        ended: is_ended(row, cutoff),
+        superseded_by: row.12,
+        tags: row.3.split_whitespace().map(str::to_string).collect(),
+        score: 0.0,
+        reasons: vec![reason.into()],
+        duration: None,
+        maybe_superseded_by: None,
+    }
+}
+
 /// Read the rows `ids` adds to `rows`, then drop the ids `keep` rejects.
 fn fetch_kept(
     db: &Db,
@@ -2490,69 +2508,21 @@ pub fn recall(engine: &Engine, input: &RecallInput) -> Result<RecallOutput> {
         } else {
             (Vec::new(), Vec::new())
         };
-    // The evidence memory of a pulled fact is a candidate in its own right
-    // (same rule as `bridge_pull`): the fact line carries the answer, the
-    // memory carries the context around it.
-    if !rev_evidence.is_empty() {
-        let rows_to_add = fetch_rows(&engine.db, &rev_evidence)?;
-        for id in rev_evidence {
+    // The evidence memory of a pulled fact (the reverse hop's, then
+    // `bridge_pull`'s) is a candidate in its own right: the fact line carries
+    // the answer, the memory carries the context around it.
+    for (evidence, reason) in [(rev_evidence, "revhop#1"), (evidence_ids, "bridge#1")] {
+        let rows_to_add = fetch_rows(&engine.db, &evidence)?;
+        for id in evidence {
             if let Some(memory) = memories.iter_mut().find(|memory| memory.id == id) {
-                if !memory.reasons.iter().any(|reason| reason == "revhop#1") {
-                    memory.reasons.push("revhop#1".into());
+                if !memory.reasons.iter().any(|r| r == reason) {
+                    memory.reasons.push(reason.into());
                 }
                 continue;
             }
-            let Some(row) = rows_to_add.get(&id) else {
-                continue;
-            };
-            if !eligible(row, as_of, history, input, since, until, now, planned_ok) {
-                continue;
+            if let Some(row) = rows_to_add.get(&id).filter(|row| keep(row)) {
+                memories.push(evidence_hit(id, row, cutoff, reason));
             }
-            memories.push(MemoryHit {
-                id,
-                kind: row.2.clone(),
-                content: row.1.clone(),
-                valid_from: row.9,
-                valid_to: row.10,
-                ended: is_ended(row, cutoff),
-                superseded_by: row.12,
-                tags: row.3.split_whitespace().map(str::to_string).collect(),
-                score: 0.0,
-                reasons: vec!["revhop#1".into()],
-                duration: None,
-                maybe_superseded_by: None,
-            });
-        }
-    }
-    if !evidence_ids.is_empty() {
-        let rows_to_add = fetch_rows(&engine.db, &evidence_ids)?;
-        for id in evidence_ids {
-            if let Some(memory) = memories.iter_mut().find(|memory| memory.id == id) {
-                if !memory.reasons.iter().any(|reason| reason == "bridge#1") {
-                    memory.reasons.push("bridge#1".into());
-                }
-                continue;
-            }
-            let Some(row) = rows_to_add.get(&id) else {
-                continue;
-            };
-            if !keep(row) {
-                continue;
-            }
-            memories.push(MemoryHit {
-                id,
-                kind: row.2.clone(),
-                content: row.1.clone(),
-                valid_from: row.9,
-                valid_to: row.10,
-                ended: is_ended(row, cutoff),
-                superseded_by: row.12,
-                tags: row.3.split_whitespace().map(str::to_string).collect(),
-                score: 0.0,
-                reasons: vec!["bridge#1".into()],
-                duration: None,
-                maybe_superseded_by: None,
-            });
         }
     }
     let mut wide_prose: Vec<FactHit> = Vec::new();
@@ -2579,11 +2549,7 @@ pub fn recall(engine: &Engine, input: &RecallInput) -> Result<RecallOutput> {
                 let rendered: HashSet<i64> = memories.iter().map(|m| m.id).collect();
                 wide_prose = paths::prose_wide_facts(&engine.db, &sem_hits, &rendered, cutoff)?
                     .into_iter()
-                    .filter(|fact| {
-                        rows.get(&fact.id).is_some_and(|row| {
-                            eligible(row, as_of, history, input, since, until, now, planned_ok)
-                        })
-                    })
+                    .filter(|fact| rows.get(&fact.id).is_some_and(keep))
                     .collect();
             }
         }
@@ -2713,26 +2679,9 @@ pub fn recall(engine: &Engine, input: &RecallInput) -> Result<RecallOutput> {
             if memories.iter().any(|memory| memory.id == id) {
                 continue;
             }
-            let Some(row) = rows_to_add.get(&id) else {
-                continue;
-            };
-            if !keep(row) {
-                continue;
+            if let Some(row) = rows_to_add.get(&id).filter(|row| keep(row)) {
+                memories.push(evidence_hit(id, row, cutoff, "negated#1"));
             }
-            memories.push(MemoryHit {
-                id,
-                kind: row.2.clone(),
-                content: row.1.clone(),
-                valid_from: row.9,
-                valid_to: row.10,
-                ended: is_ended(row, cutoff),
-                superseded_by: row.12,
-                tags: row.3.split_whitespace().map(str::to_string).collect(),
-                score: 0.0,
-                reasons: vec!["negated#1".into()],
-                duration: None,
-                maybe_superseded_by: None,
-            });
         }
         facts = full;
         facts.truncate(8);
