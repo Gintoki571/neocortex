@@ -403,46 +403,26 @@ fn build_snapshot(
             edges.push((a, b, 1.0));
         }
     }
-    if let Some(at) = as_of {
-        let mut st = db.sql().prepare(
-            "SELECT src,dst,evidence_count FROM relations
-             WHERE valid_from<=?1 AND (valid_to IS NULL OR valid_to>?1) AND expired_at IS NULL",
-        )?;
-        let mut rows = st.query(params![at])?;
-        while let Some(r) = rows.next()? {
-            let (s, d, c): (i64, i64, i64) = (r.get(0)?, r.get(1)?, r.get(2)?);
-            if s != d {
-                if let (Some(&a), Some(&b)) = (ent_node.get(&s), ent_node.get(&d)) {
-                    edges.push((a, b, (1.0 + c as f64).ln().max(0.5) as f32));
-                }
-            }
-        }
+    let sql = if as_of.is_some() {
+        "SELECT src,dst,evidence_count FROM relations
+         WHERE valid_from<=?1 AND (valid_to IS NULL OR valid_to>?1) AND expired_at IS NULL"
     } else if include_ended {
-        let mut st = db
-            .sql()
-            .prepare("SELECT src,dst,evidence_count FROM relations")?;
-        let mut rows = st.query([])?;
-        while let Some(r) = rows.next()? {
-            let (s, d, c): (i64, i64, i64) = (r.get(0)?, r.get(1)?, r.get(2)?);
-            if s != d {
-                if let (Some(&a), Some(&b)) = (ent_node.get(&s), ent_node.get(&d)) {
-                    edges.push((a, b, (1.0 + c as f64).ln().max(0.5) as f32));
-                }
-            }
-        }
+        "SELECT src,dst,evidence_count FROM relations"
     } else {
         // No clock: "currently valid" is an SQL predicate, not a timestamp.
-        let mut st = db.sql().prepare(
-            "SELECT src,dst,evidence_count FROM relations
-             WHERE valid_to IS NULL AND expired_at IS NULL",
-        )?;
-        let mut rows = st.query([])?;
-        while let Some(r) = rows.next()? {
-            let (s, d, c): (i64, i64, i64) = (r.get(0)?, r.get(1)?, r.get(2)?);
-            if s != d {
-                if let (Some(&a), Some(&b)) = (ent_node.get(&s), ent_node.get(&d)) {
-                    edges.push((a, b, (1.0 + c as f64).ln().max(0.5) as f32));
-                }
+        "SELECT src,dst,evidence_count FROM relations
+         WHERE valid_to IS NULL AND expired_at IS NULL"
+    };
+    let mut st = db.sql().prepare(sql)?;
+    let mut rows = match as_of {
+        Some(at) => st.query(params![at])?,
+        None => st.query([])?,
+    };
+    while let Some(r) = rows.next()? {
+        let (s, d, c): (i64, i64, i64) = (r.get(0)?, r.get(1)?, r.get(2)?);
+        if s != d {
+            if let (Some(&a), Some(&b)) = (ent_node.get(&s), ent_node.get(&d)) {
+                edges.push((a, b, (1.0 + c as f64).ln().max(0.5) as f32));
             }
         }
     }
