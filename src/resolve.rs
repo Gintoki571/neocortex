@@ -501,12 +501,13 @@ pub(crate) fn near_name(
     }
 }
 
-fn folded_surname(name: &str) -> String {
-    text::fold(text::strip_possessive(name))
-        .split_whitespace()
-        .last()
-        .unwrap_or("")
-        .to_string()
+fn identifier_like(name: &str) -> bool {
+    let name = name.trim();
+    name.chars()
+        .any(|c| c.is_ascii_digit() || matches!(c, '-' | '_' | '.' | '/'))
+        || (name.chars().count() >= 2
+            && !name.contains(' ')
+            && name.chars().all(char::is_lowercase))
 }
 
 /// H4-01: a surname-collapsed person pair is corroborated by translit-equal norms or an ER-08 shared neighbour.
@@ -681,8 +682,12 @@ pub fn resolve_entity(
         }
     }
     let mut exact = exact_match(db, &norms, &kind, &exclude)?;
-    // H4-01: a singularised key hides a different surname ("Parks"/"Park"); require ER-08 corroboration.
-    if !exact.is_empty() && PERSON_TYPES.contains(&kind.as_str()) {
+    // H4-01/H5-01: a singularised key hides a different surname ("Parks"/"Park")
+    // or a different identifier ("auth-gateway"/"auth-gateways") on the primary
+    // norm; a person needs ER-08 corroboration, an identifier-like name is always
+    // a different entity (no corroboration).
+    if !exact.is_empty() && (PERSON_TYPES.contains(&kind.as_str()) || identifier_like(&item.name)) {
+        let is_person = PERSON_TYPES.contains(&kind.as_str());
         let placeholders = vec!["?"; exact.len()].join(",");
         let sql = format!("SELECT id,norm,name FROM entities WHERE id IN ({placeholders})");
         let mut st = db.sql().prepare(&sql)?;
@@ -696,17 +701,24 @@ pub fn resolve_entity(
         let mut collided: Vec<i64> = Vec::new();
         for row in rows {
             let (id, cand_norm, cand_name) = row?;
-            let surname_collision =
-                cand_norm == norm && folded_surname(&item.name) != folded_surname(&cand_name);
-            if surname_collision
-                && !person_corroborated(
+            let identity_differs =
+                text::identity_norm(&item.name) != text::identity_norm(&cand_name);
+            let primary_collision = cand_norm == norm && identity_differs;
+            if !primary_collision {
+                continue;
+            }
+            let split = if is_person {
+                !person_corroborated(
                     db,
                     &text::identity_norm(&item.name),
                     &text::identity_norm(&cand_name),
                     id,
                     write_names,
                 )?
-            {
+            } else {
+                identifier_like(&item.name) || identifier_like(&cand_name)
+            };
+            if split {
                 collided.push(id);
             }
         }
