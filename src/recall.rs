@@ -149,6 +149,24 @@ fn fetch_rows(db: &Db, ids: &[i64]) -> Result<HashMap<i64, MemoryRow>> {
     Ok(out)
 }
 
+/// A memory that enters the results as the evidence of a pulled fact.
+fn evidence_hit(id: i64, row: &MemoryRow, cutoff: i64, reason: &str) -> MemoryHit {
+    MemoryHit {
+        id,
+        kind: row.2.clone(),
+        content: row.1.clone(),
+        valid_from: row.9,
+        valid_to: row.10,
+        ended: is_ended(row, cutoff),
+        superseded_by: row.12,
+        tags: row.3.split_whitespace().map(str::to_string).collect(),
+        score: 0.0,
+        reasons: vec![reason.into()],
+        duration: None,
+        maybe_superseded_by: None,
+    }
+}
+
 /// Read the rows `ids` adds to `rows`, then drop the ids `keep` rejects.
 fn fetch_kept(
     db: &Db,
@@ -965,14 +983,14 @@ fn bridge_answer_type(query: &str) -> Option<&'static str> {
 /// did she get schooled" is answered by a school). A frame with no known head
 /// ("which one", "what happened") asks for no type, so the reverse hop stays
 /// off and an unreadable question costs one token scan.
-fn answer_frame_types(query: &str) -> Option<Vec<&'static str>> {
+fn answer_frame_types(query: &str) -> Option<&'static [&'static str]> {
     const PERSON: &[&str] = &["person"];
     const PLACE: &[&str] = &["place", "organization"];
     let words = text::tokens(query);
     let at = words.iter().position(|w| WH_WORDS.contains(&w.as_str()))?;
     match words[at].as_str() {
-        "who" | "whom" => return Some(PERSON.to_vec()),
-        "where" => return Some(PLACE.to_vec()),
+        "who" | "whom" => return Some(PERSON),
+        "where" => return Some(PLACE),
         _ => {}
     }
     let head = words.iter().skip(at + 1).find(|w| {
@@ -990,7 +1008,7 @@ fn answer_frame_types(query: &str) -> Option<Vec<&'static str>> {
         "language" | "tool" | "framework" | "database" => &["tool"],
         _ => return None,
     };
-    Some(types.to_vec())
+    Some(types)
 }
 
 /// Most bridge entities the reverse hop starts from.
@@ -1001,27 +1019,31 @@ const REV_HOP_FACTS: usize = 2;
 /// says nothing about the question and would flood the fact list.
 const REV_HOP_HUB: i64 = 200;
 
-/// Ordering key of one reverse-hop candidate: a predicate the question shares
-/// a word with first, then a seeded group, then the earlier (more grounded)
-/// bridge, then overlap size, recency and id.
-fn rank_key(
-    candidate: &(bool, bool, usize, usize, i64, i64),
-) -> (
+/// Ordering key of one reverse-hop candidate, best largest: a predicate the
+/// question shares a word with first, then a seeded group, then the earlier
+/// (more grounded) bridge, then overlap size, recency and the lower id.
+type RevHopKey = (
     bool,
     bool,
     std::cmp::Reverse<usize>,
     usize,
     i64,
     std::cmp::Reverse<i64>,
-) {
-    (
-        candidate.0,
-        candidate.1,
-        std::cmp::Reverse(candidate.2),
-        candidate.3,
-        candidate.4,
-        std::cmp::Reverse(candidate.5),
-    )
+);
+
+/// The newest evidence memory of each relation (none when it has none).
+fn latest_evidence(db: &Db, ids: &[i64]) -> Result<Vec<i64>> {
+    let mut st = db.sql().prepare_cached(
+        "SELECT memory_id FROM relation_evidence WHERE relation_id=?1
+         ORDER BY memory_id DESC LIMIT 1",
+    )?;
+    let mut out = Vec::new();
+    for id in ids {
+        if let Some(memory_id) = st.query_row([id], |r| r.get::<_, i64>(0)).optional()? {
+            out.push(memory_id);
+        }
+    }
+    Ok(out)
 }
 
 /// Reverse-hop answer-type pull: the answer frame names a type, so look
@@ -1045,12 +1067,12 @@ fn rev_hop_facts(
         return Ok((Vec::new(), Vec::new()));
     };
     let mut bridges: Vec<i64> = Vec::new();
+    let mut mentions_st = engine
+        .db
+        .sql()
+        .prepare_cached("SELECT entity_id FROM mentions WHERE memory_id=?1")?;
     for memory in memories.iter().take(5) {
-        let mut st = engine
-            .db
-            .sql()
-            .prepare("SELECT entity_id FROM mentions WHERE memory_id=?1")?;
-        for id in st.query_map([memory.id], |r| r.get::<_, i64>(0))? {
+        for id in mentions_st.query_map([memory.id], |r| r.get::<_, i64>(0))? {
             let id = id?;
             if !anchors.contains(&id) && !bridges.contains(&id) {
                 bridges.push(id);
@@ -1074,9 +1096,7 @@ fn rev_hop_facts(
          WHERE (src=?1 OR dst=?1) AND expired_at IS NULL
            AND (valid_to IS NULL OR valid_to>?2)",
     )?;
-    let marks = std::iter::repeat_n("?", types.len())
-        .collect::<Vec<_>>()
-        .join(",");
+    let marks = vec!["?"; types.len()].join(",");
     let sql = format!(
         "SELECT r.id,r.src,r.dst,p.group_id,p.seeded,
                 COALESCE(NULLIF(r.predicate_text,''),NULLIF(p.display,''),p.canonical),
@@ -1095,25 +1115,20 @@ fn rev_hop_facts(
         .iter()
         .flat_map(|token| word_forms(token))
         .collect();
-    let mut ranked: Vec<(bool, bool, usize, usize, i64, i64)> = Vec::new();
+    let mut ranked: Vec<RevHopKey> = Vec::new();
     for (bridge_at, bridge) in bridges.iter().enumerate() {
         let live: i64 = degree.query_row(params![bridge, cutoff], |r| r.get(0))?;
         if live > REV_HOP_HUB {
             continue;
         }
-        let mut params: Vec<Box<dyn rusqlite::ToSql>> = vec![Box::new(*bridge), Box::new(cutoff)];
-        params.extend(
-            types
-                .iter()
-                .map(|t| Box::new(t.to_string()) as Box<dyn rusqlite::ToSql>),
-        );
-        params.extend(
-            types
-                .iter()
-                .map(|t| Box::new(t.to_string()) as Box<dyn rusqlite::ToSql>),
-        );
-        let mut rows = rel_st.query(params_from_iter(params.iter().map(|p| p.as_ref())))?;
-        let mut best: HashMap<i64, (bool, bool, usize, usize, i64, i64)> = HashMap::new();
+        let type_params = types.iter().map(|t| t as &dyn rusqlite::ToSql);
+        let mut rows = rel_st.query(params_from_iter(
+            [bridge as &dyn rusqlite::ToSql, &cutoff]
+                .into_iter()
+                .chain(type_params.clone())
+                .chain(type_params),
+        ))?;
+        let mut best: HashMap<i64, RevHopKey> = HashMap::new();
         while let Some(row) = rows.next()? {
             let id: i64 = row.get(0)?;
             let src: i64 = row.get(1)?;
@@ -1133,42 +1148,31 @@ fn rev_hop_facts(
                 .iter()
                 .filter(|token| !word_forms(token).is_disjoint(&query_forms))
                 .count();
-            let candidate = (overlap > 0, seeded == 1, bridge_at, overlap, valid_from, id);
-            let better = best
-                .get(&group)
-                .is_none_or(|old| rank_key(&candidate) > rank_key(old));
-            if better {
-                best.insert(group, candidate);
+            let key = (
+                overlap > 0,
+                seeded == 1,
+                std::cmp::Reverse(bridge_at),
+                overlap,
+                valid_from,
+                std::cmp::Reverse(id),
+            );
+            if best.get(&group).is_none_or(|old| key > *old) {
+                best.insert(group, key);
             }
         }
         ranked.extend(best.into_values());
     }
-    ranked.sort_by_key(|a| std::cmp::Reverse(rank_key(a)));
+    ranked.sort_by_key(|key| std::cmp::Reverse(*key));
     let ids: Vec<i64> = ranked
         .into_iter()
         .take(REV_HOP_FACTS)
-        .map(|row| row.5)
+        .map(|key| key.5 .0)
         .collect();
     if ids.is_empty() {
         return Ok((Vec::new(), Vec::new()));
     }
     let facts = paths::facts_by_ids(&engine.db, &ids, cutoff, REV_HOP_FACTS)?;
-    let mut evidence = Vec::new();
-    for id in &ids {
-        if let Some(memory_id) = engine
-            .db
-            .sql()
-            .query_row(
-                "SELECT memory_id FROM relation_evidence WHERE relation_id=?1
-                 ORDER BY memory_id DESC LIMIT 1",
-                [id],
-                |r| r.get::<_, i64>(0),
-            )
-            .optional()?
-        {
-            evidence.push(memory_id);
-        }
-    }
+    let evidence = latest_evidence(&engine.db, &ids)?;
     if std::env::var_os("NEOCORTEX_DEBUG_FACTS").is_some() {
         eprintln!(
             "rev_hop bridges={} pulled={} kept={}",
@@ -1223,25 +1227,24 @@ fn bridge_pull_facts(
         return Ok((Vec::new(), Vec::new()));
     }
 
-    let mut degree = Vec::new();
-    let mut st = engine.db.sql().prepare(
-        "SELECT entity_id,COUNT(*) FROM (
-             SELECT src AS entity_id FROM relations
-             WHERE expired_at IS NULL AND (valid_to IS NULL OR valid_to>?1)
-             UNION ALL
-             SELECT dst AS entity_id FROM relations
-             WHERE expired_at IS NULL AND (valid_to IS NULL OR valid_to>?1)
-         ) GROUP BY entity_id",
+    // Live degree of every entity (a self-loop counts at both ends), counted
+    // from one relations scan: a GROUP BY over two scans cost ~80 ms at 108k
+    // memories.
+    let mut degree: HashMap<i64, usize> = HashMap::new();
+    let mut st = engine.db.sql().prepare_cached(
+        "SELECT src,dst FROM relations
+         WHERE expired_at IS NULL AND (valid_to IS NULL OR valid_to>?1)",
     )?;
-    for row in st.query_map([cutoff], |r| {
-        Ok((r.get::<_, i64>(0)?, r.get::<_, i64>(1)? as usize))
-    })? {
-        degree.push(row?);
+    let mut rows = st.query([cutoff])?;
+    while let Some(r) = rows.next()? {
+        *degree.entry(r.get::<_, i64>(0)?).or_insert(0) += 1;
+        *degree.entry(r.get::<_, i64>(1)?).or_insert(0) += 1;
     }
-    degree.sort_by_key(|(_, count)| *count);
-    let p99 = degree
-        .get((degree.len() * 99).div_ceil(100).saturating_sub(1))
-        .map(|(_, count)| *count)
+    let mut counts: Vec<usize> = degree.values().copied().collect();
+    counts.sort_unstable();
+    let p99 = counts
+        .get((counts.len() * 99).div_ceil(100).saturating_sub(1))
+        .copied()
         .unwrap_or(usize::MAX);
 
     let query_words: HashSet<String> = text::tokens(query).into_iter().collect();
@@ -1252,10 +1255,7 @@ fn bridge_pull_facts(
     let mut ranked: Vec<(usize, f64, i64, i64)> = Vec::new();
     let mut already_present = 0;
     for bridge in bridges {
-        let count = degree
-            .iter()
-            .find_map(|(id, count)| (*id == bridge).then_some(*count))
-            .unwrap_or(0);
+        let count = degree.get(&bridge).copied().unwrap_or(0);
         if count > p99 {
             continue;
         }
@@ -1305,22 +1305,7 @@ fn bridge_pull_facts(
     });
     let ids: Vec<i64> = ranked.into_iter().take(2).map(|(_, _, _, id)| id).collect();
     let facts = paths::facts_by_ids(&engine.db, &ids, cutoff, 2)?;
-    let mut evidence = Vec::new();
-    for id in &ids {
-        if let Some(memory_id) = engine
-            .db
-            .sql()
-            .query_row(
-                "SELECT memory_id FROM relation_evidence WHERE relation_id=?1
-                 ORDER BY memory_id DESC LIMIT 1",
-                [id],
-                |r| r.get::<_, i64>(0),
-            )
-            .optional()?
-        {
-            evidence.push(memory_id);
-        }
-    }
+    let evidence = latest_evidence(&engine.db, &ids)?;
     if std::env::var_os("NEOCORTEX_DEBUG_FACTS").is_some() {
         eprintln!(
             "bridge_pull pulled={} kept={} already-present={}",
@@ -1622,17 +1607,15 @@ fn memory_has_ended_anchor_relation(
                AND (instr(?{predicate_param}, lower(r.predicate_text)) > 0 OR instr(?{predicate_param}, lower(p.canonical)) > 0 OR instr(?{predicate_param}, lower(p.display)) > 0)
          )"
     );
-    let mut params: Vec<Box<dyn rusqlite::ToSql>> = vec![Box::new(memory_id), Box::new(cutoff)];
-    params.extend(
-        anchors
-            .iter()
-            .copied()
-            .map(|id| Box::new(id) as Box<dyn rusqlite::ToSql>),
-    );
-    params.push(Box::new(text::norm_predicate(query)));
+    let predicate = text::norm_predicate(query);
     Ok(engine.db.sql().query_row(
         &sql,
-        params_from_iter(params.iter().map(|p| p.as_ref())),
+        params_from_iter(
+            [&memory_id as &dyn rusqlite::ToSql, &cutoff]
+                .into_iter()
+                .chain(anchors.iter().map(|id| id as &dyn rusqlite::ToSql))
+                .chain([&predicate as &dyn rusqlite::ToSql]),
+        ),
         |r| r.get(0),
     )?)
 }
@@ -2607,69 +2590,21 @@ pub fn recall(engine: &Engine, input: &RecallInput) -> Result<RecallOutput> {
         } else {
             (Vec::new(), Vec::new())
         };
-    // The evidence memory of a pulled fact is a candidate in its own right
-    // (same rule as `bridge_pull`): the fact line carries the answer, the
-    // memory carries the context around it.
-    if !rev_evidence.is_empty() {
-        let rows_to_add = fetch_rows(&engine.db, &rev_evidence)?;
-        for id in rev_evidence {
+    // The evidence memory of a pulled fact (the reverse hop's, then
+    // `bridge_pull`'s) is a candidate in its own right: the fact line carries
+    // the answer, the memory carries the context around it.
+    for (evidence, reason) in [(rev_evidence, "revhop#1"), (evidence_ids, "bridge#1")] {
+        let rows_to_add = fetch_rows(&engine.db, &evidence)?;
+        for id in evidence {
             if let Some(memory) = memories.iter_mut().find(|memory| memory.id == id) {
-                if !memory.reasons.iter().any(|reason| reason == "revhop#1") {
-                    memory.reasons.push("revhop#1".into());
+                if !memory.reasons.iter().any(|r| r == reason) {
+                    memory.reasons.push(reason.into());
                 }
                 continue;
             }
-            let Some(row) = rows_to_add.get(&id) else {
-                continue;
-            };
-            if !eligible(row, as_of, history, input, since, until, now, planned_ok) {
-                continue;
+            if let Some(row) = rows_to_add.get(&id).filter(|row| keep(row)) {
+                memories.push(evidence_hit(id, row, cutoff, reason));
             }
-            memories.push(MemoryHit {
-                id,
-                kind: row.2.clone(),
-                content: row.1.clone(),
-                valid_from: row.9,
-                valid_to: row.10,
-                ended: is_ended(row, cutoff),
-                superseded_by: row.12,
-                tags: row.3.split_whitespace().map(str::to_string).collect(),
-                score: 0.0,
-                reasons: vec!["revhop#1".into()],
-                duration: None,
-                maybe_superseded_by: None,
-            });
-        }
-    }
-    if !evidence_ids.is_empty() {
-        let rows_to_add = fetch_rows(&engine.db, &evidence_ids)?;
-        for id in evidence_ids {
-            if let Some(memory) = memories.iter_mut().find(|memory| memory.id == id) {
-                if !memory.reasons.iter().any(|reason| reason == "bridge#1") {
-                    memory.reasons.push("bridge#1".into());
-                }
-                continue;
-            }
-            let Some(row) = rows_to_add.get(&id) else {
-                continue;
-            };
-            if !keep(row) {
-                continue;
-            }
-            memories.push(MemoryHit {
-                id,
-                kind: row.2.clone(),
-                content: row.1.clone(),
-                valid_from: row.9,
-                valid_to: row.10,
-                ended: is_ended(row, cutoff),
-                superseded_by: row.12,
-                tags: row.3.split_whitespace().map(str::to_string).collect(),
-                score: 0.0,
-                reasons: vec!["bridge#1".into()],
-                duration: None,
-                maybe_superseded_by: None,
-            });
         }
     }
     let mut wide_prose: Vec<FactHit> = Vec::new();
@@ -2696,11 +2631,7 @@ pub fn recall(engine: &Engine, input: &RecallInput) -> Result<RecallOutput> {
                 let rendered: HashSet<i64> = memories.iter().map(|m| m.id).collect();
                 wide_prose = paths::prose_wide_facts(&engine.db, &sem_hits, &rendered, cutoff)?
                     .into_iter()
-                    .filter(|fact| {
-                        rows.get(&fact.id).is_some_and(|row| {
-                            eligible(row, as_of, history, input, since, until, now, planned_ok)
-                        })
-                    })
+                    .filter(|fact| rows.get(&fact.id).is_some_and(keep))
                     .collect();
             }
         }
@@ -2830,26 +2761,9 @@ pub fn recall(engine: &Engine, input: &RecallInput) -> Result<RecallOutput> {
             if memories.iter().any(|memory| memory.id == id) {
                 continue;
             }
-            let Some(row) = rows_to_add.get(&id) else {
-                continue;
-            };
-            if !keep(row) {
-                continue;
+            if let Some(row) = rows_to_add.get(&id).filter(|row| keep(row)) {
+                memories.push(evidence_hit(id, row, cutoff, "negated#1"));
             }
-            memories.push(MemoryHit {
-                id,
-                kind: row.2.clone(),
-                content: row.1.clone(),
-                valid_from: row.9,
-                valid_to: row.10,
-                ended: is_ended(row, cutoff),
-                superseded_by: row.12,
-                tags: row.3.split_whitespace().map(str::to_string).collect(),
-                score: 0.0,
-                reasons: vec!["negated#1".into()],
-                duration: None,
-                maybe_superseded_by: None,
-            });
         }
         facts = full;
         facts.truncate(8);
@@ -4049,21 +3963,23 @@ fn asked_family_facts(
 /// Resolve `e<id>`, an exact alias, or (as a last resort) the nearest entity
 /// card. Shared with the graph tools so they resolve names like `entity` does.
 pub(crate) fn resolve_entity(engine: &Engine, name: &str) -> Result<i64> {
-    crate::engine::parse_id(name, 'e')
-        .or_else(|| {
-            let n = text::norm_name(name);
-            engine
-                .db
-                .sql()
-                .query_row(
-                    "SELECT entity_id FROM entity_aliases WHERE alias_norm=?1 LIMIT 1",
-                    [&n],
-                    |r| r.get(0),
-                )
-                .ok()
-        })
-        .map(Ok)
-        .unwrap_or_else(|| lookup_entity_fuzzy(engine, name))
+    if let Some(id) = crate::engine::parse_id(name, 'e') {
+        return Ok(id);
+    }
+    let n = text::norm_name(name);
+    let want = text::identity_norm(name);
+    let mut st = engine.db.sql().prepare(
+        "SELECT a.entity_id, e.name FROM entity_aliases a
+         JOIN entities e ON e.id=a.entity_id
+         WHERE a.alias_norm=?1 ORDER BY a.entity_id",
+    )?;
+    let rows = st
+        .query_map([&n], |r| Ok((r.get::<_, i64>(0)?, r.get::<_, String>(1)?)))?
+        .collect::<rusqlite::Result<Vec<_>>>()?;
+    if let Some(id) = crate::resolve::pick_by_identity(rows, &want) {
+        return Ok(id);
+    }
+    lookup_entity_fuzzy(engine, name)
 }
 
 pub fn entity(engine: &Engine, name: &str, limit: usize) -> Result<EntityOutput> {
@@ -4244,19 +4160,17 @@ fn entity_candidates(engine: &Engine, name: &str, chosen: i64) -> Result<Vec<Ent
 /// otherwise an error that names the closest entities.
 fn lookup_entity_fuzzy(engine: &Engine, name: &str) -> Result<i64> {
     let n = text::norm_name(name);
+    let want = text::identity_norm(name);
     if n.chars().count() >= 3 {
-        let prefix: Option<i64> = engine
-            .db
-            .sql()
-            .query_row(
-                "SELECT a.entity_id FROM entity_aliases a JOIN entities e ON e.id = a.entity_id
-                 WHERE a.alias_norm >= ?1 AND a.alias_norm < ?1 || char(1114111)
-                 ORDER BY e.mention_count DESC, length(a.alias_norm) LIMIT 1",
-                [&n],
-                |r| r.get(0),
-            )
-            .optional()?;
-        if let Some(id) = prefix {
+        let mut st = engine.db.sql().prepare(
+            "SELECT a.entity_id, e.name FROM entity_aliases a JOIN entities e ON e.id = a.entity_id
+             WHERE a.alias_norm >= ?1 AND a.alias_norm < ?1 || char(1114111)
+             ORDER BY e.mention_count DESC, length(a.alias_norm), a.entity_id LIMIT 200",
+        )?;
+        let rows = st
+            .query_map([&n], |r| Ok((r.get::<_, i64>(0)?, r.get::<_, String>(1)?)))?
+            .collect::<rusqlite::Result<Vec<_>>>()?;
+        if let Some(id) = crate::resolve::pick_by_identity(rows, &want) {
             return Ok(id);
         }
     }
@@ -4266,35 +4180,51 @@ fn lookup_entity_fuzzy(engine: &Engine, name: &str) -> Result<i64> {
     if n.chars().count() >= 4 {
         let key = text::translit_norm(&n);
         let mut st = engine.db.sql().prepare(
-            "SELECT a.alias_norm, a.entity_id FROM entity_aliases a
+            "SELECT a.alias_norm, a.entity_id, e.name FROM entity_aliases a
              JOIN entities e ON e.id = a.entity_id
              ORDER BY e.mention_count DESC, a.alias_norm LIMIT 8000",
         )?;
-        let matches: Vec<(f64, i64)> = st
-            .query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, i64>(1)?)))?
+        let matches: Vec<(f64, i64, String)> = st
+            .query_map([], |r| {
+                Ok((
+                    r.get::<_, String>(0)?,
+                    r.get::<_, i64>(1)?,
+                    r.get::<_, String>(2)?,
+                ))
+            })?
             .filter_map(|row| row.ok())
-            .filter_map(|(alias, id)| {
+            .filter_map(|(alias, id, ename)| {
                 let jw = text::jaro_winkler(&key, &text::translit_norm(&alias));
                 if jw < f64::from(engine.cfg.name_merge) || text::name_blocker(&n, &alias).is_some()
                 {
                     None
                 } else {
-                    Some((jw, id))
+                    Some((jw, id, ename))
                 }
             })
             .collect();
         let best = matches
             .iter()
-            .map(|(j, _)| *j)
+            .map(|(j, _, _)| *j)
             .fold(f64::NEG_INFINITY, f64::max);
-        let winners: std::collections::HashSet<i64> = matches
+        let winners: Vec<(i64, String)> = matches
             .iter()
-            .filter(|(j, _)| *j >= best - 0.005)
-            .map(|(_, id)| *id)
+            .filter(|(j, _, _)| *j >= best - 0.005)
+            .map(|(_, id, ename)| (*id, ename.clone()))
             .collect();
-        if winners.len() == 1 {
-            if let Some(id) = winners.into_iter().next() {
+        let winner_ids: std::collections::HashSet<i64> =
+            winners.iter().map(|(id, _)| *id).collect();
+        if winner_ids.len() == 1 {
+            if let Some(id) = winner_ids.into_iter().next() {
                 return Ok(id);
+            }
+        } else if winner_ids.len() > 1 {
+            // Same-norm collision: prefer the identity-norm match.
+            if let Some((id, _)) = winners
+                .iter()
+                .find(|(_, ename)| text::identity_norm(ename) == want)
+            {
+                return Ok(*id);
             }
         }
     }
