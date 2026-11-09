@@ -3971,17 +3971,10 @@ pub(crate) fn resolve_entity(engine: &Engine, name: &str) -> Result<i64> {
          JOIN entities e ON e.id=a.entity_id
          WHERE a.alias_norm=?1 ORDER BY a.entity_id",
     )?;
-    let mut best: Option<(i64, bool)> = None;
-    for row in st.query_map([&n], |r| Ok((r.get::<_, i64>(0)?, r.get::<_, String>(1)?)))? {
-        let (id, ename) = row?;
-        let exact = text::identity_norm(&ename) == want;
-        match best {
-            None => best = Some((id, exact)),
-            Some((_, false)) if exact => best = Some((id, true)),
-            _ => {}
-        }
-    }
-    if let Some((id, _)) = best {
+    let rows = st
+        .query_map([&n], |r| Ok((r.get::<_, i64>(0)?, r.get::<_, String>(1)?)))?
+        .collect::<rusqlite::Result<Vec<_>>>()?;
+    if let Some(id) = crate::resolve::pick_by_identity(rows, &want) {
         return Ok(id);
     }
     lookup_entity_fuzzy(engine, name)
@@ -4172,20 +4165,10 @@ fn lookup_entity_fuzzy(engine: &Engine, name: &str) -> Result<i64> {
              WHERE a.alias_norm >= ?1 AND a.alias_norm < ?1 || char(1114111)
              ORDER BY e.mention_count DESC, length(a.alias_norm), a.entity_id LIMIT 200",
         )?;
-        let mut picked: Option<(i64, bool)> = None;
-        for row in st.query_map([&n], |r| Ok((r.get::<_, i64>(0)?, r.get::<_, String>(1)?)))? {
-            let (id, ename) = row?;
-            let exact = text::identity_norm(&ename) == want;
-            match picked {
-                None => picked = Some((id, exact)),
-                Some((_, false)) if exact => picked = Some((id, true)),
-                _ => {}
-            }
-            if picked.as_ref().is_some_and(|(_, e)| *e) {
-                break;
-            }
-        }
-        if let Some((id, _)) = picked {
+        let rows = st
+            .query_map([&n], |r| Ok((r.get::<_, i64>(0)?, r.get::<_, String>(1)?)))?
+            .collect::<rusqlite::Result<Vec<_>>>()?;
+        if let Some(id) = crate::resolve::pick_by_identity(rows, &want) {
             return Ok(id);
         }
     }

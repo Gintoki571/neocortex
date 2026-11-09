@@ -1758,6 +1758,24 @@ pub(crate) fn predicate_row(db: &Db, id: i64) -> Result<ResolvedPredicate> {
     })
 }
 
+/// Among same-norm candidates, prefer the row whose name matches the query's identity norm, else the first.
+pub(crate) fn pick_by_identity(
+    rows: impl IntoIterator<Item = (i64, String)>,
+    want: &str,
+) -> Option<i64> {
+    let mut it = rows.into_iter();
+    let (first, name) = it.next()?;
+    if crate::text::identity_norm(&name) == want {
+        return Some(first);
+    }
+    for (id, name) in it {
+        if crate::text::identity_norm(&name) == want {
+            return Some(id);
+        }
+    }
+    Some(first)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

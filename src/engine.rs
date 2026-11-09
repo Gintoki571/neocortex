@@ -1489,16 +1489,8 @@ fn parse_entity(db: &Db, s: &str) -> Result<i64> {
          JOIN entities e ON e.id=a.entity_id
          WHERE a.alias_norm=?1 ORDER BY a.entity_id",
     )?;
-    let mut best: Option<(i64, bool)> = None;
-    for row in st.query_map([&n], |r| Ok((r.get::<_, i64>(0)?, r.get::<_, String>(1)?)))? {
-        let (id, name) = row?;
-        let exact = crate::text::identity_norm(&name) == want;
-        match best {
-            None => best = Some((id, exact)),
-            Some((_, false)) if exact => best = Some((id, true)),
-            _ => {}
-        }
-    }
-    best.map(|(id, _)| id)
-        .ok_or_else(|| crate::err!("unknown entity '{s}'"))
+    let rows = st
+        .query_map([&n], |r| Ok((r.get::<_, i64>(0)?, r.get::<_, String>(1)?)))?
+        .collect::<rusqlite::Result<Vec<_>>>()?;
+    crate::resolve::pick_by_identity(rows, &want).ok_or_else(|| crate::err!("unknown entity '{s}'"))
 }
