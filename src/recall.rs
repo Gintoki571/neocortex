@@ -921,14 +921,14 @@ fn bridge_answer_type(query: &str) -> Option<&'static str> {
 /// did she get schooled" is answered by a school). A frame with no known head
 /// ("which one", "what happened") asks for no type, so the reverse hop stays
 /// off and an unreadable question costs one token scan.
-fn answer_frame_types(query: &str) -> Option<Vec<&'static str>> {
+fn answer_frame_types(query: &str) -> Option<&'static [&'static str]> {
     const PERSON: &[&str] = &["person"];
     const PLACE: &[&str] = &["place", "organization"];
     let words = text::tokens(query);
     let at = words.iter().position(|w| WH_WORDS.contains(&w.as_str()))?;
     match words[at].as_str() {
-        "who" | "whom" => return Some(PERSON.to_vec()),
-        "where" => return Some(PLACE.to_vec()),
+        "who" | "whom" => return Some(PERSON),
+        "where" => return Some(PLACE),
         _ => {}
     }
     let head = words.iter().skip(at + 1).find(|w| {
@@ -946,7 +946,7 @@ fn answer_frame_types(query: &str) -> Option<Vec<&'static str>> {
         "language" | "tool" | "framework" | "database" => &["tool"],
         _ => return None,
     };
-    Some(types.to_vec())
+    Some(types)
 }
 
 /// Most bridge entities the reverse hop starts from.
@@ -1545,17 +1545,15 @@ fn memory_has_ended_anchor_relation(
                AND (instr(?{predicate_param}, lower(r.predicate_text)) > 0 OR instr(?{predicate_param}, lower(p.canonical)) > 0 OR instr(?{predicate_param}, lower(p.display)) > 0)
          )"
     );
-    let mut params: Vec<Box<dyn rusqlite::ToSql>> = vec![Box::new(memory_id), Box::new(cutoff)];
-    params.extend(
-        anchors
-            .iter()
-            .copied()
-            .map(|id| Box::new(id) as Box<dyn rusqlite::ToSql>),
-    );
-    params.push(Box::new(text::norm_predicate(query)));
+    let predicate = text::norm_predicate(query);
     Ok(engine.db.sql().query_row(
         &sql,
-        params_from_iter(params.iter().map(|p| p.as_ref())),
+        params_from_iter(
+            [&memory_id as &dyn rusqlite::ToSql, &cutoff]
+                .into_iter()
+                .chain(anchors.iter().map(|id| id as &dyn rusqlite::ToSql))
+                .chain([&predicate as &dyn rusqlite::ToSql]),
+        ),
         |r| r.get(0),
     )?)
 }
