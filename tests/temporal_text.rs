@@ -1592,3 +1592,165 @@ fn h2_09_a_declined_range_does_not_erase_a_single_date() {
         out.memories.iter().map(|m| m.id).collect::<Vec<_>>()
     );
 }
+
+fn real_model_engine() -> Option<Engine> {
+    let dir = match std::env::var_os("NEOCORTEX_MODEL_DIR") {
+        Some(p) => std::path::PathBuf::from(p),
+        None => {
+            let p = std::path::PathBuf::from(
+                "/run/media/bindesh/E/New Folder/rag/UltraBERT-Embed-150M",
+            );
+            if p.is_dir() {
+                p
+            } else {
+                let home = std::env::var_os("HOME")?;
+                std::path::Path::new(&home).join(".neocortex/models/UltraBERT-Embed-150M")
+            }
+        }
+    };
+    if !dir.is_dir() {
+        return None;
+    }
+    let emb = neocortex::embed::load(Some(&dir)).ok()?;
+    Some(
+        Engine::open_in_memory(
+            std::sync::Arc::from(emb) as std::sync::Arc<dyn neocortex::embed::Embedder>
+        )
+        .unwrap()
+        .with_clock(Clock {
+            now: NOW,
+            tz_offset_secs: 0,
+        }),
+    )
+}
+
+#[test]
+fn h5_03_time_window_does_not_penalize_overlapping_closed_interval() {
+    // 1. With HashEmbedder, verify expired_penalty (0.35x) is NOT applied to the overlapping closed interval.
+    let e = engine();
+    let m1 = e
+        .remember(RememberInput {
+            content: "Alex took a vacation to Tokyo from 2025-03-05 to 2025-03-18.".into(),
+            valid_from: Some("2025-03-05".into()),
+            valid_to: Some("2025-03-18".into()),
+            tags: vec!["travel".into()],
+            ..Default::default()
+        })
+        .unwrap();
+
+    let out = recall(&e, "where did Alex go in March 2025");
+    let hit = out
+        .memories
+        .iter()
+        .find(|m| m.id == m1.id)
+        .expect("m1 in recall");
+    assert!(
+        hit.score > 0.8,
+        "m1 score should not be penalized by expired_penalty (0.35x), got score={}",
+        hit.score
+    );
+
+    // Also verify that a closed interval OUTSIDE the window DOES receive expired_penalty.
+    let out_windowless = recall(&e, "where did Alex go");
+    let hit_windowless = out_windowless
+        .memories
+        .iter()
+        .find(|m| m.id == m1.id)
+        .expect("m1 in windowless recall");
+    assert!(
+        hit_windowless.score < 0.5,
+        "m1 in windowless query should be penalized by expired_penalty, got score={}",
+        hit_windowless.score
+    );
+
+    // 2. With real model (if available), vacation outranks lunch as reported in H5-03.
+    if let Some(re) = real_model_engine() {
+        let rm1 = re
+            .remember(RememberInput {
+                content: "Alex took a vacation to Tokyo from 2025-03-05 to 2025-03-18.".into(),
+                valid_from: Some("2025-03-05".into()),
+                valid_to: Some("2025-03-18".into()),
+                tags: vec!["travel".into()],
+                ..Default::default()
+            })
+            .unwrap();
+        let _rm2 = re
+            .remember(RememberInput {
+                content: "Alex had lunch in Chicago on 2025-03-10.".into(),
+                valid_from: Some("2025-03-10".into()),
+                ..Default::default()
+            })
+            .unwrap();
+
+        let rout = re
+            .recall(&RecallInput {
+                query: "where did Alex go in March 2025".into(),
+                ..Default::default()
+            })
+            .unwrap();
+        assert_eq!(
+            rout.memories.first().map(|m| m.id),
+            Some(rm1.id),
+            "with real model, vacation to Tokyo must rank #1 over lunch in Chicago, got: {:?}",
+            rout.memories
+                .iter()
+                .map(|m| (m.id, m.score, m.ended, &m.content))
+                .collect::<Vec<_>>()
+        );
+    }
+}
+
+#[test]
+fn h5_04_initially_orders_earliest_fact_first() {
+    let e = engine();
+    e.remember(RememberInput {
+        content: "Ticket-101 was assigned to Marcus Vance on 2025-02-02.".into(),
+        valid_from: Some("2025-02-02".into()),
+        entities: vec![
+            EntityIn {
+                name: "Ticket-101".into(),
+                kind: Some("ticket".into()),
+                ..Default::default()
+            },
+            person("Marcus Vance"),
+        ],
+        relations: vec![rel("Ticket-101", "assigned to", "Marcus Vance", true)],
+        ..Default::default()
+    })
+    .unwrap();
+    e.remember(RememberInput {
+        content: "Ticket-101 was reopened and assigned to Elena Gomez on 2025-03-10.".into(),
+        valid_from: Some("2025-03-10".into()),
+        entities: vec![
+            EntityIn {
+                name: "Ticket-101".into(),
+                kind: Some("ticket".into()),
+                ..Default::default()
+            },
+            person("Elena Gomez"),
+        ],
+        relations: vec![rel("Ticket-101", "assigned to", "Elena Gomez", true)],
+        ..Default::default()
+    })
+    .unwrap();
+
+    let out = recall(&e, "who was Ticket-101 assigned to initially");
+    assert_eq!(
+        out.facts.first().map(|f| f.fact.as_str()),
+        Some("Ticket-101 assigned to Marcus Vance"),
+        "initial fact should be Marcus Vance, got: {:?}",
+        out.facts
+            .iter()
+            .map(|f| (f.id, f.valid_from, &f.fact, f.ended))
+            .collect::<Vec<_>>()
+    );
+    assert_eq!(
+        out.memories.first().map(|m| m.id),
+        Some(1),
+        "initial memory should be Marcus Vance, got: {:?}",
+        out.memories
+            .iter()
+            .map(|m| (m.id, m.valid_from, &m.content))
+            .collect::<Vec<_>>()
+    );
+}

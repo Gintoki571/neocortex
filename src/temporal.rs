@@ -746,6 +746,8 @@ pub fn ordering_intent(text: &str) -> bool {
         "newest event",
         "newest fact",
         "newest record",
+        "at first",
+        "in the beginning",
     ] {
         if has_phrase(&lower, phrase) {
             return true;
@@ -796,7 +798,7 @@ pub fn ordering_intent(text: &str) -> bool {
                     return true;
                 }
             }
-            "earlier" | "later" => return true,
+            "earlier" | "later" | "initially" | "originally" => return true,
             // "the first thing I do", "first place": an idiom, not a sequence.
             "first" if !matches!(next, Some("thing" | "things" | "place")) => return true,
             _ => {}
@@ -952,6 +954,7 @@ pub fn history_intent(text: &str) -> bool {
         "used to",
         "in the past",
         "at first",
+        "in the beginning",
         "no longer",
         "former",
         "formerly",
@@ -964,6 +967,7 @@ pub fn history_intent(text: &str) -> bool {
         "previously",
         "formerly",
         "originally",
+        "initially",
         "before",
         "earlier",
         "history",
@@ -2152,6 +2156,10 @@ mod tests {
             "what came after the move",
             "which one was earlier",
             "tell me the chronological order",
+            "who was Ticket-101 assigned to initially",
+            "who originally led the trial",
+            "what did we use at first",
+            "in the beginning who was on the team",
         ] {
             assert!(ordering_intent(text), "ordering_intent({text:?})");
         }
