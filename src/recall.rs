@@ -1165,25 +1165,24 @@ fn bridge_pull_facts(
         return Ok((Vec::new(), Vec::new()));
     }
 
-    let mut degree = Vec::new();
-    let mut st = engine.db.sql().prepare(
-        "SELECT entity_id,COUNT(*) FROM (
-             SELECT src AS entity_id FROM relations
-             WHERE expired_at IS NULL AND (valid_to IS NULL OR valid_to>?1)
-             UNION ALL
-             SELECT dst AS entity_id FROM relations
-             WHERE expired_at IS NULL AND (valid_to IS NULL OR valid_to>?1)
-         ) GROUP BY entity_id",
+    // Live degree of every entity (a self-loop counts at both ends), counted
+    // from one relations scan: a GROUP BY over two scans cost ~80 ms at 108k
+    // memories.
+    let mut degree: HashMap<i64, usize> = HashMap::new();
+    let mut st = engine.db.sql().prepare_cached(
+        "SELECT src,dst FROM relations
+         WHERE expired_at IS NULL AND (valid_to IS NULL OR valid_to>?1)",
     )?;
-    for row in st.query_map([cutoff], |r| {
-        Ok((r.get::<_, i64>(0)?, r.get::<_, i64>(1)? as usize))
-    })? {
-        degree.push(row?);
+    let mut rows = st.query([cutoff])?;
+    while let Some(r) = rows.next()? {
+        *degree.entry(r.get::<_, i64>(0)?).or_insert(0) += 1;
+        *degree.entry(r.get::<_, i64>(1)?).or_insert(0) += 1;
     }
-    degree.sort_by_key(|(_, count)| *count);
-    let p99 = degree
-        .get((degree.len() * 99).div_ceil(100).saturating_sub(1))
-        .map(|(_, count)| *count)
+    let mut counts: Vec<usize> = degree.values().copied().collect();
+    counts.sort_unstable();
+    let p99 = counts
+        .get((counts.len() * 99).div_ceil(100).saturating_sub(1))
+        .copied()
         .unwrap_or(usize::MAX);
 
     let query_words: HashSet<String> = text::tokens(query).into_iter().collect();
@@ -1194,10 +1193,7 @@ fn bridge_pull_facts(
     let mut ranked: Vec<(usize, f64, i64, i64)> = Vec::new();
     let mut already_present = 0;
     for bridge in bridges {
-        let count = degree
-            .iter()
-            .find_map(|(id, count)| (*id == bridge).then_some(*count))
-            .unwrap_or(0);
+        let count = degree.get(&bridge).copied().unwrap_or(0);
         if count > p99 {
             continue;
         }
