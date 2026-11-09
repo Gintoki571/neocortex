@@ -1,0 +1,6112 @@
+{
+ "now": "2026-11-02T09:00:00Z",
+ "memories": [
+  {
+   "key": "a01",
+   "content": "Solveig Marchetti took a post at the Skarvholm Boat Works drawing hull lines.",
+   "kind": "fact",
+   "tags": [
+    "career"
+   ],
+   "importance": 0.8,
+   "valid_from": "2024-11-03",
+   "entities": [
+    {
+     "name": "Solveig Marchetti",
+     "type": "person",
+     "aliases": [
+      "Sol"
+     ]
+    },
+    {
+     "name": "Skarvholm Boat Works",
+     "type": "organization"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Solveig Marchetti",
+     "predicate": "works for",
+     "target": "Skarvholm Boat Works",
+     "fact": "Solveig Marchetti works for Skarvholm Boat Works",
+     "exclusive": true,
+     "valid_from": "2024-11-03"
+    }
+   ]
+  },
+  {
+   "key": "u01o",
+   "content": "Until February 2026 Solveig Marchetti reported to Hendrik Tas as survey lead.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2024-12-02",
+   "entities": [
+    {
+     "name": "Solveig Marchetti",
+     "type": "person",
+     "aliases": [
+      "Sol"
+     ]
+    },
+    {
+     "name": "Hendrik Tas",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Solveig Marchetti",
+     "predicate": "reports to",
+     "target": "Hendrik Tas",
+     "fact": "Solveig Marchetti reports to Hendrik Tas",
+     "exclusive": true,
+     "valid_from": "2024-12-02",
+     "valid_to": "2026-02-27"
+    }
+   ],
+   "valid_to": "2026-02-27"
+  },
+  {
+   "key": "u02o",
+   "content": "Anselm Kirchner answered to Bosse Ljunggren for the winter maintenance contract.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-01-05",
+   "entities": [
+    {
+     "name": "Anselm Kirchner",
+     "type": "person",
+     "aliases": [
+      "Anse"
+     ]
+    },
+    {
+     "name": "Bosse Ljunggren",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Anselm Kirchner",
+     "predicate": "reports to",
+     "target": "Bosse Ljunggren",
+     "fact": "Anselm Kirchner reports to Bosse Ljunggren",
+     "exclusive": true,
+     "valid_from": "2025-01-05",
+     "valid_to": "2026-01-15"
+    }
+   ],
+   "valid_to": "2026-01-15"
+  },
+  {
+   "key": "r01",
+   "content": "Solveig Marchetti has been mentored by Anselm Kirchner since her first survey season.",
+   "kind": "fact",
+   "tags": [
+    "career"
+   ],
+   "importance": 0.8,
+   "valid_from": "2025-01-14",
+   "entities": [
+    {
+     "name": "Solveig Marchetti",
+     "type": "person",
+     "aliases": [
+      "Sol"
+     ]
+    },
+    {
+     "name": "Anselm Kirchner",
+     "type": "person",
+     "aliases": [
+      "Anse"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "source": "Solveig Marchetti",
+     "predicate": "mentored by",
+     "target": "Anselm Kirchner",
+     "fact": "Solveig Marchetti mentored by Anselm Kirchner",
+     "exclusive": false,
+     "valid_from": "2025-01-14"
+    }
+   ]
+  },
+  {
+   "key": "r02",
+   "content": "Anselm Kirchner is the older brother of Tuva Bergqvist; they grew up on the outer skerries.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-01-20",
+   "entities": [
+    {
+     "name": "Anselm Kirchner",
+     "type": "person",
+     "aliases": [
+      "Anse"
+     ]
+    },
+    {
+     "name": "Tuva Bergqvist",
+     "type": "person",
+     "aliases": [
+      "Tuv"
+     ]
+    }
+   ],
+   "relations": []
+  },
+  {
+   "key": "a02",
+   "content": "Anselm Kirchner tends the light on Gråsälen through the winter half of the year.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-01-21",
+   "entities": [
+    {
+     "name": "Anselm Kirchner",
+     "type": "person",
+     "aliases": [
+      "Anse"
+     ]
+    },
+    {
+     "name": "Gråsälen",
+     "type": "place"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Anselm Kirchner",
+     "predicate": "keeps the light on",
+     "target": "Gråsälen",
+     "fact": "Anselm Kirchner keeps the light on Gråsälen",
+     "exclusive": true,
+     "valid_from": "2025-01-21"
+    }
+   ]
+  },
+  {
+   "key": "u03o",
+   "content": "Tuva Bergqvist used to report to Mirela Osmani at the pharmacy stores.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-02-01",
+   "entities": [
+    {
+     "name": "Tuva Bergqvist",
+     "type": "person",
+     "aliases": [
+      "Tuv"
+     ]
+    },
+    {
+     "name": "Mirela Osmani",
+     "type": "person",
+     "aliases": [
+      "Mira"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "source": "Tuva Bergqvist",
+     "predicate": "reports to",
+     "target": "Mirela Osmani",
+     "fact": "Tuva Bergqvist reports to Mirela Osmani",
+     "exclusive": true,
+     "valid_from": "2025-02-01",
+     "valid_to": "2026-04-10"
+    }
+   ],
+   "valid_to": "2026-04-10"
+  },
+  {
+   "key": "r03",
+   "content": "Tuva Bergqvist was apprenticed to Ilkka Saarinen for three seasons of spar making.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-02-06",
+   "entities": [
+    {
+     "name": "Tuva Bergqvist",
+     "type": "person",
+     "aliases": [
+      "Tuv"
+     ]
+    },
+    {
+     "name": "Ilkka Saarinen",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Tuva Bergqvist",
+     "predicate": "was apprenticed to",
+     "target": "Ilkka Saarinen",
+     "fact": "Tuva Bergqvist was apprenticed to Ilkka Saarinen",
+     "exclusive": false,
+     "valid_from": "2025-02-06"
+    }
+   ]
+  },
+  {
+   "key": "a03",
+   "content": "Tuva Bergqvist rents the top floor of a red house in Viksund.",
+   "kind": "event",
+   "tags": [
+    "home"
+   ],
+   "importance": 0.6,
+   "valid_from": "2025-02-07",
+   "entities": [
+    {
+     "name": "Tuva Bergqvist",
+     "type": "person",
+     "aliases": [
+      "Tuv"
+     ]
+    },
+    {
+     "name": "Viksund",
+     "type": "place"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Tuva Bergqvist",
+     "predicate": "lives in",
+     "target": "Viksund",
+     "fact": "Tuva Bergqvist lives in Viksund",
+     "exclusive": true,
+     "valid_from": "2025-02-07"
+    }
+   ]
+  },
+  {
+   "key": "u04o",
+   "content": "Ilkka Saarinen was supervised by Femke Tas when the bakery ordered spars.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-02-10",
+   "entities": [
+    {
+     "name": "Ilkka Saarinen",
+     "type": "person"
+    },
+    {
+     "name": "Femke Tas",
+     "type": "person",
+     "aliases": [
+      "Fem"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "source": "Ilkka Saarinen",
+     "predicate": "reports to",
+     "target": "Femke Tas",
+     "fact": "Ilkka Saarinen reports to Femke Tas",
+     "exclusive": true,
+     "valid_from": "2025-02-10",
+     "valid_to": "2026-02-05"
+    }
+   ],
+   "valid_to": "2026-02-05"
+  },
+  {
+   "key": "r04",
+   "content": "Ilkka Saarinen shares a workshop with Mirela Osmani above the old chandlery.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-02-18",
+   "entities": [
+    {
+     "name": "Ilkka Saarinen",
+     "type": "person"
+    },
+    {
+     "name": "Mirela Osmani",
+     "type": "person",
+     "aliases": [
+      "Mira"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "source": "Ilkka Saarinen",
+     "predicate": "shares a workshop with",
+     "target": "Mirela Osmani",
+     "fact": "Ilkka Saarinen shares a workshop with Mirela Osmani",
+     "exclusive": false,
+     "valid_from": "2025-02-18"
+    }
+   ]
+  },
+  {
+   "key": "a04",
+   "content": "Ilkka Saarinen plays an alto recorder in the winter consort.",
+   "kind": "preference",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-02-19",
+   "entities": [
+    {
+     "name": "Ilkka Saarinen",
+     "type": "person"
+    },
+    {
+     "name": "alto recorder",
+     "type": "thing"
+    }
+   ],
+   "relations": []
+  },
+  {
+   "key": "u05o",
+   "content": "Mirela Osmani reported to Astrid Ljunggren during the night pharmacy rota.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-03-01",
+   "entities": [
+    {
+     "name": "Mirela Osmani",
+     "type": "person",
+     "aliases": [
+      "Mira"
+     ]
+    },
+    {
+     "name": "Astrid Ljunggren",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Mirela Osmani",
+     "predicate": "reports to",
+     "target": "Astrid Ljunggren",
+     "fact": "Mirela Osmani reports to Astrid Ljunggren",
+     "exclusive": true,
+     "valid_from": "2025-03-01",
+     "valid_to": "2026-05-22"
+    }
+   ],
+   "valid_to": "2026-05-22"
+  },
+  {
+   "key": "r05",
+   "content": "Mirela Osmani delivers the early bread round to Hendrik Tas on Tuesdays.",
+   "kind": "event",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-03-04",
+   "entities": [
+    {
+     "name": "Mirela Osmani",
+     "type": "person",
+     "aliases": [
+      "Mira"
+     ]
+    },
+    {
+     "name": "Hendrik Tas",
+     "type": "person"
+    }
+   ],
+   "relations": []
+  },
+  {
+   "key": "a05",
+   "content": "Mirela Osmani dispenses at the Kalvsund Apotek four days a week.",
+   "kind": "fact",
+   "tags": [
+    "career"
+   ],
+   "importance": 0.8,
+   "valid_from": "2025-03-05",
+   "entities": [
+    {
+     "name": "Mirela Osmani",
+     "type": "person",
+     "aliases": [
+      "Mira"
+     ]
+    },
+    {
+     "name": "Kalvsund Apotek",
+     "type": "organization"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Mirela Osmani",
+     "predicate": "works at",
+     "target": "Kalvsund Apotek",
+     "fact": "Mirela Osmani works at Kalvsund Apotek",
+     "exclusive": true,
+     "valid_from": "2025-03-05"
+    }
+   ]
+  },
+  {
+   "key": "u06o",
+   "content": "Hendrik Tas took his orders from Nikolas Weisz in the chart room.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-03-08",
+   "entities": [
+    {
+     "name": "Hendrik Tas",
+     "type": "person"
+    },
+    {
+     "name": "Nikolas Weisz",
+     "type": "person",
+     "aliases": [
+      "Niko"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "source": "Hendrik Tas",
+     "predicate": "reports to",
+     "target": "Nikolas Weisz",
+     "fact": "Hendrik Tas reports to Nikolas Weisz",
+     "exclusive": true,
+     "valid_from": "2025-03-08",
+     "valid_to": "2026-06-03"
+    }
+   ],
+   "valid_to": "2026-06-03"
+  },
+  {
+   "key": "r06",
+   "content": "Hendrik Tas has his hull and gear insured by Femke Tas, a broker in Österhamn.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-03-11",
+   "entities": [
+    {
+     "name": "Hendrik Tas",
+     "type": "person"
+    },
+    {
+     "name": "Femke Tas",
+     "type": "person",
+     "aliases": [
+      "Fem"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "source": "Hendrik Tas",
+     "predicate": "is insured by",
+     "target": "Femke Tas",
+     "fact": "Hendrik Tas is insured by Femke Tas",
+     "exclusive": false,
+     "valid_from": "2025-03-11"
+    }
+   ]
+  },
+  {
+   "key": "a06",
+   "content": "Hendrik Tas keeps four hives at the Örtagården Herb Farm.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-03-12",
+   "entities": [
+    {
+     "name": "Hendrik Tas",
+     "type": "person"
+    },
+    {
+     "name": "Örtagården Herb Farm",
+     "type": "organization"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Hendrik Tas",
+     "predicate": "keeps hives at",
+     "target": "Örtagården Herb Farm",
+     "fact": "Hendrik Tas keeps hives at Örtagården Herb Farm",
+     "exclusive": true,
+     "valid_from": "2025-03-12"
+    }
+   ]
+  },
+  {
+   "key": "u07o",
+   "content": "Femke Tas answered to Émile Wyss on the winter market committee.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-03-15",
+   "entities": [
+    {
+     "name": "Femke Tas",
+     "type": "person",
+     "aliases": [
+      "Fem"
+     ]
+    },
+    {
+     "name": "Émile Wyss",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Femke Tas",
+     "predicate": "reports to",
+     "target": "Émile Wyss",
+     "fact": "Femke Tas reports to Émile Wyss",
+     "exclusive": true,
+     "valid_from": "2025-03-15",
+     "valid_to": "2026-03-20"
+    }
+   ],
+   "valid_to": "2026-03-20"
+  },
+  {
+   "key": "r07",
+   "content": "Femke Tas bakes rye loaves for Bosse Ljunggren's harbour kiosk every Friday.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-03-19",
+   "entities": [
+    {
+     "name": "Femke Tas",
+     "type": "person",
+     "aliases": [
+      "Fem"
+     ]
+    },
+    {
+     "name": "Bosse Ljunggren",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Femke Tas",
+     "predicate": "bakes for",
+     "target": "Bosse Ljunggren",
+     "fact": "Femke Tas bakes for Bosse Ljunggren",
+     "exclusive": false,
+     "valid_from": "2025-03-19"
+    }
+   ]
+  },
+  {
+   "key": "a07",
+   "content": "Femke Tas runs the Saltkvarn Bakery with her cousin.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-03-20",
+   "entities": [
+    {
+     "name": "Femke Tas",
+     "type": "person",
+     "aliases": [
+      "Fem"
+     ]
+    },
+    {
+     "name": "Saltkvarn Bakery",
+     "type": "organization"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Femke Tas",
+     "predicate": "runs",
+     "target": "Saltkvarn Bakery",
+     "fact": "Femke Tas runs Saltkvarn Bakery",
+     "exclusive": true,
+     "valid_from": "2025-03-20"
+    }
+   ]
+  },
+  {
+   "key": "u08o",
+   "content": "Bosse Ljunggren was hired under Priya Ramanathan for the herring survey.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-03-24",
+   "entities": [
+    {
+     "name": "Bosse Ljunggren",
+     "type": "person"
+    },
+    {
+     "name": "Priya Ramanathan",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Bosse Ljunggren",
+     "predicate": "reports to",
+     "target": "Priya Ramanathan",
+     "fact": "Bosse Ljunggren reports to Priya Ramanathan",
+     "exclusive": true,
+     "valid_from": "2025-03-24",
+     "valid_to": "2026-04-30"
+    }
+   ],
+   "valid_to": "2026-04-30"
+  },
+  {
+   "key": "r08",
+   "content": "Bosse Ljunggren fishes the spring herring with Astrid Ljunggren out of the same boat.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-03-27",
+   "entities": [
+    {
+     "name": "Bosse Ljunggren",
+     "type": "person"
+    },
+    {
+     "name": "Astrid Ljunggren",
+     "type": "person"
+    }
+   ],
+   "relations": []
+  },
+  {
+   "key": "a08",
+   "content": "Bosse Ljunggren moors his ketch at Vindskär between trips.",
+   "kind": "event",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-03-28",
+   "entities": [
+    {
+     "name": "Bosse Ljunggren",
+     "type": "person"
+    },
+    {
+     "name": "Vindskär",
+     "type": "place"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Bosse Ljunggren",
+     "predicate": "moors at",
+     "target": "Vindskär",
+     "fact": "Bosse Ljunggren moors at Vindskär",
+     "exclusive": true,
+     "valid_from": "2025-03-28"
+    }
+   ]
+  },
+  {
+   "key": "u09o",
+   "content": "Astrid Ljunggren reported to Kavi Ramanathan in the scouting year.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-03-30",
+   "entities": [
+    {
+     "name": "Astrid Ljunggren",
+     "type": "person"
+    },
+    {
+     "name": "Kavi Ramanathan",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Astrid Ljunggren",
+     "predicate": "reports to",
+     "target": "Kavi Ramanathan",
+     "fact": "Astrid Ljunggren reports to Kavi Ramanathan",
+     "exclusive": true,
+     "valid_from": "2025-03-30",
+     "valid_to": "2026-06-15"
+    }
+   ],
+   "valid_to": "2026-06-15"
+  },
+  {
+   "key": "r09",
+   "content": "Astrid Ljunggren has cared for Nikolas Weisz since his fall from the pier ladder.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-04-02",
+   "entities": [
+    {
+     "name": "Astrid Ljunggren",
+     "type": "person"
+    },
+    {
+     "name": "Nikolas Weisz",
+     "type": "person",
+     "aliases": [
+      "Niko"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "source": "Astrid Ljunggren",
+     "predicate": "cares for",
+     "target": "Nikolas Weisz",
+     "fact": "Astrid Ljunggren cares for Nikolas Weisz",
+     "exclusive": false,
+     "valid_from": "2025-04-02"
+    }
+   ]
+  },
+  {
+   "key": "a09",
+   "content": "Astrid Ljunggren works nights at the Rävhult Clinic.",
+   "kind": "fact",
+   "tags": [
+    "career"
+   ],
+   "importance": 0.8,
+   "valid_from": "2025-04-03",
+   "entities": [
+    {
+     "name": "Astrid Ljunggren",
+     "type": "person"
+    },
+    {
+     "name": "Rävhult Clinic",
+     "type": "organization"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Astrid Ljunggren",
+     "predicate": "works at",
+     "target": "Rävhult Clinic",
+     "fact": "Astrid Ljunggren works at Rävhult Clinic",
+     "exclusive": true,
+     "valid_from": "2025-04-03"
+    }
+   ]
+  },
+  {
+   "key": "u10o",
+   "content": "Nikolas Weisz answered to Liese Malan for the seed library survey.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-04-06",
+   "entities": [
+    {
+     "name": "Nikolas Weisz",
+     "type": "person",
+     "aliases": [
+      "Niko"
+     ]
+    },
+    {
+     "name": "Liese Malan",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Nikolas Weisz",
+     "predicate": "reports to",
+     "target": "Liese Malan",
+     "fact": "Nikolas Weisz reports to Liese Malan",
+     "exclusive": true,
+     "valid_from": "2025-04-06",
+     "valid_to": "2026-07-01"
+    }
+   ],
+   "valid_to": "2026-07-01"
+  },
+  {
+   "key": "r10",
+   "content": "Nikolas Weisz prepares the harbour charts together with Émile Wyss.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-04-09",
+   "entities": [
+    {
+     "name": "Nikolas Weisz",
+     "type": "person",
+     "aliases": [
+      "Niko"
+     ]
+    },
+    {
+     "name": "Émile Wyss",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Nikolas Weisz",
+     "predicate": "draws charts with",
+     "target": "Émile Wyss",
+     "fact": "Nikolas Weisz draws charts with Émile Wyss",
+     "exclusive": false,
+     "valid_from": "2025-04-09"
+    }
+   ]
+  },
+  {
+   "key": "a10",
+   "content": "Nikolas Weisz is on the payroll of Halvorsen Cartography in Norrvik.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-04-10",
+   "entities": [
+    {
+     "name": "Nikolas Weisz",
+     "type": "person",
+     "aliases": [
+      "Niko"
+     ]
+    },
+    {
+     "name": "Halvorsen Cartography",
+     "type": "organization"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Nikolas Weisz",
+     "predicate": "works for",
+     "target": "Halvorsen Cartography",
+     "fact": "Nikolas Weisz works for Halvorsen Cartography",
+     "exclusive": true,
+     "valid_from": "2025-04-10"
+    }
+   ]
+  },
+  {
+   "key": "r11",
+   "content": "Émile Wyss translates the survey notes for Priya Ramanathan every winter.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-04-17",
+   "entities": [
+    {
+     "name": "Émile Wyss",
+     "type": "person"
+    },
+    {
+     "name": "Priya Ramanathan",
+     "type": "person"
+    }
+   ],
+   "relations": []
+  },
+  {
+   "key": "a11",
+   "content": "Émile Wyss keeps a letterpress studio in Björksta.",
+   "kind": "note",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-04-18",
+   "entities": [
+    {
+     "name": "Émile Wyss",
+     "type": "person"
+    },
+    {
+     "name": "Björksta",
+     "type": "place"
+    }
+   ],
+   "relations": []
+  },
+  {
+   "key": "r12",
+   "content": "Priya Ramanathan sits on the same grant panel as Kavi Ramanathan.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-04-24",
+   "entities": [
+    {
+     "name": "Priya Ramanathan",
+     "type": "person"
+    },
+    {
+     "name": "Kavi Ramanathan",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Priya Ramanathan",
+     "predicate": "sits on a grant panel with",
+     "target": "Kavi Ramanathan",
+     "fact": "Priya Ramanathan sits on a grant panel with Kavi Ramanathan",
+     "exclusive": false,
+     "valid_from": "2025-04-24"
+    }
+   ]
+  },
+  {
+   "key": "a12",
+   "content": "Priya Ramanathan analyses current data for Nordhavn Hydrographic Survey.",
+   "kind": "fact",
+   "tags": [
+    "career"
+   ],
+   "importance": 0.8,
+   "valid_from": "2025-04-25",
+   "entities": [
+    {
+     "name": "Priya Ramanathan",
+     "type": "person"
+    },
+    {
+     "name": "Nordhavn Hydrographic Survey",
+     "type": "organization"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Priya Ramanathan",
+     "predicate": "works for",
+     "target": "Nordhavn Hydrographic Survey",
+     "fact": "Priya Ramanathan works for Nordhavn Hydrographic Survey",
+     "exclusive": true,
+     "valid_from": "2025-04-25"
+    }
+   ]
+  },
+  {
+   "key": "r13",
+   "content": "Kavi Ramanathan taught Liese Malan biology in her last school year.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-05-02",
+   "entities": [
+    {
+     "name": "Kavi Ramanathan",
+     "type": "person"
+    },
+    {
+     "name": "Liese Malan",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Kavi Ramanathan",
+     "predicate": "taught",
+     "target": "Liese Malan",
+     "fact": "Kavi Ramanathan taught Liese Malan",
+     "exclusive": false,
+     "valid_from": "2025-05-02"
+    }
+   ]
+  },
+  {
+   "key": "a13",
+   "content": "Kavi Ramanathan leads the Skogsbrynet Scout Group on weekend hikes.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-05-03",
+   "entities": [
+    {
+     "name": "Kavi Ramanathan",
+     "type": "person"
+    },
+    {
+     "name": "Skogsbrynet Scout Group",
+     "type": "organization"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Kavi Ramanathan",
+     "predicate": "leads",
+     "target": "Skogsbrynet Scout Group",
+     "fact": "Kavi Ramanathan leads Skogsbrynet Scout Group",
+     "exclusive": true,
+     "valid_from": "2025-05-03"
+    }
+   ]
+  },
+  {
+   "key": "r14",
+   "content": "Liese Malan is the aunt of Teodor Malan and taught him to row.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-05-09",
+   "entities": [
+    {
+     "name": "Liese Malan",
+     "type": "person"
+    },
+    {
+     "name": "Teodor Malan",
+     "type": "person"
+    }
+   ],
+   "relations": []
+  },
+  {
+   "key": "a14",
+   "content": "Liese Malan curates the Sälgen Botanical Garden's seed library.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-05-10",
+   "entities": [
+    {
+     "name": "Liese Malan",
+     "type": "person"
+    },
+    {
+     "name": "Sälgen Botanical Garden",
+     "type": "organization"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Liese Malan",
+     "predicate": "curates",
+     "target": "Sälgen Botanical Garden",
+     "fact": "Liese Malan curates Sälgen Botanical Garden",
+     "exclusive": true,
+     "valid_from": "2025-05-10"
+    }
+   ]
+  },
+  {
+   "key": "r15",
+   "content": "Teodor Malan has lodged with Ingrid Solheim since he moved to the coast.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-05-16",
+   "entities": [
+    {
+     "name": "Teodor Malan",
+     "type": "person"
+    },
+    {
+     "name": "Ingrid Solheim",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Teodor Malan",
+     "predicate": "lodges with",
+     "target": "Ingrid Solheim",
+     "fact": "Teodor Malan lodges with Ingrid Solheim",
+     "exclusive": false,
+     "valid_from": "2025-05-16"
+    }
+   ]
+  },
+  {
+   "key": "a15",
+   "content": "Teodor Malan sails a Folkboat he named Nässla.",
+   "kind": "preference",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-05-17",
+   "entities": [
+    {
+     "name": "Teodor Malan",
+     "type": "person"
+    },
+    {
+     "name": "Nässla",
+     "type": "thing"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Teodor Malan",
+     "predicate": "sails",
+     "target": "Nässla",
+     "fact": "Teodor Malan sails Nässla",
+     "exclusive": true,
+     "valid_from": "2025-05-17"
+    }
+   ]
+  },
+  {
+   "key": "u11o",
+   "content": "Ingrid Solheim was overseen by Teodor Malan during the pilot trial.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-05-20",
+   "entities": [
+    {
+     "name": "Ingrid Solheim",
+     "type": "person"
+    },
+    {
+     "name": "Teodor Malan",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Ingrid Solheim",
+     "predicate": "reports to",
+     "target": "Teodor Malan",
+     "fact": "Ingrid Solheim reports to Teodor Malan",
+     "exclusive": true,
+     "valid_from": "2025-05-20",
+     "valid_to": "2026-02-12"
+    }
+   ],
+   "valid_to": "2026-02-12"
+  },
+  {
+   "key": "r16",
+   "content": "Ingrid Solheim trained Marek Doležal as a harbour pilot one winter.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-05-23",
+   "entities": [
+    {
+     "name": "Ingrid Solheim",
+     "type": "person"
+    },
+    {
+     "name": "Marek Doležal",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Ingrid Solheim",
+     "predicate": "trained",
+     "target": "Marek Doležal",
+     "fact": "Ingrid Solheim trained Marek Doležal",
+     "exclusive": false,
+     "valid_from": "2025-05-23"
+    }
+   ]
+  },
+  {
+   "key": "a16",
+   "content": "Ingrid Solheim keeps a flat in Hamnvik near the pilot station.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-05-24",
+   "entities": [
+    {
+     "name": "Ingrid Solheim",
+     "type": "person"
+    },
+    {
+     "name": "Hamnvik",
+     "type": "place"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Ingrid Solheim",
+     "predicate": "lives in",
+     "target": "Hamnvik",
+     "fact": "Ingrid Solheim lives in Hamnvik",
+     "exclusive": true,
+     "valid_from": "2025-05-24"
+    }
+   ]
+  },
+  {
+   "key": "u12o",
+   "content": "Marek Doležal reported to Sofija Doležal at the reading room depot.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-05-28",
+   "entities": [
+    {
+     "name": "Marek Doležal",
+     "type": "person"
+    },
+    {
+     "name": "Sofija Doležal",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Marek Doležal",
+     "predicate": "reports to",
+     "target": "Sofija Doležal",
+     "fact": "Marek Doležal reports to Sofija Doležal",
+     "exclusive": true,
+     "valid_from": "2025-05-28",
+     "valid_to": "2026-08-05"
+    }
+   ],
+   "valid_to": "2026-08-05"
+  },
+  {
+   "key": "r17",
+   "content": "Marek Doležal is married to Sofija Doležal; the wedding was in Tallvik.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-05-30",
+   "entities": [
+    {
+     "name": "Marek Doležal",
+     "type": "person"
+    },
+    {
+     "name": "Sofija Doležal",
+     "type": "person"
+    }
+   ],
+   "relations": []
+  },
+  {
+   "key": "a17",
+   "content": "Marek Doležal overhauls the engines of the Kalvsund Ferry Line fleet.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-05-31",
+   "entities": [
+    {
+     "name": "Marek Doležal",
+     "type": "person"
+    },
+    {
+     "name": "Kalvsund Ferry Line",
+     "type": "organization"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Marek Doležal",
+     "predicate": "works for",
+     "target": "Kalvsund Ferry Line",
+     "fact": "Marek Doležal works for Kalvsund Ferry Line",
+     "exclusive": true,
+     "valid_from": "2025-05-31"
+    }
+   ]
+  },
+  {
+   "key": "u13o",
+   "content": "Sofija Doležal answered to Yara Benitez in the fish hall kitchen.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-06-04",
+   "entities": [
+    {
+     "name": "Sofija Doležal",
+     "type": "person"
+    },
+    {
+     "name": "Yara Benitez",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Sofija Doležal",
+     "predicate": "reports to",
+     "target": "Yara Benitez",
+     "fact": "Sofija Doležal reports to Yara Benitez",
+     "exclusive": true,
+     "valid_from": "2025-06-04",
+     "valid_to": "2026-05-09"
+    }
+   ],
+   "valid_to": "2026-05-09"
+  },
+  {
+   "key": "r18",
+   "content": "Sofija Doležal supervises Yara Benitez on the evening shift.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-06-06",
+   "entities": [
+    {
+     "name": "Sofija Doležal",
+     "type": "person"
+    },
+    {
+     "name": "Yara Benitez",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Sofija Doležal",
+     "predicate": "supervises",
+     "target": "Yara Benitez",
+     "fact": "Sofija Doležal supervises Yara Benitez",
+     "exclusive": false,
+     "valid_from": "2025-06-06"
+    }
+   ]
+  },
+  {
+   "key": "a18",
+   "content": "Sofija Doležal runs the Kalvøya reading room and keeps it open through the summer.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-06-07",
+   "entities": [
+    {
+     "name": "Sofija Doležal",
+     "type": "person"
+    },
+    {
+     "name": "Kalvøya reading room",
+     "type": "thing"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Sofija Doležal",
+     "predicate": "runs",
+     "target": "Kalvøya reading room",
+     "fact": "Sofija Doležal runs Kalvøya reading room",
+     "exclusive": true,
+     "valid_from": "2025-06-07"
+    }
+   ]
+  },
+  {
+   "key": "u14o",
+   "content": "Yara Benitez took orders from Nelson Benitez on the galley boat.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-06-11",
+   "entities": [
+    {
+     "name": "Yara Benitez",
+     "type": "person"
+    },
+    {
+     "name": "Nelson Benitez",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Yara Benitez",
+     "predicate": "reports to",
+     "target": "Nelson Benitez",
+     "fact": "Yara Benitez reports to Nelson Benitez",
+     "exclusive": true,
+     "valid_from": "2025-06-11",
+     "valid_to": "2026-06-26"
+    }
+   ],
+   "valid_to": "2026-06-26"
+  },
+  {
+   "key": "r19",
+   "content": "Yara Benitez shares the galley shift with Nelson Benitez on the fish hall boat.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-06-13",
+   "entities": [
+    {
+     "name": "Yara Benitez",
+     "type": "person"
+    },
+    {
+     "name": "Nelson Benitez",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Yara Benitez",
+     "predicate": "shares a galley shift with",
+     "target": "Nelson Benitez",
+     "fact": "Yara Benitez shares a galley shift with Nelson Benitez",
+     "exclusive": false,
+     "valid_from": "2025-06-13"
+    }
+   ]
+  },
+  {
+   "key": "a19",
+   "content": "Yara Benitez cooks at the Laxen Fish Hall on the north quay.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-06-14",
+   "entities": [
+    {
+     "name": "Yara Benitez",
+     "type": "person"
+    },
+    {
+     "name": "Laxen Fish Hall",
+     "type": "organization"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Yara Benitez",
+     "predicate": "cooks at",
+     "target": "Laxen Fish Hall",
+     "fact": "Yara Benitez cooks at Laxen Fish Hall",
+     "exclusive": true,
+     "valid_from": "2025-06-14"
+    }
+   ]
+  },
+  {
+   "key": "u15o",
+   "content": "Nelson Benitez reported to Ferran Quintero for the dive season.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-06-18",
+   "entities": [
+    {
+     "name": "Nelson Benitez",
+     "type": "person"
+    },
+    {
+     "name": "Ferran Quintero",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Nelson Benitez",
+     "predicate": "reports to",
+     "target": "Ferran Quintero",
+     "fact": "Nelson Benitez reports to Ferran Quintero",
+     "exclusive": true,
+     "valid_from": "2025-06-18",
+     "valid_to": "2026-07-14"
+    }
+   ],
+   "valid_to": "2026-07-14"
+  },
+  {
+   "key": "r20",
+   "content": "Nelson Benitez crews the dive boat for Ferran Quintero on weekends.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-06-20",
+   "entities": [
+    {
+     "name": "Nelson Benitez",
+     "type": "person"
+    },
+    {
+     "name": "Ferran Quintero",
+     "type": "person"
+    }
+   ],
+   "relations": []
+  },
+  {
+   "key": "a20",
+   "content": "Nelson Benitez grew up in Mossbacka, two hours inland.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-06-21",
+   "entities": [
+    {
+     "name": "Nelson Benitez",
+     "type": "person"
+    },
+    {
+     "name": "Mossbacka",
+     "type": "place"
+    }
+   ],
+   "relations": []
+  },
+  {
+   "key": "u16o",
+   "content": "Ferran Quintero was supervised by Rosalind Achebe during the outbreak survey.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-06-25",
+   "entities": [
+    {
+     "name": "Ferran Quintero",
+     "type": "person"
+    },
+    {
+     "name": "Rosalind Achebe",
+     "type": "person",
+     "aliases": [
+      "Roz"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "source": "Ferran Quintero",
+     "predicate": "reports to",
+     "target": "Rosalind Achebe",
+     "fact": "Ferran Quintero reports to Rosalind Achebe",
+     "exclusive": true,
+     "valid_from": "2025-06-25",
+     "valid_to": "2026-08-19"
+    }
+   ],
+   "valid_to": "2026-08-19"
+  },
+  {
+   "key": "r21",
+   "content": "Ferran Quintero co-owns the dive school with Rosalind Achebe.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-06-27",
+   "entities": [
+    {
+     "name": "Ferran Quintero",
+     "type": "person"
+    },
+    {
+     "name": "Rosalind Achebe",
+     "type": "person",
+     "aliases": [
+      "Roz"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "source": "Ferran Quintero",
+     "predicate": "co-owns a business with",
+     "target": "Rosalind Achebe",
+     "fact": "Ferran Quintero co-owns a business with Rosalind Achebe",
+     "exclusive": false,
+     "valid_from": "2025-06-27"
+    }
+   ]
+  },
+  {
+   "key": "a21",
+   "content": "Ferran Quintero teaches wreck courses for Havsörn Diving School.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-06-28",
+   "entities": [
+    {
+     "name": "Ferran Quintero",
+     "type": "person"
+    },
+    {
+     "name": "Havsörn Diving School",
+     "type": "organization"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Ferran Quintero",
+     "predicate": "teaches for",
+     "target": "Havsörn Diving School",
+     "fact": "Ferran Quintero teaches for Havsörn Diving School",
+     "exclusive": true,
+     "valid_from": "2025-06-28"
+    }
+   ]
+  },
+  {
+   "key": "r22",
+   "content": "Rosalind Achebe reviews the outbreak reports that Chidi Achebe files from the coast.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-07-04",
+   "entities": [
+    {
+     "name": "Rosalind Achebe",
+     "type": "person",
+     "aliases": [
+      "Roz"
+     ]
+    },
+    {
+     "name": "Chidi Achebe",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Rosalind Achebe",
+     "predicate": "reviews the reports of",
+     "target": "Chidi Achebe",
+     "fact": "Rosalind Achebe reviews the reports of Chidi Achebe",
+     "exclusive": false,
+     "valid_from": "2025-07-04"
+    }
+   ]
+  },
+  {
+   "key": "a22",
+   "content": "Rosalind Achebe holds a research post at the Kalvsund Marine Institute.",
+   "kind": "fact",
+   "tags": [
+    "career"
+   ],
+   "importance": 0.8,
+   "valid_from": "2025-07-05",
+   "entities": [
+    {
+     "name": "Rosalind Achebe",
+     "type": "person",
+     "aliases": [
+      "Roz"
+     ]
+    },
+    {
+     "name": "Kalvsund Marine Institute",
+     "type": "organization"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Rosalind Achebe",
+     "predicate": "works at",
+     "target": "Kalvsund Marine Institute",
+     "fact": "Rosalind Achebe works at Kalvsund Marine Institute",
+     "exclusive": true,
+     "valid_from": "2025-07-05"
+    }
+   ]
+  },
+  {
+   "key": "u17o",
+   "content": "Chidi Achebe answered to Johanna Pihl on the radio watch roster.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-07-09",
+   "entities": [
+    {
+     "name": "Chidi Achebe",
+     "type": "person"
+    },
+    {
+     "name": "Johanna Pihl",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Chidi Achebe",
+     "predicate": "reports to",
+     "target": "Johanna Pihl",
+     "fact": "Chidi Achebe reports to Johanna Pihl",
+     "exclusive": true,
+     "valid_from": "2025-07-09",
+     "valid_to": "2026-03-11"
+    }
+   ],
+   "valid_to": "2026-03-11"
+  },
+  {
+   "key": "r23",
+   "content": "Chidi Achebe shares the radio watch with Johanna Pihl on storm nights.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-07-11",
+   "entities": [
+    {
+     "name": "Chidi Achebe",
+     "type": "person"
+    },
+    {
+     "name": "Johanna Pihl",
+     "type": "person"
+    }
+   ],
+   "relations": []
+  },
+  {
+   "key": "a23",
+   "content": "Chidi Achebe keeps the transmitter running at Morkullan Observatory.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-07-12",
+   "entities": [
+    {
+     "name": "Chidi Achebe",
+     "type": "person"
+    },
+    {
+     "name": "Morkullan Observatory",
+     "type": "organization"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Chidi Achebe",
+     "predicate": "maintains equipment at",
+     "target": "Morkullan Observatory",
+     "fact": "Chidi Achebe maintains equipment at Morkullan Observatory",
+     "exclusive": true,
+     "valid_from": "2025-07-12"
+    }
+   ]
+  },
+  {
+   "key": "u18o",
+   "content": "Johanna Pihl reported to Valtteri Pihl in the sail loft.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-07-16",
+   "entities": [
+    {
+     "name": "Johanna Pihl",
+     "type": "person"
+    },
+    {
+     "name": "Valtteri Pihl",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Johanna Pihl",
+     "predicate": "reports to",
+     "target": "Valtteri Pihl",
+     "fact": "Johanna Pihl reports to Valtteri Pihl",
+     "exclusive": true,
+     "valid_from": "2025-07-16",
+     "valid_to": "2026-04-02"
+    }
+   ],
+   "valid_to": "2026-04-02"
+  },
+  {
+   "key": "r24",
+   "content": "Johanna Pihl fires glass in the same kiln as Valtteri Pihl.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-07-18",
+   "entities": [
+    {
+     "name": "Johanna Pihl",
+     "type": "person"
+    },
+    {
+     "name": "Valtteri Pihl",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Johanna Pihl",
+     "predicate": "shares a kiln with",
+     "target": "Valtteri Pihl",
+     "fact": "Johanna Pihl shares a kiln with Valtteri Pihl",
+     "exclusive": false,
+     "valid_from": "2025-07-18"
+    }
+   ]
+  },
+  {
+   "key": "a24",
+   "content": "Johanna Pihl blows the lab glassware sold by Tallvik Glassworks.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-07-19",
+   "entities": [
+    {
+     "name": "Johanna Pihl",
+     "type": "person"
+    },
+    {
+     "name": "Tallvik Glassworks",
+     "type": "organization"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Johanna Pihl",
+     "predicate": "works at",
+     "target": "Tallvik Glassworks",
+     "fact": "Johanna Pihl works at Tallvik Glassworks",
+     "exclusive": true,
+     "valid_from": "2025-07-19"
+    }
+   ]
+  },
+  {
+   "key": "u19o",
+   "content": "Valtteri Pihl took his orders from Ewa Nowicka at the press.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-07-23",
+   "entities": [
+    {
+     "name": "Valtteri Pihl",
+     "type": "person"
+    },
+    {
+     "name": "Ewa Nowicka",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Valtteri Pihl",
+     "predicate": "reports to",
+     "target": "Ewa Nowicka",
+     "fact": "Valtteri Pihl reports to Ewa Nowicka",
+     "exclusive": true,
+     "valid_from": "2025-07-23",
+     "valid_to": "2026-05-14"
+    }
+   ],
+   "valid_to": "2026-05-14"
+  },
+  {
+   "key": "r25",
+   "content": "Valtteri Pihl stitches canvas covers for Ewa Nowicka's press.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-07-25",
+   "entities": [
+    {
+     "name": "Valtteri Pihl",
+     "type": "person"
+    },
+    {
+     "name": "Ewa Nowicka",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Valtteri Pihl",
+     "predicate": "stitches covers for",
+     "target": "Ewa Nowicka",
+     "fact": "Valtteri Pihl stitches covers for Ewa Nowicka",
+     "exclusive": false,
+     "valid_from": "2025-07-25"
+    }
+   ]
+  },
+  {
+   "key": "a25",
+   "content": "Valtteri Pihl cuts and sews at Österhamn Sailmakers.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-07-26",
+   "entities": [
+    {
+     "name": "Valtteri Pihl",
+     "type": "person"
+    },
+    {
+     "name": "Österhamn Sailmakers",
+     "type": "organization"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Valtteri Pihl",
+     "predicate": "works at",
+     "target": "Österhamn Sailmakers",
+     "fact": "Valtteri Pihl works at Österhamn Sailmakers",
+     "exclusive": true,
+     "valid_from": "2025-07-26"
+    }
+   ]
+  },
+  {
+   "key": "u20o",
+   "content": "Ewa Nowicka answered to Tadeusz Nowicki during the concert season.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-07-30",
+   "entities": [
+    {
+     "name": "Ewa Nowicka",
+     "type": "person"
+    },
+    {
+     "name": "Tadeusz Nowicki",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Ewa Nowicka",
+     "predicate": "reports to",
+     "target": "Tadeusz Nowicki",
+     "fact": "Ewa Nowicka reports to Tadeusz Nowicki",
+     "exclusive": true,
+     "valid_from": "2025-07-30",
+     "valid_to": "2026-06-05"
+    }
+   ],
+   "valid_to": "2026-06-05"
+  },
+  {
+   "key": "r26",
+   "content": "Ewa Nowicka prints the concert programmes for Tadeusz Nowicki.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-08-01",
+   "entities": [
+    {
+     "name": "Ewa Nowicka",
+     "type": "person"
+    },
+    {
+     "name": "Tadeusz Nowicki",
+     "type": "person"
+    }
+   ],
+   "relations": []
+  },
+  {
+   "key": "a26",
+   "content": "Ewa Nowicka presses her editions in a barn outside Lerbäck.",
+   "kind": "note",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-08-02",
+   "entities": [
+    {
+     "name": "Ewa Nowicka",
+     "type": "person"
+    },
+    {
+     "name": "Lerbäck",
+     "type": "place"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Ewa Nowicka",
+     "predicate": "works from",
+     "target": "Lerbäck",
+     "fact": "Ewa Nowicka works from Lerbäck",
+     "exclusive": true,
+     "valid_from": "2025-08-02"
+    }
+   ]
+  },
+  {
+   "key": "r27",
+   "content": "Tadeusz Nowicki tunes the harpsichord that Ruth Amsler keeps in the chapel.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-08-08",
+   "entities": [
+    {
+     "name": "Tadeusz Nowicki",
+     "type": "person"
+    },
+    {
+     "name": "Ruth Amsler",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Tadeusz Nowicki",
+     "predicate": "tunes instruments for",
+     "target": "Ruth Amsler",
+     "fact": "Tadeusz Nowicki tunes instruments for Ruth Amsler",
+     "exclusive": false,
+     "valid_from": "2025-08-08"
+    }
+   ]
+  },
+  {
+   "key": "a27",
+   "content": "Tadeusz Nowicki coxes the eight of the Kalvsund Rowing Club.",
+   "kind": "event",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-08-09",
+   "entities": [
+    {
+     "name": "Tadeusz Nowicki",
+     "type": "person"
+    },
+    {
+     "name": "Kalvsund Rowing Club",
+     "type": "organization"
+    }
+   ],
+   "relations": []
+  },
+  {
+   "key": "r28",
+   "content": "Ruth Amsler restores the old instruments that Beat Amsler finds at auctions.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-08-15",
+   "entities": [
+    {
+     "name": "Ruth Amsler",
+     "type": "person"
+    },
+    {
+     "name": "Beat Amsler",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Ruth Amsler",
+     "predicate": "restores instruments for",
+     "target": "Beat Amsler",
+     "fact": "Ruth Amsler restores instruments for Beat Amsler",
+     "exclusive": false,
+     "valid_from": "2025-08-15"
+    }
+   ]
+  },
+  {
+   "key": "a28",
+   "content": "Ruth Amsler rents a bench at the Torvik Instrument Workshop.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-08-16",
+   "entities": [
+    {
+     "name": "Ruth Amsler",
+     "type": "person"
+    },
+    {
+     "name": "Torvik Instrument Workshop",
+     "type": "organization"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Ruth Amsler",
+     "predicate": "works at",
+     "target": "Torvik Instrument Workshop",
+     "fact": "Ruth Amsler works at Torvik Instrument Workshop",
+     "exclusive": true,
+     "valid_from": "2025-08-16"
+    }
+   ]
+  },
+  {
+   "key": "r29",
+   "content": "Beat Amsler delivers cheese to Aino Kettunen's market stall.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-08-22",
+   "entities": [
+    {
+     "name": "Beat Amsler",
+     "type": "person"
+    },
+    {
+     "name": "Aino Kettunen",
+     "type": "person",
+     "aliases": [
+      "Ainu"
+     ]
+    }
+   ],
+   "relations": []
+  },
+  {
+   "key": "a29",
+   "content": "Beat Amsler sells at the Saturday market behind the Fjordlyckan Hotel.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-08-23",
+   "entities": [
+    {
+     "name": "Beat Amsler",
+     "type": "person"
+    },
+    {
+     "name": "Fjordlyckan Hotel",
+     "type": "organization"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Beat Amsler",
+     "predicate": "trades at",
+     "target": "Fjordlyckan Hotel",
+     "fact": "Beat Amsler trades at Fjordlyckan Hotel",
+     "exclusive": true,
+     "valid_from": "2025-08-23"
+    }
+   ]
+  },
+  {
+   "key": "r30",
+   "content": "Aino Kettunen inspects the catch that Santeri Kettunen lands each morning.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-08-29",
+   "entities": [
+    {
+     "name": "Aino Kettunen",
+     "type": "person",
+     "aliases": [
+      "Ainu"
+     ]
+    },
+    {
+     "name": "Santeri Kettunen",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Aino Kettunen",
+     "predicate": "inspects the catch of",
+     "target": "Santeri Kettunen",
+     "fact": "Aino Kettunen inspects the catch of Santeri Kettunen",
+     "exclusive": false,
+     "valid_from": "2025-08-29"
+    }
+   ]
+  },
+  {
+   "key": "a30",
+   "content": "Aino Kettunen is stationed at the Brännö Fish Co-op weighing hall.",
+   "kind": "fact",
+   "tags": [
+    "career"
+   ],
+   "importance": 0.8,
+   "valid_from": "2025-08-30",
+   "entities": [
+    {
+     "name": "Aino Kettunen",
+     "type": "person",
+     "aliases": [
+      "Ainu"
+     ]
+    },
+    {
+     "name": "Brännö Fish Co-op",
+     "type": "organization"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Aino Kettunen",
+     "predicate": "works at",
+     "target": "Brännö Fish Co-op",
+     "fact": "Aino Kettunen works at Brännö Fish Co-op",
+     "exclusive": true,
+     "valid_from": "2025-08-30"
+    }
+   ]
+  },
+  {
+   "key": "r31",
+   "content": "Santeri Kettunen boards with Marisol Cabrera through the winter months.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-09-05",
+   "entities": [
+    {
+     "name": "Santeri Kettunen",
+     "type": "person"
+    },
+    {
+     "name": "Marisol Cabrera",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Santeri Kettunen",
+     "predicate": "boards with",
+     "target": "Marisol Cabrera",
+     "fact": "Santeri Kettunen boards with Marisol Cabrera",
+     "exclusive": false,
+     "valid_from": "2025-09-05"
+    }
+   ]
+  },
+  {
+   "key": "a31",
+   "content": "Santeri Kettunen stores his ladders and scaffolding in Sundby.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-09-06",
+   "entities": [
+    {
+     "name": "Santeri Kettunen",
+     "type": "person"
+    },
+    {
+     "name": "Sundby",
+     "type": "place"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Santeri Kettunen",
+     "predicate": "keeps his gear in",
+     "target": "Sundby",
+     "fact": "Santeri Kettunen keeps his gear in Sundby",
+     "exclusive": true,
+     "valid_from": "2025-09-06"
+    }
+   ]
+  },
+  {
+   "key": "r32",
+   "content": "Marisol Cabrera buys the café's fish from Ove Lindblad every morning.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-09-12",
+   "entities": [
+    {
+     "name": "Marisol Cabrera",
+     "type": "person"
+    },
+    {
+     "name": "Ove Lindblad",
+     "type": "person"
+    }
+   ],
+   "relations": []
+  },
+  {
+   "key": "a32",
+   "content": "Marisol Cabrera runs the Österhamn pier café at the end of the quay.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-09-13",
+   "entities": [
+    {
+     "name": "Marisol Cabrera",
+     "type": "person"
+    },
+    {
+     "name": "Österhamn pier café",
+     "type": "thing"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Marisol Cabrera",
+     "predicate": "runs",
+     "target": "Österhamn pier café",
+     "fact": "Marisol Cabrera runs Österhamn pier café",
+     "exclusive": true,
+     "valid_from": "2025-09-13"
+    }
+   ]
+  },
+  {
+   "key": "r33",
+   "content": "Ove Lindblad is the brother-in-law of Selma Lindblad.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-09-19",
+   "entities": [
+    {
+     "name": "Ove Lindblad",
+     "type": "person"
+    },
+    {
+     "name": "Selma Lindblad",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Ove Lindblad",
+     "predicate": "is the brother-in-law of",
+     "target": "Selma Lindblad",
+     "fact": "Ove Lindblad is the brother-in-law of Selma Lindblad",
+     "exclusive": false,
+     "valid_from": "2025-09-19"
+    }
+   ]
+  },
+  {
+   "key": "a33",
+   "content": "Ove Lindblad clears customs papers in Norrvik harbour.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-09-20",
+   "entities": [
+    {
+     "name": "Ove Lindblad",
+     "type": "person"
+    },
+    {
+     "name": "Norrvik harbour",
+     "type": "thing"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Ove Lindblad",
+     "predicate": "is posted at",
+     "target": "Norrvik harbour",
+     "fact": "Ove Lindblad is posted at Norrvik harbour",
+     "exclusive": true,
+     "valid_from": "2025-09-20"
+    }
+   ]
+  },
+  {
+   "key": "r34",
+   "content": "Selma Lindblad keeps the books for Halvard Ekstrand's charter season.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-09-26",
+   "entities": [
+    {
+     "name": "Selma Lindblad",
+     "type": "person"
+    },
+    {
+     "name": "Halvard Ekstrand",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Selma Lindblad",
+     "predicate": "keeps the books for",
+     "target": "Halvard Ekstrand",
+     "fact": "Selma Lindblad keeps the books for Halvard Ekstrand",
+     "exclusive": false,
+     "valid_from": "2025-09-26"
+    }
+   ]
+  },
+  {
+   "key": "a34",
+   "content": "Selma Lindblad audits the accounts of the Sänka Brewery.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-09-27",
+   "entities": [
+    {
+     "name": "Selma Lindblad",
+     "type": "person"
+    },
+    {
+     "name": "Sänka Brewery",
+     "type": "organization"
+    }
+   ],
+   "relations": []
+  },
+  {
+   "key": "r35",
+   "content": "Halvard Ekstrand sails ice convoys alongside Neža Kovač.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-10-03",
+   "entities": [
+    {
+     "name": "Halvard Ekstrand",
+     "type": "person"
+    },
+    {
+     "name": "Neža Kovač",
+     "type": "person"
+    }
+   ],
+   "relations": []
+  },
+  {
+   "key": "a35",
+   "content": "Halvard Ekstrand holds a master's ticket with Vindkast Shipping.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-10-04",
+   "entities": [
+    {
+     "name": "Halvard Ekstrand",
+     "type": "person"
+    },
+    {
+     "name": "Vindkast Shipping",
+     "type": "organization"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Halvard Ekstrand",
+     "predicate": "holds a ticket with",
+     "target": "Vindkast Shipping",
+     "fact": "Halvard Ekstrand holds a ticket with Vindkast Shipping",
+     "exclusive": true,
+     "valid_from": "2025-10-04"
+    }
+   ]
+  },
+  {
+   "key": "r36",
+   "content": "Neža Kovač has been engaged to Bojan Kovač since the spring.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-10-10",
+   "entities": [
+    {
+     "name": "Neža Kovač",
+     "type": "person"
+    },
+    {
+     "name": "Bojan Kovač",
+     "type": "person",
+     "aliases": [
+      "Bojo"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "source": "Neža Kovač",
+     "predicate": "is engaged to",
+     "target": "Bojan Kovač",
+     "fact": "Neža Kovač is engaged to Bojan Kovač",
+     "exclusive": false,
+     "valid_from": "2025-10-10"
+    }
+   ]
+  },
+  {
+   "key": "a36",
+   "content": "Neža Kovač runs the assay lab at Stenkulla Quarry.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-10-11",
+   "entities": [
+    {
+     "name": "Neža Kovač",
+     "type": "person"
+    },
+    {
+     "name": "Stenkulla Quarry",
+     "type": "organization"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Neža Kovač",
+     "predicate": "works at",
+     "target": "Stenkulla Quarry",
+     "fact": "Neža Kovač works at Stenkulla Quarry",
+     "exclusive": true,
+     "valid_from": "2025-10-11"
+    }
+   ]
+  },
+  {
+   "key": "r37",
+   "content": "Bojan Kovač forges the hinges and latches that Lore Valgaeren uses in her frames.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-10-17",
+   "entities": [
+    {
+     "name": "Bojan Kovač",
+     "type": "person",
+     "aliases": [
+      "Bojo"
+     ]
+    },
+    {
+     "name": "Lore Valgaeren",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Bojan Kovač",
+     "predicate": "forges for",
+     "target": "Lore Valgaeren",
+     "fact": "Bojan Kovač forges for Lore Valgaeren",
+     "exclusive": false,
+     "valid_from": "2025-10-17"
+    }
+   ]
+  },
+  {
+   "key": "a37",
+   "content": "Bojan Kovač keeps a coal forge in Rönnvik.",
+   "kind": "note",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-10-18",
+   "entities": [
+    {
+     "name": "Bojan Kovač",
+     "type": "person",
+     "aliases": [
+      "Bojo"
+     ]
+    },
+    {
+     "name": "Rönnvik",
+     "type": "place"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Bojan Kovač",
+     "predicate": "works from",
+     "target": "Rönnvik",
+     "fact": "Bojan Kovač works from Rönnvik",
+     "exclusive": true,
+     "valid_from": "2025-10-18"
+    }
+   ]
+  },
+  {
+   "key": "r38",
+   "content": "Lore Valgaeren shares a studio with Stef Valgaeren above the bike shop.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-10-24",
+   "entities": [
+    {
+     "name": "Lore Valgaeren",
+     "type": "person"
+    },
+    {
+     "name": "Stef Valgaeren",
+     "type": "person"
+    }
+   ],
+   "relations": []
+  },
+  {
+   "key": "a38",
+   "content": "Lore Valgaeren keeps her loom at the Byske Weaving Mill.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-10-25",
+   "entities": [
+    {
+     "name": "Lore Valgaeren",
+     "type": "person"
+    },
+    {
+     "name": "Byske Weaving Mill",
+     "type": "organization"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Lore Valgaeren",
+     "predicate": "works at",
+     "target": "Byske Weaving Mill",
+     "fact": "Lore Valgaeren works at Byske Weaving Mill",
+     "exclusive": true,
+     "valid_from": "2025-10-25"
+    }
+   ]
+  },
+  {
+   "key": "r39",
+   "content": "Stef Valgaeren repairs the bicycles of Ilse Vandermeer at cost.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-10-31",
+   "entities": [
+    {
+     "name": "Stef Valgaeren",
+     "type": "person"
+    },
+    {
+     "name": "Ilse Vandermeer",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Stef Valgaeren",
+     "predicate": "repairs bicycles for",
+     "target": "Ilse Vandermeer",
+     "fact": "Stef Valgaeren repairs bicycles for Ilse Vandermeer",
+     "exclusive": false,
+     "valid_from": "2025-10-31"
+    }
+   ]
+  },
+  {
+   "key": "a39",
+   "content": "Stef Valgaeren's workshop sits beside the bus stop in Hemmavid.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-11-01",
+   "entities": [
+    {
+     "name": "Stef Valgaeren",
+     "type": "person"
+    },
+    {
+     "name": "Hemmavid",
+     "type": "place"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Stef Valgaeren",
+     "predicate": "works in",
+     "target": "Hemmavid",
+     "fact": "Stef Valgaeren works in Hemmavid",
+     "exclusive": true,
+     "valid_from": "2025-11-01"
+    }
+   ]
+  },
+  {
+   "key": "r40",
+   "content": "Ilse Vandermeer took over the ferry run from Arjen Vandermeer when he retired.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-11-07",
+   "entities": [
+    {
+     "name": "Ilse Vandermeer",
+     "type": "person"
+    },
+    {
+     "name": "Arjen Vandermeer",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Ilse Vandermeer",
+     "predicate": "took over from",
+     "target": "Arjen Vandermeer",
+     "fact": "Ilse Vandermeer took over from Arjen Vandermeer",
+     "exclusive": false,
+     "valid_from": "2025-11-07"
+    }
+   ]
+  },
+  {
+   "key": "a40",
+   "content": "Ilse Vandermeer skippers the Österhamn Rescue Service launch.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-11-08",
+   "entities": [
+    {
+     "name": "Ilse Vandermeer",
+     "type": "person"
+    },
+    {
+     "name": "Österhamn Rescue Service",
+     "type": "organization"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Ilse Vandermeer",
+     "predicate": "skippers for",
+     "target": "Österhamn Rescue Service",
+     "fact": "Ilse Vandermeer skippers for Österhamn Rescue Service",
+     "exclusive": true,
+     "valid_from": "2025-11-08"
+    }
+   ]
+  },
+  {
+   "key": "r41",
+   "content": "Arjen Vandermeer taught Margot Feuerstein to read a sextant.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-11-14",
+   "entities": [
+    {
+     "name": "Arjen Vandermeer",
+     "type": "person"
+    },
+    {
+     "name": "Margot Feuerstein",
+     "type": "person"
+    }
+   ],
+   "relations": []
+  },
+  {
+   "key": "a41",
+   "content": "Arjen Vandermeer has retired to a cottage in Kalvøya.",
+   "kind": "event",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-11-15",
+   "entities": [
+    {
+     "name": "Arjen Vandermeer",
+     "type": "person"
+    },
+    {
+     "name": "Kalvøya",
+     "type": "place"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Arjen Vandermeer",
+     "predicate": "retired to",
+     "target": "Kalvøya",
+     "fact": "Arjen Vandermeer retired to Kalvøya",
+     "exclusive": true,
+     "valid_from": "2025-11-15"
+    }
+   ]
+  },
+  {
+   "key": "r42",
+   "content": "Margot Feuerstein has mapped the cliffs with Tobias Feuerstein since 2023.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-11-21",
+   "entities": [
+    {
+     "name": "Margot Feuerstein",
+     "type": "person"
+    },
+    {
+     "name": "Tobias Feuerstein",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Margot Feuerstein",
+     "predicate": "maps with",
+     "target": "Tobias Feuerstein",
+     "fact": "Margot Feuerstein maps with Tobias Feuerstein",
+     "exclusive": false,
+     "valid_from": "2025-11-21"
+    }
+   ]
+  },
+  {
+   "key": "a42",
+   "content": "Margot Feuerstein lectures in geology at Vättern Polytechnic.",
+   "kind": "fact",
+   "tags": [
+    "career"
+   ],
+   "importance": 0.8,
+   "valid_from": "2025-11-22",
+   "entities": [
+    {
+     "name": "Margot Feuerstein",
+     "type": "person"
+    },
+    {
+     "name": "Vättern Polytechnic",
+     "type": "organization"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Margot Feuerstein",
+     "predicate": "lectures at",
+     "target": "Vättern Polytechnic",
+     "fact": "Margot Feuerstein lectures at Vättern Polytechnic",
+     "exclusive": true,
+     "valid_from": "2025-11-22"
+    }
+   ]
+  },
+  {
+   "key": "r42b",
+   "content": "Tobias Feuerstein grinds lenses for the glasses Kirsi Aalto prescribes.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-11-28",
+   "entities": [
+    {
+     "name": "Tobias Feuerstein",
+     "type": "person"
+    },
+    {
+     "name": "Kirsi Aalto",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Tobias Feuerstein",
+     "predicate": "grinds lenses for",
+     "target": "Kirsi Aalto",
+     "fact": "Tobias Feuerstein grinds lenses for Kirsi Aalto",
+     "exclusive": false,
+     "valid_from": "2025-11-28"
+    }
+   ]
+  },
+  {
+   "key": "a42b",
+   "content": "Tobias Feuerstein projects the Sunday films at the Norrsken Cinema.",
+   "kind": "event",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-11-29",
+   "entities": [
+    {
+     "name": "Tobias Feuerstein",
+     "type": "person"
+    },
+    {
+     "name": "Norrsken Cinema",
+     "type": "organization"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Tobias Feuerstein",
+     "predicate": "projects at",
+     "target": "Norrsken Cinema",
+     "fact": "Tobias Feuerstein projects at Norrsken Cinema",
+     "exclusive": true,
+     "valid_from": "2025-11-29"
+    }
+   ]
+  },
+  {
+   "key": "n01",
+   "content": "The survey crew moved the tide gauge to the north quay after the November storm.",
+   "kind": "observation",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-12-01",
+   "entities": [],
+   "relations": []
+  },
+  {
+   "key": "r43",
+   "content": "Kirsi Aalto shares the on-call rota with Olavi Aalto at the clinic.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-12-05",
+   "entities": [
+    {
+     "name": "Kirsi Aalto",
+     "type": "person"
+    },
+    {
+     "name": "Olavi Aalto",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Kirsi Aalto",
+     "predicate": "shares an on-call rota with",
+     "target": "Olavi Aalto",
+     "fact": "Kirsi Aalto shares an on-call rota with Olavi Aalto",
+     "exclusive": false,
+     "valid_from": "2025-12-05"
+    }
+   ]
+  },
+  {
+   "key": "a43",
+   "content": "Kirsi Aalto keeps two horses at Sörgården Stables.",
+   "kind": "preference",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-12-06",
+   "entities": [
+    {
+     "name": "Kirsi Aalto",
+     "type": "person"
+    },
+    {
+     "name": "Sörgården Stables",
+     "type": "organization"
+    }
+   ],
+   "relations": []
+  },
+  {
+   "key": "n02",
+   "content": "Harbour meeting notes: the ferry timetable changes in March and the pilot station takes over the winter rota.",
+   "kind": "note",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-12-08",
+   "entities": [],
+   "relations": []
+  },
+  {
+   "key": "r44",
+   "content": "Olavi Aalto has worked the saw line beside Nadezhda Belova for eleven years.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-12-12",
+   "entities": [
+    {
+     "name": "Olavi Aalto",
+     "type": "person"
+    },
+    {
+     "name": "Nadezhda Belova",
+     "type": "person",
+     "aliases": [
+      "Nadya"
+     ]
+    }
+   ],
+   "relations": []
+  },
+  {
+   "key": "a44",
+   "content": "Olavi Aalto sets and sharpens blades at the Sågbäck mill.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-12-13",
+   "entities": [
+    {
+     "name": "Olavi Aalto",
+     "type": "person"
+    },
+    {
+     "name": "Sågbäck mill",
+     "type": "organization"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Olavi Aalto",
+     "predicate": "works at",
+     "target": "Sågbäck mill",
+     "fact": "Olavi Aalto works at Sågbäck mill",
+     "exclusive": true,
+     "valid_from": "2025-12-13"
+    }
+   ]
+  },
+  {
+   "key": "r45",
+   "content": "Nadezhda Belova tutors the daughter of Grigor Belov on Thursday evenings.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-12-19",
+   "entities": [
+    {
+     "name": "Nadezhda Belova",
+     "type": "person",
+     "aliases": [
+      "Nadya"
+     ]
+    },
+    {
+     "name": "Grigor Belov",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Nadezhda Belova",
+     "predicate": "tutors the daughter of",
+     "target": "Grigor Belov",
+     "fact": "Nadezhda Belova tutors the daughter of Grigor Belov",
+     "exclusive": false,
+     "valid_from": "2025-12-19"
+    }
+   ]
+  },
+  {
+   "key": "a45",
+   "content": "Nadezhda Belova teaches mathematics at the Kolmård Lyceum.",
+   "kind": "fact",
+   "tags": [
+    "career"
+   ],
+   "importance": 0.8,
+   "valid_from": "2025-12-20",
+   "entities": [
+    {
+     "name": "Nadezhda Belova",
+     "type": "person",
+     "aliases": [
+      "Nadya"
+     ]
+    },
+    {
+     "name": "Kolmård Lyceum",
+     "type": "organization"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Nadezhda Belova",
+     "predicate": "teaches at",
+     "target": "Kolmård Lyceum",
+     "fact": "Nadezhda Belova teaches at Kolmård Lyceum",
+     "exclusive": true,
+     "valid_from": "2025-12-20"
+    }
+   ]
+  },
+  {
+   "key": "r46",
+   "content": "Grigor Belov checks the concrete pours with Wanda Skrzypczak's brother.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-01-09",
+   "entities": [
+    {
+     "name": "Grigor Belov",
+     "type": "person"
+    },
+    {
+     "name": "Wanda Skrzypczak",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Grigor Belov",
+     "predicate": "checks pours with",
+     "target": "Wanda Skrzypczak",
+     "fact": "Grigor Belov checks pours with Wanda Skrzypczak",
+     "exclusive": false,
+     "valid_from": "2026-01-09"
+    }
+   ]
+  },
+  {
+   "key": "a46",
+   "content": "Grigor Belov surveys the rebuild of the Ångholmen slip.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-01-10",
+   "entities": [
+    {
+     "name": "Grigor Belov",
+     "type": "person"
+    },
+    {
+     "name": "Ångholmen slip",
+     "type": "place"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Grigor Belov",
+     "predicate": "surveys",
+     "target": "Ångholmen slip",
+     "fact": "Grigor Belov surveys Ångholmen slip",
+     "exclusive": true,
+     "valid_from": "2026-01-10"
+    }
+   ]
+  },
+  {
+   "key": "n03",
+   "content": "Frost kept the ferry tied up for two days; the rescue launch stood by at the pier.",
+   "kind": "event",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-01-13",
+   "entities": [],
+   "relations": []
+  },
+  {
+   "key": "r47",
+   "content": "Wanda Skrzypczak sells her pots through Piotr Skrzypczak's shop.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-01-16",
+   "entities": [
+    {
+     "name": "Wanda Skrzypczak",
+     "type": "person"
+    },
+    {
+     "name": "Piotr Skrzypczak",
+     "type": "person"
+    }
+   ],
+   "relations": []
+  },
+  {
+   "key": "a47",
+   "content": "Wanda Skrzypczak fires in the old brick kiln at Vikshamn Sawmill.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-01-17",
+   "entities": [
+    {
+     "name": "Wanda Skrzypczak",
+     "type": "person"
+    },
+    {
+     "name": "Vikshamn Sawmill",
+     "type": "organization"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Wanda Skrzypczak",
+     "predicate": "fires at",
+     "target": "Vikshamn Sawmill",
+     "fact": "Wanda Skrzypczak fires at Vikshamn Sawmill",
+     "exclusive": true,
+     "valid_from": "2026-01-17"
+    }
+   ]
+  },
+  {
+   "key": "u02n",
+   "content": "Anselm Kirchner answers to Ingrid Solheim since the pilot station took over.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-01-20",
+   "entities": [
+    {
+     "name": "Anselm Kirchner",
+     "type": "person",
+     "aliases": [
+      "Anse"
+     ]
+    },
+    {
+     "name": "Ingrid Solheim",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Anselm Kirchner",
+     "predicate": "reports to",
+     "target": "Ingrid Solheim",
+     "fact": "Anselm Kirchner reports to Ingrid Solheim",
+     "exclusive": true,
+     "valid_from": "2026-01-20"
+    }
+   ]
+  },
+  {
+   "key": "r48",
+   "content": "Piotr Skrzypczak fitted the boiler for Solveig Marchetti's house.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-01-23",
+   "entities": [
+    {
+     "name": "Piotr Skrzypczak",
+     "type": "person"
+    },
+    {
+     "name": "Solveig Marchetti",
+     "type": "person",
+     "aliases": [
+      "Sol"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "source": "Piotr Skrzypczak",
+     "predicate": "did the plumbing for",
+     "target": "Solveig Marchetti",
+     "fact": "Piotr Skrzypczak did the plumbing for Solveig Marchetti",
+     "exclusive": false,
+     "valid_from": "2026-01-23"
+    }
+   ]
+  },
+  {
+   "key": "a48",
+   "content": "Piotr Skrzypczak drives the heating van out of Ekbacken.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-01-24",
+   "entities": [
+    {
+     "name": "Piotr Skrzypczak",
+     "type": "person"
+    },
+    {
+     "name": "Ekbacken",
+     "type": "place"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Piotr Skrzypczak",
+     "predicate": "is based in",
+     "target": "Ekbacken",
+     "fact": "Piotr Skrzypczak is based in Ekbacken",
+     "exclusive": true,
+     "valid_from": "2026-01-24"
+    }
+   ]
+  },
+  {
+   "key": "r49",
+   "content": "Rebecka Holmgren rowed the coastal double with Måns Uggla two summers running.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-01-30",
+   "entities": [
+    {
+     "name": "Rebecka Holmgren",
+     "type": "person"
+    },
+    {
+     "name": "Måns Uggla",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Rebecka Holmgren",
+     "predicate": "rowed with",
+     "target": "Måns Uggla",
+     "fact": "Rebecka Holmgren rowed with Måns Uggla",
+     "exclusive": false,
+     "valid_from": "2026-01-30"
+    }
+   ]
+  },
+  {
+   "key": "a49",
+   "content": "Rebecka Holmgren keeps the back list of Lyktan Publishing in order.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-01-31",
+   "entities": [
+    {
+     "name": "Rebecka Holmgren",
+     "type": "person"
+    },
+    {
+     "name": "Lyktan Publishing",
+     "type": "organization"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Rebecka Holmgren",
+     "predicate": "works for",
+     "target": "Lyktan Publishing",
+     "fact": "Rebecka Holmgren works for Lyktan Publishing",
+     "exclusive": true,
+     "valid_from": "2026-01-31"
+    }
+   ]
+  },
+  {
+   "key": "n04",
+   "content": "Anselm Kirchner reported that the reflector in the lamp room cracked during the gale.",
+   "kind": "observation",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-02-03",
+   "entities": [],
+   "relations": []
+  },
+  {
+   "key": "r50",
+   "content": "Måns Uggla coaches the juniors that Taavi Kivi ferries to regattas.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-02-06",
+   "entities": [
+    {
+     "name": "Måns Uggla",
+     "type": "person"
+    },
+    {
+     "name": "Taavi Kivi",
+     "type": "person",
+     "aliases": [
+      "Tavi"
+     ]
+    }
+   ],
+   "relations": []
+  },
+  {
+   "key": "a50",
+   "content": "Måns Uggla keeps the boats of the Saltsjön Boat Club.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-02-07",
+   "entities": [
+    {
+     "name": "Måns Uggla",
+     "type": "person"
+    },
+    {
+     "name": "Saltsjön Boat Club",
+     "type": "organization"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Måns Uggla",
+     "predicate": "maintains boats at",
+     "target": "Saltsjön Boat Club",
+     "fact": "Måns Uggla maintains boats at Saltsjön Boat Club",
+     "exclusive": true,
+     "valid_from": "2026-02-07"
+    }
+   ]
+  },
+  {
+   "key": "u04n",
+   "content": "Ilkka Saarinen is supervised by Måns Uggla these days.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-02-09",
+   "entities": [
+    {
+     "name": "Ilkka Saarinen",
+     "type": "person"
+    },
+    {
+     "name": "Måns Uggla",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Ilkka Saarinen",
+     "predicate": "reports to",
+     "target": "Måns Uggla",
+     "fact": "Ilkka Saarinen reports to Måns Uggla",
+     "exclusive": true,
+     "valid_from": "2026-02-09"
+    }
+   ]
+  },
+  {
+   "key": "r51",
+   "content": "Taavi Kivi reads the regatta proofs for Måns Uggla every February.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-02-13",
+   "entities": [
+    {
+     "name": "Taavi Kivi",
+     "type": "person",
+     "aliases": [
+      "Tavi"
+     ]
+    },
+    {
+     "name": "Måns Uggla",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Taavi Kivi",
+     "predicate": "reads proofs for",
+     "target": "Måns Uggla",
+     "fact": "Taavi Kivi reads proofs for Måns Uggla",
+     "exclusive": false,
+     "valid_from": "2026-02-13"
+    }
+   ]
+  },
+  {
+   "key": "a51",
+   "content": "Taavi Kivi sets type at the Vardö Print Works.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-02-14",
+   "entities": [
+    {
+     "name": "Taavi Kivi",
+     "type": "person",
+     "aliases": [
+      "Tavi"
+     ]
+    },
+    {
+     "name": "Vardö Print Works",
+     "type": "organization"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Taavi Kivi",
+     "predicate": "works at",
+     "target": "Vardö Print Works",
+     "fact": "Taavi Kivi works at Vardö Print Works",
+     "exclusive": true,
+     "valid_from": "2026-02-14"
+    }
+   ]
+  },
+  {
+   "key": "u11n",
+   "content": "Ingrid Solheim is overseen by Wanda Skrzypczak for the kiln works.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-02-17",
+   "entities": [
+    {
+     "name": "Ingrid Solheim",
+     "type": "person"
+    },
+    {
+     "name": "Wanda Skrzypczak",
+     "type": "person"
+    }
+   ],
+   "relations": []
+  },
+  {
+   "key": "r52",
+   "content": "Elin Sørvik shares the lighthouse watch with Anselm Kirchner.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-02-20",
+   "entities": [
+    {
+     "name": "Elin Sørvik",
+     "type": "person"
+    },
+    {
+     "name": "Anselm Kirchner",
+     "type": "person",
+     "aliases": [
+      "Anse"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "source": "Elin Sørvik",
+     "predicate": "shares the watch with",
+     "target": "Anselm Kirchner",
+     "fact": "Elin Sørvik shares the watch with Anselm Kirchner",
+     "exclusive": false,
+     "valid_from": "2026-02-20"
+    }
+   ]
+  },
+  {
+   "key": "a52",
+   "content": "Elin Sørvik rents a cottage in Tjörnvik.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-02-21",
+   "entities": [
+    {
+     "name": "Elin Sørvik",
+     "type": "person"
+    },
+    {
+     "name": "Tjörnvik",
+     "type": "place"
+    }
+   ],
+   "relations": []
+  },
+  {
+   "key": "r53",
+   "content": "Vidar Hassel buys rope and tar from Elin Sørvik's chandlery.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-02-27",
+   "entities": [
+    {
+     "name": "Vidar Hassel",
+     "type": "person"
+    },
+    {
+     "name": "Elin Sørvik",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Vidar Hassel",
+     "predicate": "buys from",
+     "target": "Elin Sørvik",
+     "fact": "Vidar Hassel buys from Elin Sørvik",
+     "exclusive": false,
+     "valid_from": "2026-02-27"
+    }
+   ]
+  },
+  {
+   "key": "a53",
+   "content": "Vidar Hassel runs the smokehouse at Kvarnbo harbour.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-02-28",
+   "entities": [
+    {
+     "name": "Vidar Hassel",
+     "type": "person"
+    },
+    {
+     "name": "Kvarnbo harbour",
+     "type": "thing"
+    }
+   ],
+   "relations": []
+  },
+  {
+   "key": "u01n",
+   "content": "Since the reorganisation Solveig Marchetti reports to Priya Ramanathan.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-03-02",
+   "entities": [
+    {
+     "name": "Solveig Marchetti",
+     "type": "person",
+     "aliases": [
+      "Sol"
+     ]
+    },
+    {
+     "name": "Priya Ramanathan",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Solveig Marchetti",
+     "predicate": "reports to",
+     "target": "Priya Ramanathan",
+     "fact": "Solveig Marchetti reports to Priya Ramanathan",
+     "exclusive": true,
+     "valid_from": "2026-03-02"
+    }
+   ]
+  },
+  {
+   "key": "r54",
+   "content": "Dario Osmani shares the delivery van with Mirela Osmani on the north route.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-03-06",
+   "entities": [
+    {
+     "name": "Dario Osmani",
+     "type": "person"
+    },
+    {
+     "name": "Mirela Osmani",
+     "type": "person",
+     "aliases": [
+      "Mira"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "source": "Dario Osmani",
+     "predicate": "shares a delivery van with",
+     "target": "Mirela Osmani",
+     "fact": "Dario Osmani shares a delivery van with Mirela Osmani",
+     "exclusive": false,
+     "valid_from": "2026-03-06"
+    }
+   ]
+  },
+  {
+   "key": "a54",
+   "content": "Dario Osmani parks the courier van overnight in Sågfors.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-03-07",
+   "entities": [
+    {
+     "name": "Dario Osmani",
+     "type": "person"
+    },
+    {
+     "name": "Sågfors",
+     "type": "place"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Dario Osmani",
+     "predicate": "parks overnight in",
+     "target": "Sågfors",
+     "fact": "Dario Osmani parks overnight in Sågfors",
+     "exclusive": true,
+     "valid_from": "2026-03-07"
+    }
+   ]
+  },
+  {
+   "key": "n05",
+   "content": "The chamber orchestra moved its rehearsal into the school hall while the hotel ballroom was repainted.",
+   "kind": "event",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-03-12",
+   "entities": [],
+   "relations": []
+  },
+  {
+   "key": "u17n",
+   "content": "Chidi Achebe answers to Måns Uggla for the regatta broadcasts.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-03-16",
+   "entities": [
+    {
+     "name": "Chidi Achebe",
+     "type": "person"
+    },
+    {
+     "name": "Måns Uggla",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Chidi Achebe",
+     "predicate": "reports to",
+     "target": "Måns Uggla",
+     "fact": "Chidi Achebe reports to Måns Uggla",
+     "exclusive": true,
+     "valid_from": "2026-03-16"
+    }
+   ]
+  },
+  {
+   "key": "u07n",
+   "content": "Femke Tas answers to Tobias Feuerstein on the same committee now.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-03-24",
+   "entities": [
+    {
+     "name": "Femke Tas",
+     "type": "person",
+     "aliases": [
+      "Fem"
+     ]
+    },
+    {
+     "name": "Tobias Feuerstein",
+     "type": "person"
+    }
+   ],
+   "relations": []
+  },
+  {
+   "key": "u18n",
+   "content": "Johanna Pihl reports to Rebecka Holmgren for the glass catalogue.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-04-07",
+   "entities": [
+    {
+     "name": "Johanna Pihl",
+     "type": "person"
+    },
+    {
+     "name": "Rebecka Holmgren",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Johanna Pihl",
+     "predicate": "reports to",
+     "target": "Rebecka Holmgren",
+     "fact": "Johanna Pihl reports to Rebecka Holmgren",
+     "exclusive": true,
+     "valid_from": "2026-04-07"
+    }
+   ]
+  },
+  {
+   "key": "u03n",
+   "content": "Tuva Bergqvist reports to Marek Doležal in the ferry yard now.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-04-14",
+   "entities": [
+    {
+     "name": "Tuva Bergqvist",
+     "type": "person",
+     "aliases": [
+      "Tuv"
+     ]
+    },
+    {
+     "name": "Marek Doležal",
+     "type": "person"
+    }
+   ],
+   "relations": []
+  },
+  {
+   "key": "n06",
+   "content": "Kavi Ramanathan's scouts cleared the path down to the old quarry gate.",
+   "kind": "event",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-04-21",
+   "entities": [],
+   "relations": []
+  },
+  {
+   "key": "u08n",
+   "content": "Bosse Ljunggren is hired under Olavi Aalto for the sawmill runs.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-05-04",
+   "entities": [
+    {
+     "name": "Bosse Ljunggren",
+     "type": "person"
+    },
+    {
+     "name": "Olavi Aalto",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Bosse Ljunggren",
+     "predicate": "reports to",
+     "target": "Olavi Aalto",
+     "fact": "Bosse Ljunggren reports to Olavi Aalto",
+     "exclusive": true,
+     "valid_from": "2026-05-04"
+    }
+   ]
+  },
+  {
+   "key": "u13n",
+   "content": "Sofija Doležal answers to Rebecka Holmgren in the back list team.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-05-13",
+   "entities": [
+    {
+     "name": "Sofija Doležal",
+     "type": "person"
+    },
+    {
+     "name": "Rebecka Holmgren",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Sofija Doležal",
+     "predicate": "reports to",
+     "target": "Rebecka Holmgren",
+     "fact": "Sofija Doležal reports to Rebecka Holmgren",
+     "exclusive": true,
+     "valid_from": "2026-05-13"
+    }
+   ]
+  },
+  {
+   "key": "u19n",
+   "content": "Valtteri Pihl takes his orders from Taavi Kivi at the print works.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-05-19",
+   "entities": [
+    {
+     "name": "Valtteri Pihl",
+     "type": "person"
+    },
+    {
+     "name": "Taavi Kivi",
+     "type": "person",
+     "aliases": [
+      "Tavi"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "source": "Valtteri Pihl",
+     "predicate": "reports to",
+     "target": "Taavi Kivi",
+     "fact": "Valtteri Pihl reports to Taavi Kivi",
+     "exclusive": true,
+     "valid_from": "2026-05-19"
+    }
+   ]
+  },
+  {
+   "key": "u05n",
+   "content": "Mirela Osmani reports to Selma Lindblad after the merger.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-05-26",
+   "entities": [
+    {
+     "name": "Mirela Osmani",
+     "type": "person",
+     "aliases": [
+      "Mira"
+     ]
+    },
+    {
+     "name": "Selma Lindblad",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Mirela Osmani",
+     "predicate": "reports to",
+     "target": "Selma Lindblad",
+     "fact": "Mirela Osmani reports to Selma Lindblad",
+     "exclusive": true,
+     "valid_from": "2026-05-26"
+    }
+   ]
+  },
+  {
+   "key": "n07",
+   "content": "The book boat's summer timetable was pinned up at the apotek door.",
+   "kind": "note",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-05-30",
+   "entities": [],
+   "relations": []
+  },
+  {
+   "key": "u06n",
+   "content": "Hendrik Tas takes his orders from Kirsi Aalto since June 2026.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-06-08",
+   "entities": [
+    {
+     "name": "Hendrik Tas",
+     "type": "person"
+    },
+    {
+     "name": "Kirsi Aalto",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Hendrik Tas",
+     "predicate": "reports to",
+     "target": "Kirsi Aalto",
+     "fact": "Hendrik Tas reports to Kirsi Aalto",
+     "exclusive": true,
+     "valid_from": "2026-06-08"
+    }
+   ]
+  },
+  {
+   "key": "u20n",
+   "content": "Ewa Nowicka answers to Ruth Amsler for the instrument plates.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-06-10",
+   "entities": [
+    {
+     "name": "Ewa Nowicka",
+     "type": "person"
+    },
+    {
+     "name": "Ruth Amsler",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Ewa Nowicka",
+     "predicate": "reports to",
+     "target": "Ruth Amsler",
+     "fact": "Ewa Nowicka reports to Ruth Amsler",
+     "exclusive": true,
+     "valid_from": "2026-06-10"
+    }
+   ]
+  },
+  {
+   "key": "u09n",
+   "content": "Astrid Ljunggren reports to Nadezhda Belova since the school year ended.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-06-19",
+   "entities": [
+    {
+     "name": "Astrid Ljunggren",
+     "type": "person"
+    },
+    {
+     "name": "Nadezhda Belova",
+     "type": "person",
+     "aliases": [
+      "Nadya"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "source": "Astrid Ljunggren",
+     "predicate": "reports to",
+     "target": "Nadezhda Belova",
+     "fact": "Astrid Ljunggren reports to Nadezhda Belova",
+     "exclusive": true,
+     "valid_from": "2026-06-19"
+    }
+   ]
+  },
+  {
+   "key": "u14n",
+   "content": "Yara Benitez takes orders from Taavi Kivi since the print works order.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-06-30",
+   "entities": [
+    {
+     "name": "Yara Benitez",
+     "type": "person"
+    },
+    {
+     "name": "Taavi Kivi",
+     "type": "person",
+     "aliases": [
+      "Tavi"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "source": "Yara Benitez",
+     "predicate": "reports to",
+     "target": "Taavi Kivi",
+     "fact": "Yara Benitez reports to Taavi Kivi",
+     "exclusive": true,
+     "valid_from": "2026-06-30"
+    }
+   ]
+  },
+  {
+   "key": "u10n",
+   "content": "Nikolas Weisz answers to Grigor Belov on the slip rebuild.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-07-06",
+   "entities": [
+    {
+     "name": "Nikolas Weisz",
+     "type": "person",
+     "aliases": [
+      "Niko"
+     ]
+    },
+    {
+     "name": "Grigor Belov",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Nikolas Weisz",
+     "predicate": "reports to",
+     "target": "Grigor Belov",
+     "fact": "Nikolas Weisz reports to Grigor Belov",
+     "exclusive": true,
+     "valid_from": "2026-07-06"
+    }
+   ]
+  },
+  {
+   "key": "n08",
+   "content": "A wasp nest in the boathouse delayed the juniors' races by a week.",
+   "kind": "event",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-07-08",
+   "entities": [],
+   "relations": []
+  },
+  {
+   "key": "u15n",
+   "content": "Nelson Benitez reports to Elin Sørvik for the chandlery deliveries.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-07-18",
+   "entities": [
+    {
+     "name": "Nelson Benitez",
+     "type": "person"
+    },
+    {
+     "name": "Elin Sørvik",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Nelson Benitez",
+     "predicate": "reports to",
+     "target": "Elin Sørvik",
+     "fact": "Nelson Benitez reports to Elin Sørvik",
+     "exclusive": true,
+     "valid_from": "2026-07-18"
+    }
+   ]
+  },
+  {
+   "key": "u12n",
+   "content": "Marek Doležal reports to Piotr Skrzypczak at the heating works.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-08-10",
+   "entities": [
+    {
+     "name": "Marek Doležal",
+     "type": "person"
+    },
+    {
+     "name": "Piotr Skrzypczak",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Marek Doležal",
+     "predicate": "reports to",
+     "target": "Piotr Skrzypczak",
+     "fact": "Marek Doležal reports to Piotr Skrzypczak",
+     "exclusive": true,
+     "valid_from": "2026-08-10"
+    }
+   ]
+  },
+  {
+   "key": "u16n",
+   "content": "Ferran Quintero is supervised by Vidar Hassel at the smokehouse now.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-08-24",
+   "entities": [
+    {
+     "name": "Ferran Quintero",
+     "type": "person"
+    },
+    {
+     "name": "Vidar Hassel",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Ferran Quintero",
+     "predicate": "reports to",
+     "target": "Vidar Hassel",
+     "fact": "Ferran Quintero reports to Vidar Hassel",
+     "exclusive": true,
+     "valid_from": "2026-08-24"
+    }
+   ]
+  },
+  {
+   "key": "n09",
+   "content": "The ice season looks early; the harbourmaster asked the pilots to check their gear.",
+   "kind": "note",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-09-02",
+   "entities": [],
+   "relations": []
+  },
+  {
+   "key": "n10",
+   "content": "Someone left a crate of survey stakes on the pier; ask at the fish hall counter.",
+   "kind": "observation",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2026-10-14",
+   "entities": [],
+   "relations": []
+  }
+ ],
+ "queries": [
+  {
+   "q": "Which skerry light does the person mentoring Solveig Marchetti keep?",
+   "category": "two-hop",
+   "shape": "mentor->light",
+   "expect": [
+    "r01",
+    "a02"
+   ],
+   "answers": [
+    "Gråsälen"
+   ],
+   "k": 5,
+   "note": "r01 Solveig mentored by Anselm; a02 Anselm keeps the light on Gråsälen"
+  },
+  {
+   "q": "In which village does Anselm Kirchner's sister live?",
+   "category": "two-hop",
+   "shape": "sibling->residence",
+   "expect": [
+    "r02",
+    "a03"
+   ],
+   "answers": [
+    "Viksund"
+   ],
+   "k": 5,
+   "note": "r02 Anselm's sister Tuva; a03 Tuva lives in Viksund"
+  },
+  {
+   "q": "Which instrument does the craftsman who trained Tuva Bergqvist play?",
+   "category": "two-hop",
+   "shape": "apprentice->instrument",
+   "expect": [
+    "r03",
+    "a04"
+   ],
+   "answers": [
+    "alto recorder"
+   ],
+   "k": 5,
+   "note": "r03 Tuva apprenticed to Ilkka; a04 Ilkka plays alto recorder"
+  },
+  {
+   "q": "Where does the pharmacist who shares Ilkka Saarinen's workshop dispense?",
+   "category": "two-hop",
+   "shape": "co-tenant->workplace",
+   "expect": [
+    "r04",
+    "a05"
+   ],
+   "answers": [
+    "Kalvsund Apotek"
+   ],
+   "k": 5,
+   "note": "r04 Ilkka shares a workshop with Mirela; a05 Mirela at Kalvsund Apotek"
+  },
+  {
+   "q": "At which farm does the man on Mirela Osmani's bread round keep his hives?",
+   "category": "two-hop",
+   "shape": "bread-round->hives",
+   "expect": [
+    "r05",
+    "a06"
+   ],
+   "answers": [
+    "Örtagården Herb Farm"
+   ],
+   "k": 5,
+   "note": "r05 Mirela delivers to Hendrik; a06 Hendrik keeps hives at Örtagården"
+  },
+  {
+   "q": "What bakery does the broker who insures Hendrik Tas run?",
+   "category": "two-hop",
+   "shape": "insurer->bakery",
+   "expect": [
+    "r06",
+    "a07"
+   ],
+   "answers": [
+    "Saltkvarn Bakery"
+   ],
+   "k": 5,
+   "note": "r06 Hendrik insured by Femke; a07 Femke runs Saltkvarn Bakery"
+  },
+  {
+   "q": "Which harbour does the harbour-kiosk keeper that Femke Tas bakes for moor in?",
+   "category": "two-hop",
+   "shape": "customer->mooring",
+   "expect": [
+    "r07",
+    "a08"
+   ],
+   "answers": [
+    "Vindskär"
+   ],
+   "k": 5,
+   "note": "r07 Femke bakes for Bosse; a08 Bosse moors at Vindskär"
+  },
+  {
+   "q": "Which clinic employs the nurse who fishes with Bosse Ljunggren?",
+   "category": "two-hop",
+   "shape": "fishing-partner->clinic",
+   "expect": [
+    "r08",
+    "a09"
+   ],
+   "answers": [
+    "Rävhult Clinic"
+   ],
+   "k": 5,
+   "note": "r08 Bosse fishes with Astrid; a09 Astrid works at Rävhult Clinic"
+  },
+  {
+   "q": "Which chart maker pays the nurse looking after Nikolas Weisz?",
+   "category": "two-hop",
+   "shape": "carer->employer",
+   "expect": [
+    "r09",
+    "a10"
+   ],
+   "answers": [
+    "Halvorsen Cartography"
+   ],
+   "k": 5,
+   "note": "r09 Astrid cares for Nikolas; a10 Nikolas works for Halvorsen Cartography"
+  },
+  {
+   "q": "In which town does the cartographer working beside Nikolas Weisz keep a letterpress?",
+   "category": "two-hop",
+   "shape": "colleague->studio-town",
+   "expect": [
+    "r10",
+    "a11"
+   ],
+   "answers": [
+    "Björksta"
+   ],
+   "k": 5,
+   "note": "r10 Nikolas draws charts with Émile; a11 Émile keeps a studio in Björksta"
+  },
+  {
+   "q": "For which survey company does the translator on Émile Wyss's crew analyse data?",
+   "category": "two-hop",
+   "shape": "translator->employer",
+   "expect": [
+    "r11",
+    "a12"
+   ],
+   "answers": [
+    "Nordhavn Hydrographic Survey"
+   ],
+   "k": 5,
+   "note": "r11 Émile translates for Priya; a12 Priya works for Nordhavn"
+  },
+  {
+   "q": "Which scout group does the fellow grant-panellist of Priya Ramanathan lead?",
+   "category": "two-hop",
+   "shape": "panel-colleague->club",
+   "expect": [
+    "r12",
+    "a13"
+   ],
+   "answers": [
+    "Skogsbrynet Scout Group"
+   ],
+   "k": 5,
+   "note": "r12 Priya shares a panel with Kavi; a13 Kavi leads Skogsbrynet"
+  },
+  {
+   "q": "Which garden does the biology teacher of Liese Malan curate?",
+   "category": "two-hop",
+   "shape": "teacher->garden",
+   "expect": [
+    "r13",
+    "a14"
+   ],
+   "answers": [
+    "Sälgen Botanical Garden"
+   ],
+   "k": 5,
+   "note": "r13 Kavi taught Liese; a14 Kavi curates Sälgen Botanical Garden"
+  },
+  {
+   "q": "What is the boat sailed by the nephew of Liese Malan called?",
+   "category": "two-hop",
+   "shape": "aunt->boat",
+   "expect": [
+    "r14",
+    "a15"
+   ],
+   "answers": [
+    "Nässla"
+   ],
+   "k": 5,
+   "note": "r14 Liese is Teodor's aunt... a15 Teodor sails Nässla (chain inverted: r14 names Liese+Teodor)"
+  },
+  {
+   "q": "Which town is home to the harbourmaster that Teodor Malan lodges with?",
+   "category": "two-hop",
+   "shape": "landlord->town",
+   "expect": [
+    "r15",
+    "a16"
+   ],
+   "answers": [
+    "Hamnvik"
+   ],
+   "k": 5,
+   "note": "r15 Teodor lodges with Ingrid; a16 Ingrid lives in Hamnvik"
+  },
+  {
+   "q": "Which ferry company does the pilot whom Ingrid Solheim trained work for?",
+   "category": "two-hop",
+   "shape": "trainer->employer",
+   "expect": [
+    "r16",
+    "a17"
+   ],
+   "answers": [
+    "Kalvsund Ferry Line"
+   ],
+   "k": 5,
+   "note": "r16 Ingrid trained Marek; a17 Marek works for Kalvsund Ferry Line"
+  },
+  {
+   "q": "Where does the woman married to Marek Doležal keep her reading room open?",
+   "category": "two-hop",
+   "shape": "spouse->venue",
+   "expect": [
+    "r17",
+    "a18"
+   ],
+   "answers": [
+    "Kalvøya reading room"
+   ],
+   "k": 5,
+   "note": "r17 Marek married to Sofija; a18 Sofija runs the Kalvøya reading room"
+  },
+  {
+   "q": "Which fish hall does the cook supervised by Sofija Doležal work in?",
+   "category": "two-hop",
+   "shape": "supervisor->workplace",
+   "expect": [
+    "r18",
+    "a19"
+   ],
+   "answers": [
+    "Laxen Fish Hall"
+   ],
+   "k": 5,
+   "note": "r18 Sofija supervises Yara; a19 Yara cooks at Laxen Fish Hall"
+  },
+  {
+   "q": "Where was the deckhand who shares Yara Benitez's galley shift born?",
+   "category": "two-hop",
+   "shape": "shift-mate->birthplace",
+   "expect": [
+    "r19",
+    "a20"
+   ],
+   "answers": [
+    "Mossbacka"
+   ],
+   "k": 5,
+   "note": "r19 Yara shares the galley with Nelson; a20 Nelson born in Mossbacka"
+  },
+  {
+   "q": "Which school does the diver Nelson Benitez crews for teach for?",
+   "category": "two-hop",
+   "shape": "crew-boss->school",
+   "expect": [
+    "r20",
+    "a21"
+   ],
+   "answers": [
+    "Havsörn Diving School"
+   ],
+   "k": 5,
+   "note": "r20 Nelson crews for Ferran; a21 Ferran teaches for Havsörn"
+  },
+  {
+   "q": "At which institute does Ferran Quintero's business partner hold a research post?",
+   "category": "two-hop",
+   "shape": "partner->institute",
+   "expect": [
+    "r21",
+    "a22"
+   ],
+   "answers": [
+    "Kalvsund Marine Institute"
+   ],
+   "k": 5,
+   "note": "r21 Ferran co-owns with Rosalind; a22 Rosalind at Kalvsund Marine Institute"
+  },
+  {
+   "q": "Where does the operator whose reports Rosalind Achebe reviews keep the transmitter?",
+   "category": "two-hop",
+   "shape": "reviewer->station",
+   "expect": [
+    "r22",
+    "a23"
+   ],
+   "answers": [
+    "Morkullan Observatory"
+   ],
+   "k": 5,
+   "note": "r22 Rosalind reviews Chidi's reports; a23 Chidi at Morkullan Observatory"
+  },
+  {
+   "q": "Which glassworks does the blower sharing Chidi Achebe's storm watch work at?",
+   "category": "two-hop",
+   "shape": "watch-mate->glassworks",
+   "expect": [
+    "r23",
+    "a24"
+   ],
+   "answers": [
+    "Tallvik Glassworks"
+   ],
+   "k": 5,
+   "note": "r23 Chidi shares the watch with Johanna; a24 Johanna at Tallvik Glassworks"
+  },
+  {
+   "q": "Where does the sailmaker who fires in Johanna Pihl's kiln work?",
+   "category": "two-hop",
+   "shape": "kiln-mate->loft",
+   "expect": [
+    "r24",
+    "a25"
+   ],
+   "answers": [
+    "Österhamn Sailmakers"
+   ],
+   "k": 5,
+   "note": "r24 Johanna shares a kiln with Valtteri; a25 Valtteri at Österhamn Sailmakers"
+  },
+  {
+   "q": "Which parish does the printer whose press covers Valtteri Pihl stitches work out of?",
+   "category": "two-hop",
+   "shape": "stitch-client->parish",
+   "expect": [
+    "r25",
+    "a26"
+   ],
+   "answers": [
+    "Lerbäck"
+   ],
+   "k": 5,
+   "note": "r25 Valtteri stitches for Ewa; a26 Ewa presses in Lerbäck"
+  },
+  {
+   "q": "Which rowing club does the cox that Ewa Nowicka prints for serve?",
+   "category": "two-hop",
+   "shape": "print-client->club",
+   "expect": [
+    "r26",
+    "a27"
+   ],
+   "answers": [
+    "Kalvsund Rowing Club"
+   ],
+   "k": 5,
+   "note": "r26 Ewa prints for Tadeusz; a27 Tadeusz coxes Kalvsund Rowing Club"
+  },
+  {
+   "q": "Which workshop does the restorer whose harpsichord Tadeusz Nowicki tunes rent a bench at?",
+   "category": "two-hop",
+   "shape": "tuning-client->bench",
+   "expect": [
+    "r27",
+    "a28"
+   ],
+   "answers": [
+    "Torvik Instrument Workshop"
+   ],
+   "k": 5,
+   "note": "r27 Tadeusz tunes for Ruth; a28 Ruth rents a bench at Torvik"
+  },
+  {
+   "q": "Behind which hotel does the cheese seller whose finds Ruth Amsler restores trade on Saturdays?",
+   "category": "two-hop",
+   "shape": "find-source->market",
+   "expect": [
+    "r28",
+    "a29"
+   ],
+   "answers": [
+    "Fjordlyckan Hotel"
+   ],
+   "k": 5,
+   "note": "r28 Ruth restores for Beat; a29 Beat trades behind Fjordlyckan Hotel"
+  },
+  {
+   "q": "At which co-op is the inspector on Beat Amsler's cheese round stationed?",
+   "category": "two-hop",
+   "shape": "cheese-round->coop",
+   "expect": [
+    "r29",
+    "a30"
+   ],
+   "answers": [
+    "Brännö Fish Co-op"
+   ],
+   "k": 5,
+   "note": "r29 Beat delivers to Aino; a30 Aino at Brännö Fish Co-op"
+  },
+  {
+   "q": "Where does the roofer whose catch Aino Kettunen inspects store his ladders?",
+   "category": "two-hop",
+   "shape": "inspectee->gear",
+   "expect": [
+    "r30",
+    "a31"
+   ],
+   "answers": [
+    "Sundby"
+   ],
+   "k": 5,
+   "note": "r30 Aino inspects Santeri's catch; a31 Santeri keeps gear in Sundby"
+  },
+  {
+   "q": "What is the name of the café run by the woman Santeri Kettunen boards with?",
+   "category": "two-hop",
+   "shape": "landlady->cafe",
+   "expect": [
+    "r31",
+    "a32"
+   ],
+   "answers": [
+    "Österhamn pier café"
+   ],
+   "k": 5,
+   "note": "r31 Santeri boards with Marisol; a32 Marisol runs the Österhamn pier café"
+  },
+  {
+   "q": "Where is the customs officer who supplies Marisol Cabrera's café posted?",
+   "category": "two-hop",
+   "shape": "supplier->post",
+   "expect": [
+    "r32",
+    "a33"
+   ],
+   "answers": [
+    "Norrvik harbour"
+   ],
+   "k": 5,
+   "note": "r32 Marisol buys from Ove; a33 Ove posted at Norrvik harbour"
+  },
+  {
+   "q": "Which brewery does the accountant related to Ove Lindblad audit?",
+   "category": "two-hop",
+   "shape": "in-law->brewery",
+   "expect": [
+    "r33",
+    "a34"
+   ],
+   "answers": [
+    "Sänka Brewery"
+   ],
+   "k": 5,
+   "note": "r33 Ove is Selma's brother-in-law; a34 Selma audits Sänka Brewery"
+  },
+  {
+   "q": "Which shipping line holds the ticket of the skipper whose books Selma Lindblad keeps?",
+   "category": "two-hop",
+   "shape": "bookkeeping-client->line",
+   "expect": [
+    "r34",
+    "a35"
+   ],
+   "answers": [
+    "Vindkast Shipping"
+   ],
+   "k": 5,
+   "note": "r34 Selma keeps books for Halvard; a35 Halvard has a ticket with Vindkast Shipping"
+  },
+  {
+   "q": "At which quarry does the chemist sailing convoys with Halvard Ekstrand run the lab?",
+   "category": "two-hop",
+   "shape": "convoy-mate->quarry",
+   "expect": [
+    "r35",
+    "a36"
+   ],
+   "answers": [
+    "Stenkulla Quarry"
+   ],
+   "k": 5,
+   "note": "r35 Halvard sails with Neža; a36 Neža at Stenkulla Quarry"
+  },
+  {
+   "q": "In which village does the blacksmith engaged to Neža Kovač keep his forge?",
+   "category": "two-hop",
+   "shape": "fiance->forge",
+   "expect": [
+    "r36",
+    "a37"
+   ],
+   "answers": [
+    "Rönnvik"
+   ],
+   "k": 5,
+   "note": "r36 Neža engaged to Bojan; a37 Bojan forges in Rönnvik"
+  },
+  {
+   "q": "Which mill houses the loom of the conservator whose frames Bojan Kovač forges?",
+   "category": "two-hop",
+   "shape": "forge-client->mill",
+   "expect": [
+    "r37",
+    "a38"
+   ],
+   "answers": [
+    "Byske Weaving Mill"
+   ],
+   "k": 5,
+   "note": "r37 Bojan forges for Lore; a38 Lore at Byske Weaving Mill"
+  },
+  {
+   "q": "Beside which village's bus stop does the mechanic sharing Lore Valgaeren's studio work?",
+   "category": "two-hop",
+   "shape": "studio-mate->workshop",
+   "expect": [
+    "r38",
+    "a39"
+   ],
+   "answers": [
+    "Hemmavid"
+   ],
+   "k": 5,
+   "note": "r38 Lore shares a studio with Stef; a39 Stef's workshop in Hemmavid"
+  },
+  {
+   "q": "Which rescue service does the ferrywoman whose bicycles Stef Valgaeren repairs skipper for?",
+   "category": "two-hop",
+   "shape": "bike-client->service",
+   "expect": [
+    "r39",
+    "a40"
+   ],
+   "answers": [
+    "Österhamn Rescue Service"
+   ],
+   "k": 5,
+   "note": "r39 Stef repairs for Ilse; a40 Ilse skippers for Österhamn Rescue Service"
+  },
+  {
+   "q": "Where does the geologist taught the sextant by Arjen Vandermeer lecture?",
+   "category": "two-hop",
+   "shape": "pupil->lectures",
+   "expect": [
+    "r41",
+    "a42"
+   ],
+   "answers": [
+    "Vättern Polytechnic"
+   ],
+   "k": 5,
+   "note": "r41 Arjen taught Margot; a42 Margot lectures at Vättern Polytechnic"
+  },
+  {
+   "q": "Where does the doctor whose lenses Tobias Feuerstein grinds keep her horses?",
+   "category": "two-hop",
+   "shape": "lens-client->stables",
+   "expect": [
+    "r42b",
+    "a43"
+   ],
+   "answers": [
+    "Sörgården Stables"
+   ],
+   "k": 5,
+   "note": "r42b Tobias grinds for Kirsi; a43 Kirsi keeps horses at Sörgården Stables"
+  },
+  {
+   "q": "Which mill does the sawyer sharing Kirsi Aalto's on-call rota work at?",
+   "category": "two-hop",
+   "shape": "rota-mate->mill",
+   "expect": [
+    "r43",
+    "a44"
+   ],
+   "answers": [
+    "Sågbäck mill"
+   ],
+   "k": 5,
+   "note": "r43 Kirsi shares the rota with Olavi; a44 Olavi at Sågbäck mill"
+  },
+  {
+   "q": "Which school employs the tutor working beside Olavi Aalto?",
+   "category": "two-hop",
+   "shape": "bench-mate->school",
+   "expect": [
+    "r44",
+    "a45"
+   ],
+   "answers": [
+    "Kolmård Lyceum"
+   ],
+   "k": 5,
+   "note": "r44 Olavi works beside Nadezhda; a45 Nadezhda teaches at Kolmård Lyceum"
+  },
+  {
+   "q": "What slip does the engineer whose daughter Nadezhda Belova tutors survey?",
+   "category": "two-hop",
+   "shape": "tutee-parent->slip",
+   "expect": [
+    "r45",
+    "a46"
+   ],
+   "answers": [
+    "Ångholmen slip"
+   ],
+   "k": 5,
+   "note": "r45 Nadezhda tutors Grigor's daughter; a46 Grigor surveys Ångholmen slip"
+  },
+  {
+   "q": "Whose kiln does the potter who checks pours with Grigor Belov fire in?",
+   "category": "two-hop",
+   "shape": "pour-checker->kiln",
+   "expect": [
+    "r46",
+    "a47"
+   ],
+   "answers": [
+    "Vikshamn Sawmill"
+   ],
+   "k": 5,
+   "note": "r46 Grigor checks pours with Wanda; a47 Wanda fires at Vikshamn Sawmill"
+  },
+  {
+   "q": "In which village does the sister of the man who mentors Solveig Marchetti live?",
+   "category": "three-hop",
+   "shape": "mentor-sister-residence",
+   "expect": [
+    "r01",
+    "r02",
+    "a03"
+   ],
+   "answers": [
+    "Viksund"
+   ],
+   "k": 5,
+   "note": "Solveig -mentored by-> Anselm -brother of-> Tuva -> Viksund"
+  },
+  {
+   "q": "What does the apprentice of Anselm Kirchner's brother play?",
+   "category": "three-hop",
+   "shape": "brother-apprentice-instrument",
+   "expect": [
+    "r02",
+    "r03",
+    "a04"
+   ],
+   "answers": [
+    "alto recorder"
+   ],
+   "k": 5,
+   "note": "Anselm -brother-> Tuva -apprenticed to-> Ilkka -> alto recorder"
+  },
+  {
+   "q": "Where is the workshop partner of the man Tuva Bergqvist trained employed?",
+   "category": "three-hop",
+   "shape": "trainee-partner-workplace",
+   "expect": [
+    "r03",
+    "r04",
+    "a05"
+   ],
+   "answers": [
+    "Kalvsund Apotek"
+   ],
+   "k": 5,
+   "note": "Tuva -apprenticed to-> Ilkka -workshop-> Mirela -> Kalvsund Apotek"
+  },
+  {
+   "q": "Which farm do the hives of the bread man of Ilkka Saarinen's workshop partner sit at?",
+   "category": "three-hop",
+   "shape": "partner-round-farm",
+   "expect": [
+    "r04",
+    "r05",
+    "a06"
+   ],
+   "answers": [
+    "Örtagården Herb Farm"
+   ],
+   "k": 5,
+   "note": "Ilkka -workshop-> Mirela -bread round-> Hendrik -> Örtagården"
+  },
+  {
+   "q": "What does the insurer of the man on Mirela Osmani's bread round run?",
+   "category": "three-hop",
+   "shape": "round-insurer-bakery",
+   "expect": [
+    "r05",
+    "r06",
+    "a07"
+   ],
+   "answers": [
+    "Saltkvarn Bakery"
+   ],
+   "k": 5,
+   "note": "Mirela -delivers to-> Hendrik -insured by-> Femke -> Saltkvarn Bakery"
+  },
+  {
+   "q": "Which harbour does the kiosk owner supplied by the broker of Hendrik Tas moor in?",
+   "category": "three-hop",
+   "shape": "insured-broker-customer",
+   "expect": [
+    "r06",
+    "r07",
+    "a08"
+   ],
+   "answers": [
+    "Vindskär"
+   ],
+   "k": 5,
+   "note": "Hendrik -insured by-> Femke -bakes for-> Bosse -> Vindskär"
+  },
+  {
+   "q": "Which clinic does the nurse of the fisherman whom Femke Tas supplies work at?",
+   "category": "three-hop",
+   "shape": "bake-client-fisher-clinic",
+   "expect": [
+    "r07",
+    "r08",
+    "a09"
+   ],
+   "answers": [
+    "Rävhult Clinic"
+   ],
+   "k": 5,
+   "note": "Femke -bakes for-> Bosse -fishes with-> Astrid -> Rävhult Clinic"
+  },
+  {
+   "q": "Who employs the patient that the fishing partner of Bosse Ljunggren looks after?",
+   "category": "three-hop",
+   "shape": "fisher-carer-employer",
+   "expect": [
+    "r08",
+    "r09",
+    "a10"
+   ],
+   "answers": [
+    "Halvorsen Cartography"
+   ],
+   "k": 5,
+   "note": "Bosse -fishes with-> Astrid -cares for-> Nikolas -> Halvorsen Cartography"
+  },
+  {
+   "q": "In which town does the colleague of the man nursed by Astrid Ljunggren keep a studio?",
+   "category": "three-hop",
+   "shape": "carer-colleague-town",
+   "expect": [
+    "r09",
+    "r10",
+    "a11"
+   ],
+   "answers": [
+    "Björksta"
+   ],
+   "k": 5,
+   "note": "Astrid -cares for-> Nikolas -draws charts with-> Émile -> Björksta"
+  },
+  {
+   "q": "Which survey firm does the grant panellist working with the translator of Nikolas Weisz work for?",
+   "category": "three-hop",
+   "shape": "chart-colleague-priya-employer",
+   "expect": [
+    "r10",
+    "r11",
+    "a12"
+   ],
+   "answers": [
+    "Nordhavn Hydrographic Survey"
+   ],
+   "k": 5,
+   "note": "Nikolas -charts with-> Émile -translates for-> Priya -> Nordhavn"
+  },
+  {
+   "q": "Which scout group is led by the panellist sitting beside the translator Émile Wyss works with?",
+   "category": "three-hop",
+   "shape": "translator-client-panel-club",
+   "expect": [
+    "r11",
+    "r12",
+    "a13"
+   ],
+   "answers": [
+    "Skogsbrynet Scout Group"
+   ],
+   "k": 5,
+   "note": "Émile -translates for-> Priya -panel-> Kavi -> Skogsbrynet"
+  },
+  {
+   "q": "Which garden does the teacher of the panellist Kavi Ramanathan's pupil curate?",
+   "category": "three-hop",
+   "shape": "panel-pupil-garden",
+   "expect": [
+    "r12",
+    "r13",
+    "a14"
+   ],
+   "answers": [
+    "Sälgen Botanical Garden"
+   ],
+   "k": 5,
+   "note": "Priya -panel-> Kavi -taught-> Liese -> Sälgen Botanical Garden"
+  },
+  {
+   "q": "What is the boat of the nephew of the biology teacher who taught Liese Malan called?",
+   "category": "three-hop",
+   "shape": "teacher-aunt-nephew-boat",
+   "expect": [
+    "r13",
+    "r14",
+    "a15"
+   ],
+   "answers": [
+    "Nässla"
+   ],
+   "k": 5,
+   "note": "Kavi -taught-> Liese -aunt of-> Teodor -> Nässla"
+  },
+  {
+   "q": "In which town does the lodger of the aunt of Teodor Malan live?",
+   "category": "three-hop",
+   "shape": "aunt-lodger-town",
+   "expect": [
+    "r14",
+    "r15",
+    "a16"
+   ],
+   "answers": [
+    "Hamnvik"
+   ],
+   "k": 5,
+   "note": "Liese -aunt of-> Teodor -lodges with-> Ingrid -> Hamnvik"
+  },
+  {
+   "q": "Which ferry line does the pilot trained by the woman Teodor Malan lodges with work for?",
+   "category": "three-hop",
+   "shape": "lodger-trainee-line",
+   "expect": [
+    "r15",
+    "r16",
+    "a17"
+   ],
+   "answers": [
+    "Kalvsund Ferry Line"
+   ],
+   "k": 5,
+   "note": "Teodor -lodges with-> Ingrid -trained-> Marek -> Kalvsund Ferry Line"
+  },
+  {
+   "q": "Where does the wife of the engine fitter trained by Ingrid Solheim keep the reading room?",
+   "category": "three-hop",
+   "shape": "pilot-fitter-wife-room",
+   "expect": [
+    "r16",
+    "r17",
+    "a18"
+   ],
+   "answers": [
+    "Kalvøya reading room"
+   ],
+   "k": 5,
+   "note": "Ingrid -trained-> Marek -married to-> Sofija -> Kalvøya reading room"
+  },
+  {
+   "q": "Which fish hall does the cook supervised by the wife of Marek Doležal work in?",
+   "category": "three-hop",
+   "shape": "fitter-wife-cook-hall",
+   "expect": [
+    "r17",
+    "r18",
+    "a19"
+   ],
+   "answers": [
+    "Laxen Fish Hall"
+   ],
+   "k": 5,
+   "note": "Marek -married to-> Sofija -supervises-> Yara -> Laxen Fish Hall"
+  },
+  {
+   "q": "Where was the galley partner of the cook that Sofija Doležal supervises born?",
+   "category": "three-hop",
+   "shape": "supervisee-galley-birth",
+   "expect": [
+    "r18",
+    "r19",
+    "a20"
+   ],
+   "answers": [
+    "Mossbacka"
+   ],
+   "k": 5,
+   "note": "Sofija -supervises-> Yara -galley-> Nelson -> Mossbacka"
+  },
+  {
+   "q": "Which school does the dive boss of the deckhand sharing Yara Benitez's shift teach for?",
+   "category": "three-hop",
+   "shape": "galley-crew-school",
+   "expect": [
+    "r19",
+    "r20",
+    "a21"
+   ],
+   "answers": [
+    "Havsörn Diving School"
+   ],
+   "k": 5,
+   "note": "Yara -galley-> Nelson -crews for-> Ferran -> Havsörn Diving School"
+  },
+  {
+   "q": "At which institute does the business partner of Nelson Benitez's dive boss hold a post?",
+   "category": "three-hop",
+   "shape": "crew-owner-partner",
+   "expect": [
+    "r20",
+    "r21",
+    "a22"
+   ],
+   "answers": [
+    "Kalvsund Marine Institute"
+   ],
+   "k": 5,
+   "note": "Nelson -crews for-> Ferran -co-owns-> Rosalind -> Kalvsund Marine Institute"
+  },
+  {
+   "q": "Where does the operator whose reports the co-owner of Ferran Quintero's school reviews keep the transmitter?",
+   "category": "three-hop",
+   "shape": "partner-review-report",
+   "expect": [
+    "r21",
+    "r22",
+    "a23"
+   ],
+   "answers": [
+    "Morkullan Observatory"
+   ],
+   "k": 5,
+   "note": "Ferran -co-owns-> Rosalind -reviews-> Chidi -> Morkullan Observatory"
+  },
+  {
+   "q": "Which glassworks does the storm-watch partner of the operator Rosalind Achebe reviews work at?",
+   "category": "three-hop",
+   "shape": "review-watch-glass",
+   "expect": [
+    "r22",
+    "r23",
+    "a24"
+   ],
+   "answers": [
+    "Tallvik Glassworks"
+   ],
+   "k": 5,
+   "note": "Rosalind -reviews-> Chidi -watch-> Johanna -> Tallvik Glassworks"
+  },
+  {
+   "q": "Where does the sailmaker who fires in the kiln of Chidi Achebe's watch partner work?",
+   "category": "three-hop",
+   "shape": "watch-kiln-sails",
+   "expect": [
+    "r23",
+    "r24",
+    "a25"
+   ],
+   "answers": [
+    "Österhamn Sailmakers"
+   ],
+   "k": 5,
+   "note": "Chidi -watch-> Johanna -kiln-> Valtteri -> Österhamn Sailmakers"
+  },
+  {
+   "q": "In which parish does the printer whose covers the kiln partner of Johanna Pihl stitches work?",
+   "category": "three-hop",
+   "shape": "kiln-stitch-print",
+   "expect": [
+    "r24",
+    "r25",
+    "a26"
+   ],
+   "answers": [
+    "Lerbäck"
+   ],
+   "k": 5,
+   "note": "Johanna -kiln-> Valtteri -stitches-> Ewa -> Lerbäck"
+  },
+  {
+   "q": "Which club does the programme printer's client of the sailmaker Valtteri Pihl stitches for cox?",
+   "category": "three-hop",
+   "shape": "stitch-print-cox",
+   "expect": [
+    "r25",
+    "r26",
+    "a27"
+   ],
+   "answers": [
+    "Kalvsund Rowing Club"
+   ],
+   "k": 5,
+   "note": "Valtteri -stitches-> Ewa -prints-> Tadeusz -> Kalvsund Rowing Club"
+  },
+  {
+   "q": "At which workshop does the restorer served by the printer of Ewa Nowicka's client rent a bench?",
+   "category": "three-hop",
+   "shape": "print-tune-bench",
+   "expect": [
+    "r26",
+    "r27",
+    "a28"
+   ],
+   "answers": [
+    "Torvik Instrument Workshop"
+   ],
+   "k": 5,
+   "note": "Ewa -prints-> Tadeusz -tunes-> Ruth -> Torvik Instrument Workshop"
+  },
+  {
+   "q": "Which hotel's market does the cheese dealer whose auction finds Ruth Amsler's tuning client trade at?",
+   "category": "three-hop",
+   "shape": "tune-restore-market",
+   "expect": [
+    "r27",
+    "r28",
+    "a29"
+   ],
+   "answers": [
+    "Fjordlyckan Hotel"
+   ],
+   "k": 5,
+   "note": "Tadeusz -tunes-> Ruth -restores-> Beat -> Fjordlyckan Hotel"
+  },
+  {
+   "q": "At which co-op is the woman who buys the cheese of Beat Amsler's restoration client stationed?",
+   "category": "three-hop",
+   "shape": "restore-cheese-inspect",
+   "expect": [
+    "r28",
+    "r29",
+    "a30"
+   ],
+   "answers": [
+    "Brännö Fish Co-op"
+   ],
+   "k": 5,
+   "note": "Ruth -restores-> Beat -delivers-> Aino -> Brännö Fish Co-op"
+  },
+  {
+   "q": "Where does the roofer whose catch is inspected by the buyer of Beat Amsler's cheese keep his gear?",
+   "category": "three-hop",
+   "shape": "cheese-inspect-roof",
+   "expect": [
+    "r29",
+    "r30",
+    "a31"
+   ],
+   "answers": [
+    "Sundby"
+   ],
+   "k": 5,
+   "note": "Beat -delivers-> Aino -inspects-> Santeri -> Sundby"
+  },
+  {
+   "q": "What café does the landlady of the roofer inspected by Aino Kettunen run?",
+   "category": "three-hop",
+   "shape": "inspect-board-cafe",
+   "expect": [
+    "r30",
+    "r31",
+    "a32"
+   ],
+   "answers": [
+    "Österhamn pier café"
+   ],
+   "k": 5,
+   "note": "Aino -inspects-> Santeri -boards-> Marisol -> Österhamn pier café"
+  },
+  {
+   "q": "Where is the customs officer who supplies the landlady of Santeri Kettunen posted?",
+   "category": "three-hop",
+   "shape": "board-cafe-customs",
+   "expect": [
+    "r31",
+    "r32",
+    "a33"
+   ],
+   "answers": [
+    "Norrvik harbour"
+   ],
+   "k": 5,
+   "note": "Santeri -boards-> Marisol -buys-> Ove -> Norrvik harbour"
+  },
+  {
+   "q": "Which brewery does the sister-in-law of the fish seller Marisol Cabrera buys from audit?",
+   "category": "three-hop",
+   "shape": "buy-inlaw-audit",
+   "expect": [
+    "r32",
+    "r33",
+    "a34"
+   ],
+   "answers": [
+    "Sänka Brewery"
+   ],
+   "k": 5,
+   "note": "Marisol -buys-> Ove -in-law-> Selma -> Sänka Brewery"
+  },
+  {
+   "q": "Which shipping line does the skipper whose books Ove Lindblad's sister-in-law keeps hold a ticket with?",
+   "category": "three-hop",
+   "shape": "inlaw-books-ticket",
+   "expect": [
+    "r33",
+    "r34",
+    "a35"
+   ],
+   "answers": [
+    "Vindkast Shipping"
+   ],
+   "k": 5,
+   "note": "Ove -in-law-> Selma -keeps books-> Halvard -> Vindkast Shipping"
+  },
+  {
+   "q": "At which quarry does the chemist sailing convoys with the client of Selma Lindblad run the lab?",
+   "category": "three-hop",
+   "shape": "books-convoy-quarry",
+   "expect": [
+    "r34",
+    "r35",
+    "a36"
+   ],
+   "answers": [
+    "Stenkulla Quarry"
+   ],
+   "k": 5,
+   "note": "Selma -books-> Halvard -convoy-> Neža -> Stenkulla Quarry"
+  },
+  {
+   "q": "In which village does the fiancé of the chemist who sails convoys with Halvard Ekstrand keep his forge?",
+   "category": "three-hop",
+   "shape": "convoy-fiance-forge",
+   "expect": [
+    "r35",
+    "r36",
+    "a37"
+   ],
+   "answers": [
+    "Rönnvik"
+   ],
+   "k": 5,
+   "note": "Halvard -convoy-> Neža -engaged-> Bojan -> Rönnvik"
+  },
+  {
+   "q": "Which survey company does the manager Solveig Marchetti reports to now work for?",
+   "category": "updated-chain",
+   "shape": "new-manager-employer",
+   "expect": [
+    "u01n",
+    "a12"
+   ],
+   "answers": [
+    "Nordhavn Hydrographic Survey"
+   ],
+   "k": 5,
+   "note": "now Priya, was Hendrik",
+   "expect_absent": [
+    "a06"
+   ]
+  },
+  {
+   "q": "Where does the person Anselm Kirchner answers to these days live?",
+   "category": "updated-chain",
+   "shape": "new-supervisor-residence",
+   "expect": [
+    "u02n",
+    "a16"
+   ],
+   "answers": [
+    "Hamnvik"
+   ],
+   "k": 5,
+   "note": "now Ingrid, was Bosse",
+   "expect_absent": [
+    "a08"
+   ]
+  },
+  {
+   "q": "Which ferry company employs the man Tuva Bergqvist currently reports to?",
+   "category": "updated-chain",
+   "shape": "new-manager-employer-2",
+   "expect": [
+    "u03n",
+    "a17"
+   ],
+   "answers": [
+    "Kalvsund Ferry Line"
+   ],
+   "k": 5,
+   "note": "now Marek, was Mirela",
+   "expect_absent": [
+    "a05"
+   ]
+  },
+  {
+   "q": "Which club does the supervisor Ilkka Saarinen has now coach at?",
+   "category": "updated-chain",
+   "shape": "new-supervisor-club",
+   "expect": [
+    "u04n",
+    "a50"
+   ],
+   "answers": [
+    "Saltsjön Boat Club"
+   ],
+   "k": 5,
+   "note": "now Måns, was Femke",
+   "expect_absent": [
+    "a07"
+   ]
+  },
+  {
+   "q": "Which brewery is audited by the accountant Mirela Osmani answers to since the merger?",
+   "category": "updated-chain",
+   "shape": "new-manager-audit",
+   "expect": [
+    "u05n",
+    "a34"
+   ],
+   "answers": [
+    "Sänka Brewery"
+   ],
+   "k": 5,
+   "note": "now Selma, was Astrid",
+   "expect_absent": [
+    "a09"
+   ]
+  },
+  {
+   "q": "Where does the doctor whom Hendrik Tas takes orders from keep her horses?",
+   "category": "updated-chain",
+   "shape": "new-boss-stables",
+   "expect": [
+    "u06n",
+    "a43"
+   ],
+   "answers": [
+    "Sörgården Stables"
+   ],
+   "k": 5,
+   "note": "now Kirsi, was Nikolas",
+   "expect_absent": [
+    "a10"
+   ]
+  },
+  {
+   "q": "Which cinema does the committee chief Femke Tas answers to now project at?",
+   "category": "updated-chain",
+   "shape": "new-chair-cinema",
+   "expect": [
+    "u07n",
+    "a42b"
+   ],
+   "answers": [
+    "Norrsken Cinema"
+   ],
+   "k": 5,
+   "note": "now Tobias, was Émile",
+   "expect_absent": [
+    "a11"
+   ]
+  },
+  {
+   "q": "Which mill does the sawyer whom Bosse Ljunggren is now hired under work at?",
+   "category": "updated-chain",
+   "shape": "new-hirer-mill",
+   "expect": [
+    "u08n",
+    "a44"
+   ],
+   "answers": [
+    "Sågbäck mill"
+   ],
+   "k": 5,
+   "note": "now Olavi, was Priya",
+   "expect_absent": [
+    "a12"
+   ]
+  },
+  {
+   "q": "Which school does the person Astrid Ljunggren reports to now teach at?",
+   "category": "updated-chain",
+   "shape": "new-head-school",
+   "expect": [
+    "u09n",
+    "a45"
+   ],
+   "answers": [
+    "Kolmård Lyceum"
+   ],
+   "k": 5,
+   "note": "now Nadezhda, was Kavi",
+   "expect_absent": [
+    "a13"
+   ]
+  },
+  {
+   "q": "What slip does the engineer Nikolas Weisz answers to now survey?",
+   "category": "updated-chain",
+   "shape": "new-lead-slip",
+   "expect": [
+    "u10n",
+    "a46"
+   ],
+   "answers": [
+    "Ångholmen slip"
+   ],
+   "k": 5,
+   "note": "now Grigor, was Liese",
+   "expect_absent": [
+    "a14"
+   ]
+  },
+  {
+   "q": "At which sawmill does the potter Ingrid Solheim is overseen by now fire?",
+   "category": "updated-chain",
+   "shape": "new-overseer-kiln",
+   "expect": [
+    "u11n",
+    "a47"
+   ],
+   "answers": [
+    "Vikshamn Sawmill"
+   ],
+   "k": 5,
+   "note": "now Wanda, was Teodor",
+   "expect_absent": [
+    "a15"
+   ]
+  },
+  {
+   "q": "In which village is the heating contractor Marek Doležal reports to now based?",
+   "category": "updated-chain",
+   "shape": "new-lead-base",
+   "expect": [
+    "u12n",
+    "a48"
+   ],
+   "answers": [
+    "Ekbacken"
+   ],
+   "k": 5,
+   "note": "now Piotr, was Sofija",
+   "expect_absent": [
+    "a18"
+   ]
+  },
+  {
+   "q": "Which publisher does the team lead Sofija Doležal answers to now work for?",
+   "category": "updated-chain",
+   "shape": "new-lead-publisher",
+   "expect": [
+    "u13n",
+    "a49"
+   ],
+   "answers": [
+    "Lyktan Publishing"
+   ],
+   "k": 5,
+   "note": "now Rebecka, was Yara",
+   "expect_absent": [
+    "a19"
+   ]
+  },
+  {
+   "q": "Which print works does the man Yara Benitez takes orders from now work at?",
+   "category": "updated-chain",
+   "shape": "new-principal-print",
+   "expect": [
+    "u14n",
+    "a51"
+   ],
+   "answers": [
+    "Vardö Print Works"
+   ],
+   "k": 5,
+   "note": "now Taavi, was Nelson",
+   "expect_absent": [
+    "a20"
+   ]
+  },
+  {
+   "q": "Where does the chandler Nelson Benitez reports to now live?",
+   "category": "updated-chain",
+   "shape": "new-principal-town",
+   "expect": [
+    "u15n",
+    "a52"
+   ],
+   "answers": [
+    "Tjörnvik"
+   ],
+   "k": 5,
+   "note": "now Elin, was Ferran",
+   "expect_absent": [
+    "a21"
+   ]
+  },
+  {
+   "q": "At which harbour does the smokehouse boss Ferran Quintero is supervised by now work?",
+   "category": "updated-chain",
+   "shape": "new-boss-harbour",
+   "expect": [
+    "u16n",
+    "a53"
+   ],
+   "answers": [
+    "Kvarnbo harbour"
+   ],
+   "k": 5,
+   "note": "now Vidar, was Rosalind",
+   "expect_absent": [
+    "a22"
+   ]
+  },
+  {
+   "q": "Which club does the coach Chidi Achebe answers to now maintain boats for?",
+   "category": "updated-chain",
+   "shape": "new-coach-boats",
+   "expect": [
+    "u17n",
+    "a50"
+   ],
+   "answers": [
+    "Saltsjön Boat Club"
+   ],
+   "k": 5,
+   "note": "now Måns, was Johanna",
+   "expect_absent": [
+    "a24"
+   ]
+  },
+  {
+   "q": "Which publisher does the catalogue lead Johanna Pihl reports to now work for?",
+   "category": "updated-chain",
+   "shape": "new-catalogue-publisher",
+   "expect": [
+    "u18n",
+    "a49"
+   ],
+   "answers": [
+    "Lyktan Publishing"
+   ],
+   "k": 5,
+   "note": "now Rebecka, was Valtteri",
+   "expect_absent": [
+    "a25"
+   ]
+  },
+  {
+   "q": "Which print works does the man Valtteri Pihl takes his orders from now work at?",
+   "category": "updated-chain",
+   "shape": "new-orders-print",
+   "expect": [
+    "u19n",
+    "a51"
+   ],
+   "answers": [
+    "Vardö Print Works"
+   ],
+   "k": 5,
+   "note": "now Taavi, was Ewa",
+   "expect_absent": [
+    "a26"
+   ]
+  },
+  {
+   "q": "At which workshop does the restorer Ewa Nowicka answers to now rent a bench?",
+   "category": "updated-chain",
+   "shape": "new-plate-restorer",
+   "expect": [
+    "u20n",
+    "a28"
+   ],
+   "answers": [
+    "Torvik Instrument Workshop"
+   ],
+   "k": 5,
+   "note": "now Ruth, was Tadeusz",
+   "expect_absent": [
+    "a27"
+   ]
+  },
+  {
+   "q": "At which farm does the boat owner whose hull broker is Femke Tas keep his hives?",
+   "category": "distractor",
+   "shape": "surname-twin-hives",
+   "expect": [
+    "r06",
+    "a06"
+   ],
+   "answers": [
+    "Örtagården Herb Farm"
+   ],
+   "k": 5,
+   "note": "Tas twin: Hendrik asked, Femke near",
+   "expect_absent": [
+    "a07"
+   ]
+  },
+  {
+   "q": "Which harbour does the fisherman who crews with Astrid Ljunggren moor in?",
+   "category": "distractor",
+   "shape": "surname-twin-mooring",
+   "expect": [
+    "r08",
+    "a08"
+   ],
+   "answers": [
+    "Vindskär"
+   ],
+   "k": 5,
+   "note": "Ljunggren twin",
+   "expect_absent": [
+    "a09"
+   ]
+  },
+  {
+   "q": "Which firm employs the chart maker who prepares charts alongside Émile Wyss?",
+   "category": "distractor",
+   "shape": "one-edit-surname-employer",
+   "expect": [
+    "r10",
+    "a10"
+   ],
+   "answers": [
+    "Halvorsen Cartography"
+   ],
+   "k": 5,
+   "note": "Wyss/Weisz twin",
+   "expect_absent": [
+    "a11"
+   ]
+  },
+  {
+   "q": "For which survey company does the analyst sitting on Kavi Ramanathan's grant panel work?",
+   "category": "distractor",
+   "shape": "surname-twin-survey",
+   "expect": [
+    "r12",
+    "a12"
+   ],
+   "answers": [
+    "Nordhavn Hydrographic Survey"
+   ],
+   "k": 5,
+   "note": "Ramanathan twin",
+   "expect_absent": [
+    "a13"
+   ]
+  },
+  {
+   "q": "Which garden does the curator who is Teodor Malan's aunt look after?",
+   "category": "distractor",
+   "shape": "surname-twin-garden",
+   "expect": [
+    "r14",
+    "a14"
+   ],
+   "answers": [
+    "Sälgen Botanical Garden"
+   ],
+   "k": 5,
+   "note": "Malan twin",
+   "expect_absent": [
+    "a15"
+   ]
+  },
+  {
+   "q": "Which ferry operator does the engine fitter who married Sofija Doležal work for?",
+   "category": "distractor",
+   "shape": "surname-twin-ferry",
+   "expect": [
+    "r17",
+    "a17"
+   ],
+   "answers": [
+    "Kalvsund Ferry Line"
+   ],
+   "k": 5,
+   "note": "Doležal twin",
+   "expect_absent": [
+    "a18"
+   ]
+  },
+  {
+   "q": "Which fish hall does the cook who shares Nelson Benitez's galley shift work at?",
+   "category": "distractor",
+   "shape": "surname-twin-hall",
+   "expect": [
+    "r19",
+    "a19"
+   ],
+   "answers": [
+    "Laxen Fish Hall"
+   ],
+   "k": 5,
+   "note": "Benitez twin",
+   "expect_absent": [
+    "a20"
+   ]
+  },
+  {
+   "q": "Which glassworks does the glass blower who shares Valtteri Pihl's kiln work at?",
+   "category": "distractor",
+   "shape": "surname-twin-glass",
+   "expect": [
+    "r24",
+    "a24"
+   ],
+   "answers": [
+    "Tallvik Glassworks"
+   ],
+   "k": 5,
+   "note": "Pihl twin",
+   "expect_absent": [
+    "a25"
+   ]
+  },
+  {
+   "q": "Where does the printer who produces Tadeusz Nowicki's programmes press her editions?",
+   "category": "distractor",
+   "shape": "inflection-twin-press",
+   "expect": [
+    "r26",
+    "a26"
+   ],
+   "answers": [
+    "Lerbäck"
+   ],
+   "k": 5,
+   "note": "Nowicka/Nowicki twin",
+   "expect_absent": [
+    "a27"
+   ]
+  },
+  {
+   "q": "At which workshop does the restorer who buys through Beat Amsler rent a bench?",
+   "category": "distractor",
+   "shape": "surname-twin-bench",
+   "expect": [
+    "r28",
+    "a28"
+   ],
+   "answers": [
+    "Torvik Instrument Workshop"
+   ],
+   "k": 5,
+   "note": "Amsler twin",
+   "expect_absent": [
+    "a29"
+   ]
+  },
+  {
+   "q": "Which co-op does the inspector who checks Santeri Kettunen's catch belong to?",
+   "category": "distractor",
+   "shape": "surname-twin-coop",
+   "expect": [
+    "r30",
+    "a30"
+   ],
+   "answers": [
+    "Brännö Fish Co-op"
+   ],
+   "k": 5,
+   "note": "Kettunen twin",
+   "expect_absent": [
+    "a31"
+   ]
+  },
+  {
+   "q": "Where is the customs officer who is Selma Lindblad's brother-in-law posted?",
+   "category": "distractor",
+   "shape": "surname-twin-customs",
+   "expect": [
+    "r33",
+    "a33"
+   ],
+   "answers": [
+    "Norrvik harbour"
+   ],
+   "k": 5,
+   "note": "Lindblad twin",
+   "expect_absent": [
+    "a34"
+   ]
+  },
+  {
+   "q": "At which quarry does the chemist engaged to Bojan Kovač run the lab?",
+   "category": "distractor",
+   "shape": "surname-twin-quarry",
+   "expect": [
+    "r36",
+    "a36"
+   ],
+   "answers": [
+    "Stenkulla Quarry"
+   ],
+   "k": 5,
+   "note": "Kovač twin",
+   "expect_absent": [
+    "a37"
+   ]
+  },
+  {
+   "q": "Which mill houses the loom of the conservator who shares Stef Valgaeren's studio?",
+   "category": "distractor",
+   "shape": "surname-twin-mill",
+   "expect": [
+    "r38",
+    "a38"
+   ],
+   "answers": [
+    "Byske Weaving Mill"
+   ],
+   "k": 5,
+   "note": "Valgaeren twin",
+   "expect_absent": [
+    "a39"
+   ]
+  },
+  {
+   "q": "Which rescue service does the ferry skipper who took over from Arjen Vandermeer work for?",
+   "category": "distractor",
+   "shape": "surname-twin-rescue",
+   "expect": [
+    "r40",
+    "a40"
+   ],
+   "answers": [
+    "Österhamn Rescue Service"
+   ],
+   "k": 5,
+   "note": "Vandermeer twin",
+   "expect_absent": [
+    "a41"
+   ]
+  },
+  {
+   "q": "Where does the geologist who maps the cliffs with Tobias Feuerstein lecture?",
+   "category": "distractor",
+   "shape": "surname-twin-lectures",
+   "expect": [
+    "r42",
+    "a42"
+   ],
+   "answers": [
+    "Vättern Polytechnic"
+   ],
+   "k": 5,
+   "note": "Feuerstein twin",
+   "expect_absent": [
+    "a42b"
+   ]
+  },
+  {
+   "q": "Where does the anaesthetist who shares Olavi Aalto's rota keep her horses?",
+   "category": "distractor",
+   "shape": "surname-twin-horses",
+   "expect": [
+    "r43",
+    "a43"
+   ],
+   "answers": [
+    "Sörgården Stables"
+   ],
+   "k": 5,
+   "note": "Aalto twin",
+   "expect_absent": [
+    "a44"
+   ]
+  },
+  {
+   "q": "Which school employs the tutor who teaches Grigor Belov's daughter?",
+   "category": "distractor",
+   "shape": "near-edit-surname-school",
+   "expect": [
+    "r45",
+    "a45"
+   ],
+   "answers": [
+    "Kolmård Lyceum"
+   ],
+   "k": 5,
+   "note": "Belova/Belov twin",
+   "expect_absent": [
+    "a46"
+   ]
+  },
+  {
+   "q": "Which sawmill does the potter who sells through Piotr Skrzypczak's shop fire at?",
+   "category": "distractor",
+   "shape": "surname-twin-sawmill",
+   "expect": [
+    "r47",
+    "a47"
+   ],
+   "answers": [
+    "Vikshamn Sawmill"
+   ],
+   "k": 5,
+   "note": "Skrzypczak twin",
+   "expect_absent": [
+    "a48"
+   ]
+  },
+  {
+   "q": "Where does the courier who shares Mirela Osmani's delivery van park overnight?",
+   "category": "distractor",
+   "shape": "surname-twin-van",
+   "expect": [
+    "r54",
+    "a54"
+   ],
+   "answers": [
+    "Sågfors"
+   ],
+   "k": 5,
+   "note": "Osmani twin",
+   "expect_absent": [
+    "a05"
+   ]
+  }
+ ]
+}
