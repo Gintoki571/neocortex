@@ -856,6 +856,7 @@ pub const CONFIG_KEYS: &[&str] = &[
     "prose_wide",
     "bridge_pull",
     "rev_hop",
+    "chain_completion",
     "name_part_hop",
     "rrf_k",
     "alpha",
@@ -918,6 +919,7 @@ pub fn set_config(cfg: &mut Config, key: &str, value: &str) -> Result<()> {
         "prose_wide" => cfg.prose_wide = boolean(key, value)?,
         "bridge_pull" => cfg.bridge_pull = boolean(key, value)?,
         "rev_hop" => cfg.rev_hop = boolean(key, value)?,
+        "chain_completion" => cfg.chain_completion = boolean(key, value)?,
         "name_part_hop" => cfg.name_part_hop = number(key, value)?,
         "hop_scorer" => cfg.hop_scorer = value.to_string(),
         "anchor_tiers" => {
