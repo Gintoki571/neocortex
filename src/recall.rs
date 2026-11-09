@@ -3961,21 +3961,30 @@ fn asked_family_facts(
 /// Resolve `e<id>`, an exact alias, or (as a last resort) the nearest entity
 /// card. Shared with the graph tools so they resolve names like `entity` does.
 pub(crate) fn resolve_entity(engine: &Engine, name: &str) -> Result<i64> {
-    crate::engine::parse_id(name, 'e')
-        .or_else(|| {
-            let n = text::norm_name(name);
-            engine
-                .db
-                .sql()
-                .query_row(
-                    "SELECT entity_id FROM entity_aliases WHERE alias_norm=?1 LIMIT 1",
-                    [&n],
-                    |r| r.get(0),
-                )
-                .ok()
-        })
-        .map(Ok)
-        .unwrap_or_else(|| lookup_entity_fuzzy(engine, name))
+    if let Some(id) = crate::engine::parse_id(name, 'e') {
+        return Ok(id);
+    }
+    let n = text::norm_name(name);
+    let want = text::identity_norm(name);
+    let mut st = engine.db.sql().prepare(
+        "SELECT a.entity_id, e.name FROM entity_aliases a
+         JOIN entities e ON e.id=a.entity_id
+         WHERE a.alias_norm=?1 ORDER BY a.entity_id",
+    )?;
+    let mut best: Option<(i64, bool)> = None;
+    for row in st.query_map([&n], |r| Ok((r.get::<_, i64>(0)?, r.get::<_, String>(1)?)))? {
+        let (id, ename) = row?;
+        let exact = text::identity_norm(&ename) == want;
+        match best {
+            None => best = Some((id, exact)),
+            Some((_, false)) if exact => best = Some((id, true)),
+            _ => {}
+        }
+    }
+    if let Some((id, _)) = best {
+        return Ok(id);
+    }
+    lookup_entity_fuzzy(engine, name)
 }
 
 pub fn entity(engine: &Engine, name: &str, limit: usize) -> Result<EntityOutput> {
@@ -4156,19 +4165,27 @@ fn entity_candidates(engine: &Engine, name: &str, chosen: i64) -> Result<Vec<Ent
 /// otherwise an error that names the closest entities.
 fn lookup_entity_fuzzy(engine: &Engine, name: &str) -> Result<i64> {
     let n = text::norm_name(name);
+    let want = text::identity_norm(name);
     if n.chars().count() >= 3 {
-        let prefix: Option<i64> = engine
-            .db
-            .sql()
-            .query_row(
-                "SELECT a.entity_id FROM entity_aliases a JOIN entities e ON e.id = a.entity_id
-                 WHERE a.alias_norm >= ?1 AND a.alias_norm < ?1 || char(1114111)
-                 ORDER BY e.mention_count DESC, length(a.alias_norm) LIMIT 1",
-                [&n],
-                |r| r.get(0),
-            )
-            .optional()?;
-        if let Some(id) = prefix {
+        let mut st = engine.db.sql().prepare(
+            "SELECT a.entity_id, e.name FROM entity_aliases a JOIN entities e ON e.id = a.entity_id
+             WHERE a.alias_norm >= ?1 AND a.alias_norm < ?1 || char(1114111)
+             ORDER BY e.mention_count DESC, length(a.alias_norm), a.entity_id LIMIT 200",
+        )?;
+        let mut picked: Option<(i64, bool)> = None;
+        for row in st.query_map([&n], |r| Ok((r.get::<_, i64>(0)?, r.get::<_, String>(1)?)))? {
+            let (id, ename) = row?;
+            let exact = text::identity_norm(&ename) == want;
+            match picked {
+                None => picked = Some((id, exact)),
+                Some((_, false)) if exact => picked = Some((id, true)),
+                _ => {}
+            }
+            if picked.as_ref().is_some_and(|(_, e)| *e) {
+                break;
+            }
+        }
+        if let Some((id, _)) = picked {
             return Ok(id);
         }
     }
@@ -4178,35 +4195,51 @@ fn lookup_entity_fuzzy(engine: &Engine, name: &str) -> Result<i64> {
     if n.chars().count() >= 4 {
         let key = text::translit_norm(&n);
         let mut st = engine.db.sql().prepare(
-            "SELECT a.alias_norm, a.entity_id FROM entity_aliases a
+            "SELECT a.alias_norm, a.entity_id, e.name FROM entity_aliases a
              JOIN entities e ON e.id = a.entity_id
              ORDER BY e.mention_count DESC, a.alias_norm LIMIT 8000",
         )?;
-        let matches: Vec<(f64, i64)> = st
-            .query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, i64>(1)?)))?
+        let matches: Vec<(f64, i64, String)> = st
+            .query_map([], |r| {
+                Ok((
+                    r.get::<_, String>(0)?,
+                    r.get::<_, i64>(1)?,
+                    r.get::<_, String>(2)?,
+                ))
+            })?
             .filter_map(|row| row.ok())
-            .filter_map(|(alias, id)| {
+            .filter_map(|(alias, id, ename)| {
                 let jw = text::jaro_winkler(&key, &text::translit_norm(&alias));
                 if jw < f64::from(engine.cfg.name_merge) || text::name_blocker(&n, &alias).is_some()
                 {
                     None
                 } else {
-                    Some((jw, id))
+                    Some((jw, id, ename))
                 }
             })
             .collect();
         let best = matches
             .iter()
-            .map(|(j, _)| *j)
+            .map(|(j, _, _)| *j)
             .fold(f64::NEG_INFINITY, f64::max);
-        let winners: std::collections::HashSet<i64> = matches
+        let winners: Vec<(i64, String)> = matches
             .iter()
-            .filter(|(j, _)| *j >= best - 0.005)
-            .map(|(_, id)| *id)
+            .filter(|(j, _, _)| *j >= best - 0.005)
+            .map(|(_, id, ename)| (*id, ename.clone()))
             .collect();
-        if winners.len() == 1 {
-            if let Some(id) = winners.into_iter().next() {
+        let winner_ids: std::collections::HashSet<i64> =
+            winners.iter().map(|(id, _)| *id).collect();
+        if winner_ids.len() == 1 {
+            if let Some(id) = winner_ids.into_iter().next() {
                 return Ok(id);
+            }
+        } else if winner_ids.len() > 1 {
+            // Same-norm collision: prefer the identity-norm match.
+            if let Some((id, _)) = winners
+                .iter()
+                .find(|(_, ename)| text::identity_norm(ename) == want)
+            {
+                return Ok(*id);
             }
         }
     }
