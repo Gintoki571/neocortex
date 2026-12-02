@@ -2616,8 +2616,8 @@ pub fn recall(engine: &Engine, input: &RecallInput) -> Result<RecallOutput> {
         if chain_channel_on(&engine.cfg, store_n) && !negated && chain_terms(&query_text) >= 3 {
             let types = answer_frame_types(&query_text).unwrap_or_default();
             let mut facts =
-                paths::chain_facts(&engine.db, &lexical_hits, &types, cutoff, CHAIN_FACTS)?;
-            for fact in paths::chain_facts(&engine.db, &sem_hits, &types, cutoff, CHAIN_FACTS)? {
+                paths::chain_facts(&engine.db, &lexical_hits, types, cutoff, CHAIN_FACTS)?;
+            for fact in paths::chain_facts(&engine.db, &sem_hits, types, cutoff, CHAIN_FACTS)? {
                 if !facts.iter().any(|existing| existing.id == fact.id) {
                     facts.push(fact);
                 }
