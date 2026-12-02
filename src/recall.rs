@@ -520,6 +520,22 @@ fn stated_end(row: &MemoryRow, clock: &temporal::Clock) -> Option<i64> {
     (text.start == row.9 && text.end > text.start).then_some(text.end)
 }
 
+/// True when the memory's validity interval overlaps the question's explicit time window.
+fn memory_overlaps_window(row: &MemoryRow, w: &temporal::Window, clock: &temporal::Clock) -> bool {
+    let end = match (row.10, row.11) {
+        (Some(to), Some(exp)) => Some(to.min(exp)),
+        (Some(to), None) => Some(to),
+        (None, Some(exp)) => Some(exp),
+        (None, None) if row.2 == "event" => stated_end(row, clock),
+        (None, None) => None,
+    };
+    match end {
+        Some(end) => row.9 < w.end && end > w.start,
+        None if row.2 == "event" => w.start <= row.9 && row.9 < w.end,
+        None => row.9 < w.end,
+    }
+}
+
 /// A window filters only when the question scopes itself to it ("in August
 /// 2026", "during 2025", "on 2026-08-01"). A bare month that modifies a noun
 /// ("the December conference", "the December 2026 conference") dates the
@@ -2288,8 +2304,13 @@ pub fn recall(engine: &Engine, input: &RecallInput) -> Result<RecallOutput> {
         }
         let mut score = f.score;
         if is_ended(row, cutoff) {
+            let overlaps_window = window
+                .as_ref()
+                .is_some_and(|w| memory_overlaps_window(row, w, &clock));
             if !history {
-                score *= engine.cfg.expired_penalty;
+                if !overlaps_window {
+                    score *= engine.cfg.expired_penalty;
+                }
             } else if as_of.is_none() {
                 let ended_pair = past_state_query
                     && memory_has_ended_anchor_relation(
