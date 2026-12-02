@@ -907,6 +907,49 @@ full" (the shared E partition hit 96-98% during another lane's build) and was
 re-run successfully; the numbers above are from the successful retry (log
 `r2-hay-mh2-def2.log`).
 
+## After nc-hop3s: chain completion (2026-11-10)
+
+Lane nc-hop3s, base main c7527de. Diagnosis (step 1, `lanes/tmp/nc-hop3s/step1-diagnosis.md`):
+inside the 108k haystack, mh1 three-hop recall 0.387 with 23 of 75 golds in a
+found three-hop chain at fused rank 11-36 (the rest beam misses), and the four
+world-10000 three-hop misses were all found-chain terminals at fused rank
+15-20. The fix: `Config.chain_completion` (on at >= 50k memories,
+`SCALE_MIN_MEMORIES`; `eval --set chain_completion=off` forces off). When the
+lexical or semantic beam found a full-depth (3-step) chain ending on the
+question's answer type (`answer_frame_types`; questions with < 3 content words
+get none), the terminal fact is appended after the 8-fact budget and the
+reverse hop (`paths::chain_facts`, at most two lines). It only appends lines:
+no memory candidate, no ranking change. Alone (small stores) the channel is
+silent: failures output byte-identical except the fixtures context-tokens
+aggregate, which also wobbles between two runs of the same binary
+(352.1 vs 352.0).
+
+Same binary, off vs on, `--load-db` on copies, real UltraBERT, int8
+(logs `lanes/tmp/nc-hop3s/final-*.log`):
+
+| set | off | on |
+|---|---|---|
+| world-10000 (600 q) | acc@10 0.993, three-hop 0.949, recall 0.927, MRR 0.863 | acc@10 1.000, three-hop 1.000, recall 0.927, MRR 0.863 |
+| mh1 haystack (80 q) | 0.925, three-hop 0.800 / recall 0.387 | identical |
+| fixtures haystack (84 q) | recall 0.869, MRR 0.842 | identical |
+| holdout haystack (88 q) | recall 0.834, MRR 0.703 | identical |
+| mh2 blind haystack (100 q) | acc@10 0.710, recall 0.618, MRR 0.804 | identical; hints 16 -> 14 |
+| dev3 haystack (120 q, nc-dev3 set on its copy) | acc@10 0.958, three-hop recall 0.667 | identical |
+
+mh1 cannot move by construction: only 8 of its 25 three-hop gold terminals
+sit in a found full-depth chain and 7 of those queries are already answered;
+its other misses need new relation walks (rev_hop past one hop, predicate
+synonyms), a different lane. On dev3 the fusion-crowding class is recall loss
+without acc loss (answers already render), so an append-only channel changes
+context (+8.0 tokens/query) but not acc/recall. Context cost: +7.4 world-10000,
++8.3 mh1/mh2, +1.9 fixtures, +1.3 holdout tokens per query (from the appended
+lines). Latency (world-10000 p50, three paired runs): 529.4 -> 426.8,
+425.6 -> 505.0, 367.4 -> 366.4 ms (shared host; other sets flat, e.g. dev3
+315.5 -> 314.9, mh2 308.2 -> 306.1): no systematic regression. Gates per
+common.md pass (fixtures 0.953/0.901, holdout 0.914/0.791, mh1 0.912, mh2
+0.820, world-300 0.998; fmt/clippy/test/build exit 0). See
+`loop/reports/nc-hop3s.md`.
+
 ## Reproduce
 
 ```bash

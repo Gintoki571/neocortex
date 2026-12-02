@@ -15,6 +15,9 @@ const MEMORY_COLUMNS: &str =
 
 /// Weight of the query-directed path channel in the RRF fusion.
 const PATH_WEIGHT: f64 = 2.5;
+/// Chain-completion facts: the last-hop facts of full-depth chains that end on
+/// the question's answer type, rendered after the 8-fact budget (nc-hop3s).
+const CHAIN_FACTS: usize = 2;
 /// Weight of the exclusion channel: the memories of the typed items that lack
 /// the property a "which X is not Y" question asks about (H2-02).
 const EXCLUSION_WEIGHT: f64 = 2.5;
@@ -59,6 +62,23 @@ const ANCHOR_MIN_MEMORIES: i64 = 50_000;
 /// anchor channel uses). Below it the small-store calibration stands; at or
 /// above it the scale-gated channels (`rev_hop`, `prose_wide`) engage.
 const SCALE_MIN_MEMORIES: i64 = 50_000;
+
+/// Content words in the question: a three-hop chain needs at least three
+/// relation terms to walk, so a one- or two-hop question never gets the
+/// chain channel (its direct answer would be displaced by a longer chain).
+fn chain_terms(query: &str) -> usize {
+    text::tokens(query)
+        .iter()
+        .filter(|token| token.chars().count() >= 2 && !text::is_stopword(token.as_str()))
+        .count()
+}
+
+/// Chain completion engages only at scale: below `SCALE_MIN_MEMORIES` the
+/// forward channels already carry the chain, and a separate channel re-orders
+/// small stores for the worse (the same gate `rev_hop` uses).
+fn chain_channel_on(cfg: &crate::engine::Config, store_n: i64) -> bool {
+    cfg.chain_completion && store_n >= SCALE_MIN_MEMORIES
+}
 
 /// Most `next` hints one recall may carry.
 const HINT_MAX: usize = 2;
@@ -2590,6 +2610,23 @@ pub fn recall(engine: &Engine, input: &RecallInput) -> Result<RecallOutput> {
         } else {
             (Vec::new(), Vec::new())
         };
+    // Chain completion appends a terminal fact from a full-depth chain after
+    // the forward and reverse fact budgets; it never changes memory ranking.
+    let chain_pulled =
+        if chain_channel_on(&engine.cfg, store_n) && !negated && chain_terms(&query_text) >= 3 {
+            let types = answer_frame_types(&query_text).unwrap_or_default();
+            let mut facts =
+                paths::chain_facts(&engine.db, &lexical_hits, &types, cutoff, CHAIN_FACTS)?;
+            for fact in paths::chain_facts(&engine.db, &sem_hits, &types, cutoff, CHAIN_FACTS)? {
+                if !facts.iter().any(|existing| existing.id == fact.id) {
+                    facts.push(fact);
+                }
+            }
+            facts.truncate(CHAIN_FACTS);
+            facts
+        } else {
+            Vec::new()
+        };
     // The evidence memory of a pulled fact (the reverse hop's, then
     // `bridge_pull`'s) is a candidate in its own right: the fact line carries
     // the answer, the memory carries the context around it.
@@ -2651,6 +2688,16 @@ pub fn recall(engine: &Engine, input: &RecallInput) -> Result<RecallOutput> {
             .take(REV_HOP_FACTS)
             .collect();
         merged.extend(fresh);
+        // Chain completion is an addition too: the terminal fact of a
+        // full-depth chain appends after the forward budget and the reverse
+        // hop, so it never evicts a fact a chain already grounded.
+        let rendered: HashSet<i64> = merged.iter().map(|fact| fact.id).collect();
+        merged.extend(
+            chain_pulled
+                .into_iter()
+                .filter(|fact| !rendered.contains(&fact.id))
+                .take(CHAIN_FACTS),
+        );
         merged
     };
     // H2-16: the cause the first-pass answer points at leads the facts. A
@@ -4830,6 +4877,25 @@ mod hint_tests {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn chain_terms_separates_a_short_question_from_a_three_hop_one() {
+        assert_eq!(chain_terms("where does Mira live"), 2);
+        assert_eq!(chain_terms("who is the manager of Mira"), 2);
+        assert_eq!(
+            chain_terms("where does the manager of Rakesh's sister live"),
+            4
+        );
+    }
+
+    #[test]
+    fn chain_completion_is_gated_on_store_size_and_the_knob() {
+        let mut cfg = crate::engine::Config::default();
+        assert!(chain_channel_on(&cfg, SCALE_MIN_MEMORIES));
+        assert!(!chain_channel_on(&cfg, SCALE_MIN_MEMORIES - 1));
+        cfg.chain_completion = false;
+        assert!(!chain_channel_on(&cfg, 500_000));
+    }
 
     fn query_plan(db: &Db, sql: &str, params: &[&dyn rusqlite::ToSql]) -> Vec<String> {
         let mut st = db
