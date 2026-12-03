@@ -1122,9 +1122,9 @@ fn op_merge(
         Ok(out) => {
             ctx.note(format!("  -> {}", out.changed.join("; ")));
             // Remap logical pool indices.
-            for i in 0..6 {
-                if m.map[i] == gone {
-                    m.map[i] = keep;
+            for slot in m.map.iter_mut().take(6) {
+                if *slot == gone {
+                    *slot = keep;
                 }
             }
             // Move facts. The slot key (`relations.subj`) follows the merged

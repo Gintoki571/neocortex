@@ -477,8 +477,8 @@ impl Work {
                 queue.push_back(start as u32);
                 while let Some(x) = queue.pop_front() {
                     let xi = x as usize;
-                    for e in sub.offsets[xi]..sub.offsets[xi + 1] {
-                        let t = sub.targets[e] as usize;
+                    for &t in &sub.targets[sub.offsets[xi]..sub.offsets[xi + 1]] {
+                        let t = t as usize;
                         if comp[t] == u32::MAX && lp[t] == lp[xi] {
                             comp[t] = next;
                             queue.push_back(t as u32);
@@ -907,8 +907,8 @@ mod tests {
             let mut stack = vec![start];
             reached[start] = true;
             while let Some(x) = stack.pop() {
-                for e in g.offsets[x]..g.offsets[x + 1] {
-                    let t = g.targets[e] as usize;
+                for &t in &g.targets[g.offsets[x]..g.offsets[x + 1]] {
+                    let t = t as usize;
                     if !reached[t] && comm[t] == c {
                         reached[t] = true;
                         stack.push(t);
