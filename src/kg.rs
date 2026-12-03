@@ -223,6 +223,20 @@ pub fn remove_relation(db: &Db, id: i64) -> Result<()> {
 /// the surviving node keeps its mentions and the relations that were moved
 /// onto it. Nothing else in the projection is touched.
 pub fn reproject_entity(db: &Db, entity: i64) -> Result<()> {
+    // Drop stale edges before reprojecting: MERGE only adds, so a graph edge
+    // left behind by an incomplete earlier removal would survive and make the
+    // projection disagree with the relational tables.
+    let node = format!("e:{entity}");
+    run(
+        db,
+        "MATCH (n {id:$id})-[r]->() DELETE r",
+        &[("id", node.clone().into())],
+    )?;
+    run(
+        db,
+        "MATCH ()-[r]->(n {id:$id}) DELETE r",
+        &[("id", node.clone().into())],
+    )?;
     project_entity_from_db(db, entity)?;
     let mentions: Vec<i64> = {
         let mut st = db

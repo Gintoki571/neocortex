@@ -1728,6 +1728,38 @@ fn merge_entities_reprojects_only_the_surviving_entity() {
     assert_eq!(facts[0].target, "Widget");
 }
 
+/// A phantom graph edge (no matching SQL row) must not survive a merge:
+/// reproject_entity clears stale incident edges before reprojecting.
+#[test]
+fn merge_reprojection_clears_phantom_graph_edges() {
+    let engine = engine();
+    let first = remember(
+        &engine,
+        "Acme makes widgets",
+        vec![named("Acme"), named("Widget")],
+        vec![rel("Acme", "makes", "Widget")],
+    );
+    let second = remember(&engine, "Beta is a partner", vec![named("Beta")], vec![]);
+    assert!(engine.validate().unwrap().is_empty());
+    // Inject a phantom REL edge that has no backing SQL row.
+    engine
+        .db
+        .graph()
+        .cypher("MATCH (a:Entity {id:'e:1'}),(b:Entity {id:'e:2'}) MERGE (a)-[r:REL {rid:9999}]->(b) SET r.predicate='phantom'")
+        .unwrap();
+    let problems = engine.validate().unwrap();
+    assert!(!problems.is_empty(), "phantom edge should be detected");
+    engine
+        .merge_entities(
+            &format!("e{}", first.entities[0].id),
+            &format!("e{}", second.entities[0].id),
+            false,
+        )
+        .unwrap();
+    let problems = engine.validate().unwrap();
+    assert!(problems.is_empty(), "{problems:?}");
+}
+
 /// KG-GHOST: an edge whose endpoint was never projected must complete that
 /// node from its relational row. A bare-id MERGE used to create a node with
 /// only `id`, which no label query can name.
