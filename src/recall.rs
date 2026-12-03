@@ -952,11 +952,10 @@ fn wh_frame(query: &str, anchors: &HashSet<String>) -> Option<WhFrame> {
 /// Answer types one question word may ask for, shared by the bridge pull and
 /// the reverse hop so both read one table. An org noun accepts the two
 /// spellings a stored `entities.type` may carry ("organization" in every eval
-/// set, "org" in older data), and "where" accepts an organization because a
-/// school or a clinic is a valid place answer.
+/// set, "org" in older data).
 fn answer_types(word: &str) -> Option<&'static [&'static str]> {
     const PERSON: &[&str] = &["person"];
-    const PLACE: &[&str] = &["place", "org", "organization"];
+    const PLACE: &[&str] = &["place"];
     const ORG: &[&str] = &["org", "organization"];
     const TOOL: &[&str] = &["tool"];
     match word {
@@ -964,21 +963,19 @@ fn answer_types(word: &str) -> Option<&'static [&'static str]> {
         "where" | "city" | "town" | "village" | "country" | "place" | "location" | "region" => {
             Some(PLACE)
         }
-        "company" | "organization" | "org" | "studio" | "school" | "academy" | "society"
-        | "practice" | "investor" | "lab" | "laboratory" | "supplier" | "consultancy"
-        | "employer" | "client" | "university" | "institute" | "agency" | "bank" | "club"
-        | "gym" | "hospital" | "clinic" | "committee" | "council" | "charity" | "startup" => {
-            Some(ORG)
-        }
+        "company" | "firm" | "organization" | "org" | "studio" | "school" | "academy"
+        | "society" | "practice" | "investor" | "lab" | "laboratory" | "supplier"
+        | "consultancy" | "employer" | "client" | "university" | "institute" | "agency"
+        | "bank" | "club" | "gym" | "hospital" | "clinic" | "committee" | "council" | "charity"
+        | "startup" => Some(ORG),
         "language" | "tool" | "framework" | "database" => Some(TOOL),
         _ => None,
     }
 }
 
 /// The answer types the bridge pull fetches: the first answer-type word of
-/// the question decides, in question order. "Where did the engineer who
-/// guides Noor get schooled?" asks for a place or an organization - the
-/// "who" inside it is the bridge, not the answer.
+/// the question decides, in question order. Inside a where-question the "who"
+/// names the bridge, not the answer.
 fn bridge_answer_type(query: &str) -> Option<&'static [&'static str]> {
     text::tokens(query)
         .iter()
@@ -987,10 +984,9 @@ fn bridge_answer_type(query: &str) -> Option<&'static [&'static str]> {
 
 /// Answer types a question's wh-frame asks for. Only the head noun decides
 /// the type: "which practice" asks for an organization, "what species" for an
-/// animal, "where" for a place (an organization is a valid place answer: "where
-/// did she get schooled" is answered by a school). A frame with no known head
-/// ("which one", "what happened") asks for no type, so the reverse hop stays
-/// off and an unreadable question costs one token scan.
+/// animal, "where" for a place. A frame with no known head ("which one",
+/// "what happened") asks for no type, so the reverse hop stays off and an
+/// unreadable question costs one token scan.
 fn answer_frame_types(query: &str) -> Option<&'static [&'static str]> {
     let words = text::tokens(query);
     let at = words.iter().position(|w| WH_WORDS.contains(&w.as_str()))?;
@@ -4873,10 +4869,9 @@ mod tests {
         assert!(sources[0].contains("memories_fts"), "{plan:?}");
     }
 
-    /// The bridge pull asks for a type list: "where ... schooled" is answered
-    /// by an organization (Kestrel Polytechnic, Solvane Materials) as often as
-    /// by a place, and every eval set stores the type as "organization", never
-    /// as "org".
+    /// The bridge pull asks for a type list: every eval set stores an
+    /// organization as "organization", older data as "org"; an org-asking
+    /// question accepts both spellings.
     #[test]
     fn the_bridge_pull_accepts_an_organization_answer_type() {
         use crate::embed::HashEmbedder;
@@ -4922,7 +4917,7 @@ mod tests {
             })
             .unwrap();
         let noor = resolve_entity(&engine, "Noor Haddad").unwrap();
-        let query = "Where does Noor Haddad work?";
+        let query = "Which organization employs Noor Haddad?";
         let query_vec = engine.emb.embed(&[query], Mode::Query).unwrap().remove(0);
         let memories = vec![MemoryHit {
             id: first.id,
@@ -4958,9 +4953,8 @@ mod tests {
     }
 
     /// The reverse hop and the bridge pull read one table: an org head noun
-    /// accepts both stored spellings, and a "where" frame keeps the
-    /// organization a school or clinic answer needs. Inside a where-question
-    /// the "who" names the bridge, not the answer.
+    /// accepts both stored spellings, and inside a where-question the "who"
+    /// names the bridge, not the answer.
     #[test]
     fn the_answer_frame_and_the_bridge_pull_share_the_type_table() {
         let org: &[&str] = &["org", "organization"];
@@ -4972,7 +4966,7 @@ mod tests {
             bridge_answer_type("Which supplier ships the parts?"),
             Some(org)
         );
-        let place: &[&str] = &["place", "org", "organization"];
+        let place: &[&str] = &["place"];
         assert_eq!(
             answer_frame_types("Where did the engineer get schooled?"),
             Some(place)
