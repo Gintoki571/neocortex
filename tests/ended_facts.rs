@@ -1777,3 +1777,72 @@ fn h4_03_no_priya_holding_the_fact_is_a_quiet_no_op() {
     );
     assert_eq!(relation_end(&e, rid), None);
 }
+
+#[test]
+fn h4_03_same_norm_shared_first_name_hint_names_actual_holder() {
+    // Two Jons share a first name (H4-03), and Jon Park / Jon Parks are a
+    // same-norm near-name pair stored apart (H5-01). Only Jon Parks holds the
+    // fact; a bare "Jon no longer ..." must end that row and the hint must
+    // name Jon Parks, not the other same-norm entity.
+    let e = engine();
+    let out_park = e
+        .remember(RememberInput {
+            content: "Jon Park owns the mobile app.".into(),
+            valid_from: Some("2025-01-01".into()),
+            entities: vec![person("Jon Park"), team("mobile app")],
+            relations: vec![rel("Jon Park", "owns", "mobile app", false)],
+            ..Default::default()
+        })
+        .unwrap();
+    let out_parks = e
+        .remember(RememberInput {
+            content: "Jon Parks owns the billing dashboard.".into(),
+            valid_from: Some("2025-01-02".into()),
+            entities: vec![person("Jon Parks"), team("billing dashboard")],
+            relations: vec![rel("Jon Parks", "owns", "billing dashboard", false)],
+            ..Default::default()
+        })
+        .unwrap();
+    // Third Jon with a different norm so the bare first name triggers H4-03.
+    e.remember(RememberInput {
+        content: "Jon Smith owns the data platform.".into(),
+        valid_from: Some("2025-01-03".into()),
+        entities: vec![person("Jon Smith"), team("data platform")],
+        relations: vec![rel("Jon Smith", "owns", "data platform", false)],
+        ..Default::default()
+    })
+    .unwrap();
+    let park_id = out_park.relations[0].id;
+    let parks_id = out_parks.relations[0].id;
+
+    let out = e
+        .remember(RememberInput {
+            content: "Jon no longer owns the billing dashboard.".into(),
+            valid_from: Some("2025-03-01".into()),
+            ..Default::default()
+        })
+        .unwrap();
+    assert!(
+        out.invalidated_relations.contains(&parks_id),
+        "Jon Parks' fact must be ended: {out:?}"
+    );
+    assert_eq!(
+        relation_end(&e, park_id),
+        None,
+        "Jon Park's unrelated fact must stay live"
+    );
+    let fact: String =
+        e.db.sql()
+            .query_row("SELECT fact FROM relations WHERE id=?1", [parks_id], |r| {
+                r.get(0)
+            })
+            .unwrap();
+    assert!(
+        fact.contains("Jon Parks"),
+        "ended fact must belong to Jon Parks: {fact}"
+    );
+    assert!(
+        out.hints.iter().any(|h| h.contains("Jon Parks")),
+        "hint must name the actual holder Jon Parks: {out:?}"
+    );
+}

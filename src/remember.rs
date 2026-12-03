@@ -2871,49 +2871,52 @@ fn end_text_retractions(
         // holder is only one candidate, so try every person behind the name.
         // Exactly one of them holding the fact ends it (with a hint naming
         // the full name); two or more conflict; none is a quiet no-op.
-        let (rows, chosen): (Vec<(i64, String, i64)>, Option<String>) =
-            if !retraction.subject_alts.is_empty() && !retraction.hedged {
-                let mut matched: Vec<(i64, String, i64, String)> = Vec::new();
-                let mut holders: Vec<String> = Vec::new();
-                for alt in &retraction.subject_alts {
-                    for (rid, fact, valid_from) in match_subject(alt)? {
-                        if !matched.iter().any(|(r, _, _, _)| *r == rid) {
-                            matched.push((rid, fact, valid_from, alt.clone()));
-                            if !holders.contains(alt) {
-                                holders.push(alt.clone());
-                            }
+        let (rows, chosen): (Vec<(i64, String, i64)>, Option<String>) = if !retraction
+            .subject_alts
+            .is_empty()
+            && !retraction.hedged
+        {
+            let mut matched: Vec<(i64, String, i64, String)> = Vec::new();
+            let mut holders: Vec<String> = Vec::new();
+            for alt in &retraction.subject_alts {
+                for (rid, fact, valid_from) in match_subject(alt)? {
+                    if !matched.iter().any(|(r, _, _, _)| *r == rid) {
+                        matched.push((rid, fact, valid_from, alt.clone()));
+                        if !holders.contains(alt) {
+                            holders.push(alt.clone());
                         }
                     }
                 }
-                if holders.len() == 1 {
-                    let holder = holders[0].clone();
-                    let display: String = db
+            }
+            if holders.len() == 1 {
+                let rid_for_name = matched[0].0;
+                let display: String = db
                         .sql()
                         .query_row(
-                            "SELECT name FROM entities WHERE norm=?1 LIMIT 1",
-                            [&holder],
+                            "SELECT e.name FROM relations r JOIN entities e ON e.id=r.src WHERE r.id=?1",
+                            [rid_for_name],
                             |r| r.get(0),
                         )
-                        .unwrap_or_else(|_| holder.clone());
-                    (
-                        matched
-                            .into_iter()
-                            .map(|(rid, fact, valid_from, _)| (rid, fact, valid_from))
-                            .collect(),
-                        Some(display),
-                    )
-                } else {
-                    (
-                        matched
-                            .into_iter()
-                            .map(|(rid, fact, valid_from, _)| (rid, fact, valid_from))
-                            .collect(),
-                        None,
-                    )
-                }
+                        .unwrap_or_else(|_| holders[0].clone());
+                (
+                    matched
+                        .into_iter()
+                        .map(|(rid, fact, valid_from, _)| (rid, fact, valid_from))
+                        .collect(),
+                    Some(display),
+                )
             } else {
-                (match_subject(&retraction.subject)?, None)
-            };
+                (
+                    matched
+                        .into_iter()
+                        .map(|(rid, fact, valid_from, _)| (rid, fact, valid_from))
+                        .collect(),
+                    None,
+                )
+            }
+        } else {
+            (match_subject(&retraction.subject)?, None)
+        };
         match rows.as_slice() {
             [(rid, _, old_from)] if !retraction.candidate || chosen.is_some() => {
                 if *old_from >= at {
