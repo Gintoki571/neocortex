@@ -949,32 +949,40 @@ fn wh_frame(query: &str, anchors: &HashSet<String>) -> Option<WhFrame> {
     })
 }
 
-fn bridge_answer_type(query: &str) -> Option<&'static str> {
-    let words = text::tokens(query);
-    if words.iter().any(|w| w == "who" || w == "whom") {
-        return Some("person");
+/// Answer types one question word may ask for, shared by the bridge pull and
+/// the reverse hop so both read one table. An org noun accepts the two
+/// spellings a stored `entities.type` may carry ("organization" in every eval
+/// set, "org" in older data), and "where" accepts an organization because a
+/// school or a clinic is a valid place answer.
+fn answer_types(word: &str) -> Option<&'static [&'static str]> {
+    const PERSON: &[&str] = &["person"];
+    const PLACE: &[&str] = &["place", "org", "organization"];
+    const ORG: &[&str] = &["org", "organization"];
+    const TOOL: &[&str] = &["tool"];
+    match word {
+        "who" | "whom" => Some(PERSON),
+        "where" | "city" | "town" | "village" | "country" | "place" | "location" | "region" => {
+            Some(PLACE)
+        }
+        "company" | "organization" | "org" | "studio" | "school" | "academy" | "society"
+        | "practice" | "investor" | "lab" | "laboratory" | "supplier" | "consultancy"
+        | "employer" | "client" | "university" | "institute" | "agency" | "bank" | "club"
+        | "gym" | "hospital" | "clinic" | "committee" | "council" | "charity" | "startup" => {
+            Some(ORG)
+        }
+        "language" | "tool" | "framework" | "database" => Some(TOOL),
+        _ => None,
     }
-    if words.iter().any(|w| {
-        matches!(
-            w.as_str(),
-            "where" | "city" | "town" | "country" | "place" | "location"
-        )
-    }) {
-        return Some("place");
-    }
-    if words
+}
+
+/// The answer types the bridge pull fetches: the first answer-type word of
+/// the question decides, in question order. "Where did the engineer who
+/// guides Noor get schooled?" asks for a place or an organization - the
+/// "who" inside it is the bridge, not the answer.
+fn bridge_answer_type(query: &str) -> Option<&'static [&'static str]> {
+    text::tokens(query)
         .iter()
-        .any(|w| matches!(w.as_str(), "company" | "organization" | "org"))
-    {
-        return Some("org");
-    }
-    if words
-        .iter()
-        .any(|w| matches!(w.as_str(), "language" | "tool" | "framework" | "database"))
-    {
-        return Some("tool");
-    }
-    None
+        .find_map(|word| answer_types(word))
 }
 
 /// Answer types a question's wh-frame asks for. Only the head noun decides
@@ -984,31 +992,21 @@ fn bridge_answer_type(query: &str) -> Option<&'static str> {
 /// ("which one", "what happened") asks for no type, so the reverse hop stays
 /// off and an unreadable question costs one token scan.
 fn answer_frame_types(query: &str) -> Option<&'static [&'static str]> {
-    const PERSON: &[&str] = &["person"];
-    const PLACE: &[&str] = &["place", "organization"];
     let words = text::tokens(query);
     let at = words.iter().position(|w| WH_WORDS.contains(&w.as_str()))?;
-    match words[at].as_str() {
-        "who" | "whom" => return Some(PERSON),
-        "where" => return Some(PLACE),
-        _ => {}
+    if let Some(types) = answer_types(&words[at]) {
+        return Some(types);
     }
     let head = words.iter().skip(at + 1).find(|w| {
         !text::is_stopword(w) && !matches!(w.as_str(), "do" | "did" | "does" | "is" | "was")
     })?;
-    let types: &[&str] = match head.as_str() {
-        "company" | "firm" | "organization" | "org" | "studio" | "school" | "academy"
-        | "society" | "practice" | "investor" | "lab" | "laboratory" | "supplier"
-        | "consultancy" | "employer" | "client" | "university" | "institute" | "agency"
-        | "bank" | "club" | "gym" | "hospital" | "clinic" | "committee" | "council" | "charity"
-        | "startup" => &["organization"],
-        "city" | "town" | "village" | "country" | "place" | "location" | "region" => PLACE,
-        "instrument" | "breed" | "allergen" | "dish" | "colour" | "color" | "book" => &["object"],
-        "species" | "pet" | "animal" => &["animal", "object"],
-        "language" | "tool" | "framework" | "database" => &["tool"],
-        _ => return None,
-    };
-    Some(types)
+    answer_types(head).or(match head.as_str() {
+        "instrument" | "breed" | "allergen" | "dish" | "colour" | "color" | "book" => {
+            Some(&["object"])
+        }
+        "species" | "pet" | "animal" => Some(&["animal", "object"]),
+        _ => None,
+    })
 }
 
 /// Most bridge entities the reverse hop starts from.
@@ -1198,7 +1196,7 @@ fn bridge_pull_facts(
     cutoff: i64,
     existing: &HashSet<i64>,
 ) -> Result<(Vec<FactHit>, Vec<i64>)> {
-    let Some(answer_type) = bridge_answer_type(query) else {
+    let Some(answer_types) = bridge_answer_type(query) else {
         return Ok((Vec::new(), Vec::new()));
     };
     let mut bridges = Vec::new();
@@ -1252,6 +1250,21 @@ fn bridge_pull_facts(
         .db
         .sql()
         .prepare_cached("SELECT embedding FROM relations_vec WHERE rowid=?1")?;
+    let marks = vec!["?"; answer_types.len()].join(",");
+    let sql = format!(
+        "SELECT r.id,
+                COALESCE(NULLIF(r.predicate_text,''),NULLIF(p.display,''),p.canonical),
+                r.valid_from
+         FROM relations r
+         JOIN predicates p ON p.id=r.predicate_id
+         JOIN entities s ON s.id=r.src
+         JOIN entities d ON d.id=r.dst
+         WHERE r.polarity=1 AND r.expired_at IS NULL
+           AND (r.valid_to IS NULL OR r.valid_to>?1) AND r.valid_from<=?1
+           AND ((r.src=?2 AND d.type IN ({marks})) OR (r.dst=?2 AND s.type IN ({marks})))
+         ORDER BY r.valid_from DESC LIMIT 2"
+    );
+    let mut rel_st = engine.db.sql().prepare(&sql)?;
     let mut ranked: Vec<(usize, f64, i64, i64)> = Vec::new();
     let mut already_present = 0;
     for bridge in bridges {
@@ -1259,27 +1272,20 @@ fn bridge_pull_facts(
         if count > p99 {
             continue;
         }
-        let mut st = engine.db.sql().prepare_cached(
-            "SELECT r.id,
-                    COALESCE(NULLIF(r.predicate_text,''),NULLIF(p.display,''),p.canonical),
-                    r.valid_from
-             FROM relations r
-             JOIN predicates p ON p.id=r.predicate_id
-             JOIN entities s ON s.id=r.src
-             JOIN entities d ON d.id=r.dst
-             WHERE r.polarity=1 AND r.expired_at IS NULL
-               AND (r.valid_to IS NULL OR r.valid_to>?1) AND r.valid_from<=?1
-               AND ((r.src=?2 AND d.type=?3) OR (r.dst=?2 AND s.type=?3))
-             ORDER BY r.valid_from DESC LIMIT 2",
-        )?;
-        for row in st.query_map(params![cutoff, bridge, answer_type], |r| {
-            Ok((
-                r.get::<_, i64>(0)?,
-                r.get::<_, String>(1)?,
-                r.get::<_, i64>(2)?,
-            ))
-        })? {
-            let (id, predicate, valid_from) = row?;
+        let type_params = answer_types.iter().map(|t| t as &dyn rusqlite::ToSql);
+        let mut rows = rel_st.query(params_from_iter(
+            [
+                &cutoff as &dyn rusqlite::ToSql,
+                &bridge as &dyn rusqlite::ToSql,
+            ]
+            .into_iter()
+            .chain(type_params.clone())
+            .chain(type_params),
+        ))?;
+        while let Some(row) = rows.next()? {
+            let id: i64 = row.get(0)?;
+            let predicate: String = row.get(1)?;
+            let valid_from: i64 = row.get(2)?;
             if existing.contains(&id) {
                 already_present += 1;
                 continue;
@@ -4865,5 +4871,115 @@ mod tests {
             "the lookup reads more than the FTS index: {plan:?}"
         );
         assert!(sources[0].contains("memories_fts"), "{plan:?}");
+    }
+
+    /// The bridge pull asks for a type list: "where ... schooled" is answered
+    /// by an organization (Kestrel Polytechnic, Solvane Materials) as often as
+    /// by a place, and every eval set stores the type as "organization", never
+    /// as "org".
+    #[test]
+    fn the_bridge_pull_accepts_an_organization_answer_type() {
+        use crate::embed::HashEmbedder;
+        use crate::engine::{EntityIn, RelationIn, RememberInput};
+
+        let entity = |name: &str, kind: &str| EntityIn {
+            name: name.into(),
+            kind: Some(kind.into()),
+            ..Default::default()
+        };
+        let rel = |source: &str, predicate: &str, target: &str| RelationIn {
+            source: source.into(),
+            predicate: predicate.into(),
+            target: target.into(),
+            fact: Some(format!("{source} {predicate} {target}.")),
+            ..Default::default()
+        };
+        let engine = Engine::open_in_memory(Arc::new(HashEmbedder)).unwrap();
+        let first = engine
+            .remember(RememberInput {
+                content: "Noor Haddad works for Delta Bridge Consulting.".into(),
+                entities: vec![
+                    entity("Noor Haddad", "person"),
+                    entity("Delta Bridge Consulting", "organization"),
+                ],
+                relations: vec![rel("Noor Haddad", "works for", "Delta Bridge Consulting")],
+                ..Default::default()
+            })
+            .unwrap();
+        engine
+            .remember(RememberInput {
+                content: "Delta Bridge Consulting is a subsidiary of Kestrel Holdings.".into(),
+                entities: vec![
+                    entity("Delta Bridge Consulting", "organization"),
+                    entity("Kestrel Holdings", "organization"),
+                ],
+                relations: vec![rel(
+                    "Delta Bridge Consulting",
+                    "subsidiary of",
+                    "Kestrel Holdings",
+                )],
+                ..Default::default()
+            })
+            .unwrap();
+        let noor = resolve_entity(&engine, "Noor Haddad").unwrap();
+        let query = "Where does Noor Haddad work?";
+        let query_vec = engine.emb.embed(&[query], Mode::Query).unwrap().remove(0);
+        let memories = vec![MemoryHit {
+            id: first.id,
+            kind: "fact".into(),
+            content: "Noor Haddad works for Delta Bridge Consulting.".into(),
+            valid_from: 0,
+            valid_to: None,
+            ended: false,
+            superseded_by: None,
+            tags: Vec::new(),
+            score: 1.0,
+            reasons: Vec::new(),
+            duration: None,
+            maybe_superseded_by: None,
+        }];
+        let (facts, _) = bridge_pull_facts(
+            &engine,
+            query,
+            &query_vec,
+            &[],
+            &memories,
+            &[noor].into(),
+            8_000_000_000,
+            &HashSet::new(),
+        )
+        .unwrap();
+        assert!(
+            facts
+                .iter()
+                .any(|fact| fact.fact.contains("Kestrel Holdings")),
+            "the organization-typed far end was not pulled: {facts:?}"
+        );
+    }
+
+    /// The reverse hop and the bridge pull read one table: an org head noun
+    /// accepts both stored spellings, and a "where" frame keeps the
+    /// organization a school or clinic answer needs. Inside a where-question
+    /// the "who" names the bridge, not the answer.
+    #[test]
+    fn the_answer_frame_and_the_bridge_pull_share_the_type_table() {
+        let org: &[&str] = &["org", "organization"];
+        assert_eq!(
+            answer_frame_types("Which supplier ships the parts?"),
+            Some(org)
+        );
+        assert_eq!(
+            bridge_answer_type("Which supplier ships the parts?"),
+            Some(org)
+        );
+        let place: &[&str] = &["place", "org", "organization"];
+        assert_eq!(
+            answer_frame_types("Where did the engineer get schooled?"),
+            Some(place)
+        );
+        assert_eq!(
+            bridge_answer_type("Where did the engineer who guides Noor get schooled?"),
+            Some(place)
+        );
     }
 }

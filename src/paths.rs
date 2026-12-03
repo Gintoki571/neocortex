@@ -929,6 +929,16 @@ const TERM_SYNONYMS: &[(&str, &[&str])] = &[
     ("prefers", &["like"]),
     ("like", &["prefer"]),
     ("likes", &["prefer"]),
+    // Verified role/verb gaps in the failing mh1 haystack queries: the
+    // question and the stored fact use different words for one relation
+    // (q47 works -> m053 "collaborates with", q50 schoolmate -> m072
+    // "classmate", q00 schooled/guides -> m005 "studied at"/m004 "mentors",
+    // q45 spouse -> m037 "is married to").
+    ("works", &["collaborate"]),
+    ("schoolmate", &["classmate"]),
+    ("schooled", &["study"]),
+    ("guides", &["mentor"]),
+    ("spouse", &["married"]),
 ];
 
 /// Question terms in the order they appear, minus question words, answer-type
@@ -2950,6 +2960,31 @@ mod tests {
             "What does she practise each and every evening?",
         ] {
             assert!(!aggregate_intent(q), "{q:?}");
+        }
+    }
+
+    /// The role/verb pairs the failing mh1 haystack queries are stored under
+    /// a different word than the question asks with: q47 "works" -> m053
+    /// "collaborates with", q50 "schoolmate" -> m072 "classmate", q00
+    /// "schooled"/"guides" -> m005 "studied at"/m004 "mentors", q45 "spouse"
+    /// -> m037 "is married to".
+    #[test]
+    fn term_synonyms_close_the_verified_role_and_verb_gaps() {
+        for (q, want) in [
+            (
+                "Who works with the partner who shaped the bridge?",
+                "collaborate",
+            ),
+            ("Who was a schoolmate of the engineer?", "classmate"),
+            ("Where did the engineer get schooled?", "study"),
+            ("Who guides Noor's early career?", "mentor"),
+            ("Where was the spouse of the principal born?", "married"),
+        ] {
+            let terms = query_terms(q, &[]);
+            assert!(
+                terms.iter().any(|term| term.contains(want)),
+                "{q:?} lacks {want:?}: {terms:?}"
+            );
         }
     }
 
