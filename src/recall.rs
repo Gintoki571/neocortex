@@ -990,20 +990,22 @@ fn wh_frame(query: &str, anchors: &HashSet<String>) -> Option<WhFrame> {
 /// spellings a stored `entities.type` may carry ("organization" in every eval
 /// set, "org" in older data).
 fn answer_types(word: &str) -> Option<&'static [&'static str]> {
-    const PERSON: &[&str] = &["person"];
+    const WHO: &[&str] = &["person", "org", "organization"];
     const PLACE: &[&str] = &["place"];
     const ORG: &[&str] = &["org", "organization"];
     const TOOL: &[&str] = &["tool"];
     match word {
-        "who" | "whom" => Some(PERSON),
+        "who" | "whom" => Some(WHO),
+        "employer" => Some(ORG),
         "where" | "city" | "town" | "village" | "country" | "place" | "location" | "region" => {
             Some(PLACE)
         }
         "company" | "firm" | "organization" | "org" | "studio" | "school" | "academy"
         | "society" | "practice" | "investor" | "lab" | "laboratory" | "supplier"
-        | "consultancy" | "employer" | "client" | "university" | "institute" | "agency"
-        | "bank" | "club" | "gym" | "hospital" | "clinic" | "committee" | "council" | "charity"
-        | "startup" => Some(ORG),
+        | "consultancy" | "client" | "university" | "institute" | "agency" | "bank" | "club"
+        | "gym" | "hospital" | "clinic" | "committee" | "council" | "charity" | "startup" => {
+            Some(ORG)
+        }
         "language" | "tool" | "framework" | "database" => Some(TOOL),
         _ => None,
     }
