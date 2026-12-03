@@ -2143,6 +2143,53 @@ pub(crate) fn evidence(db: &Db, hits: &[PathHit]) -> Result<Vec<i64>> {
     Ok(ranked.into_iter().map(|(id, _)| id).collect())
 }
 
+/// The last-hop facts of the full-depth chains, best chain first. A three-hop
+/// question is answered by the fact that finishes the chain, but that
+/// relation shares no words with the question, so at 108k it sits outside
+/// every forward channel (nc-hop3s: the gold memory lands at fused 11-17).
+/// `types` is the question's answer frame: only a chain that ends on that type
+/// is an answer chain. Shorter chains contribute nothing: a two-hop question
+/// does not need a third hop.
+pub(crate) fn chain_facts(
+    db: &Db,
+    hits: &[PathHit],
+    types: &[&str],
+    cutoff: i64,
+    limit: usize,
+) -> Result<Vec<FactHit>> {
+    let mut ids = Vec::new();
+    let mut seen: HashSet<i64> = HashSet::new();
+    let mut type_st = db
+        .sql()
+        .prepare_cached("SELECT type FROM entities WHERE id=?1")?;
+    for hit in hits.iter().filter(|hit| hit.steps.len() >= MAX_DEPTH) {
+        let Some(step) = hit.steps.last() else {
+            continue;
+        };
+        // The answer frame names the type the last hop must land on; a chain
+        // that ends anywhere else is a plausible path to a different question.
+        let end = if step.reverse { step.src } else { step.dst };
+        let kind: Option<String> = type_st.query_row([end], |r| r.get(0)).optional()?;
+        if !kind.is_some_and(|kind| types.contains(&kind.as_str())) {
+            continue;
+        }
+        // A containment hop is a link between names, not a fact.
+        if step.relation_id == 0 {
+            continue;
+        }
+        if seen.insert(step.relation_id) {
+            ids.push(step.relation_id);
+        }
+        if ids.len() >= limit {
+            break;
+        }
+    }
+    if ids.is_empty() {
+        return Ok(Vec::new());
+    }
+    facts_by_ids(db, &ids, cutoff, limit)
+}
+
 /// The relations along the best paths, destination hop first, ready to render
 /// next to the retrieved memories.
 pub(crate) fn facts(db: &Db, hits: &[PathHit], cutoff: i64, limit: usize) -> Result<Vec<FactHit>> {
@@ -3640,5 +3687,98 @@ mod passive_query_tests {
             "Cedric Narmani",
             ruby
         ));
+    }
+}
+
+#[cfg(test)]
+mod chain_tests {
+    use super::{chain_facts, PathHit, Step};
+    use crate::db::Db;
+    use rusqlite::params;
+
+    fn step(relation_id: i64) -> Step {
+        Step {
+            relation_id,
+            src: 1,
+            dst: 2,
+            predicate: String::new(),
+            fact: String::new(),
+            reverse: false,
+            matched: 1,
+            memory: None,
+        }
+    }
+
+    fn hit(steps: Vec<Step>) -> PathHit {
+        PathHit {
+            steps,
+            coverage: 1,
+            score: 1.0,
+        }
+    }
+
+    #[test]
+    fn only_a_full_depth_chain_contributes_its_terminal_memory() {
+        let db = Db::open_in_memory().unwrap();
+        db.sql()
+            .execute(
+                "INSERT INTO entities(name,norm,type,homonym,created_at,updated_at)
+                 VALUES ('a','a','person',0,0,0),('b','b','person',0,0,0)",
+                [],
+            )
+            .unwrap();
+        db.sql()
+            .execute(
+                "INSERT INTO predicates(canonical,display,exclusive,group_id,symmetric,seeded)
+                 VALUES ('know','knows',0,0,0,0)",
+                [],
+            )
+            .unwrap();
+        let pid = db.sql().last_insert_rowid();
+        db.sql()
+            .execute("UPDATE predicates SET group_id=?1 WHERE id=?1", [pid])
+            .unwrap();
+        for id in 101..=103 {
+            db.sql()
+                .execute(
+                    "INSERT INTO memories(id,content,kind,created_at,valid_from,content_hash)
+                     VALUES (?1,?2,'fact',0,0,?2)",
+                    params![id, format!("memory {id}")],
+                )
+                .unwrap();
+        }
+        for id in 1..=3 {
+            db.sql()
+                .execute(
+                    "INSERT INTO relations(id,src,dst,predicate_id,subj,fact,valid_from,created_at)
+                     VALUES (?1,1,2,?2,1,'a knows b',0,0)",
+                    params![id, pid],
+                )
+                .unwrap();
+            db.sql()
+                .execute(
+                    "INSERT INTO relation_evidence(relation_id,memory_id) VALUES (?1,?2)",
+                    params![id, 100 + id],
+                )
+                .unwrap();
+        }
+        db.sql()
+            .execute("UPDATE entities SET type='place' WHERE id=2", [])
+            .unwrap();
+        let two = hit(vec![step(1), step(2)]);
+        let three = hit(vec![step(1), step(2), step(3)]);
+        let out = chain_facts(&db, &[two, three.clone()], &["place"], 0, 2).unwrap();
+        assert_eq!(
+            out.iter().map(|fact| fact.id).collect::<Vec<_>>(),
+            vec![3],
+            "only the third hop's fact completes the chain"
+        );
+        assert_eq!(out[0].target, "b", "the fact names the answer entity");
+        assert!(
+            chain_facts(&db, &[three], &["person"], 0, 2)
+                .unwrap()
+                .is_empty(),
+            "a chain that ends on another type is not an answer chain"
+        );
     }
 }

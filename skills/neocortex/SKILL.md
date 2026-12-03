@@ -325,6 +325,11 @@ When to use each:
   `prose_wide` (same idea over the top three chains, at any hop position, three
   lines) is on at >= 50k memories (`eval --set prose_wide=off` forces it off).
   Both only add lines; the memory list never changes.
+- At >= 50k memories the terminal fact of a full-depth chain that ends on the
+  question's answer type is appended after the fact budget (`chain_completion`,
+  `eval --set chain_completion=off` forces it off; two lines). A three-hop
+  question is answered by that last hop even when its memory ranks below the
+  returned list, because the hop's relation shares no words with the question.
 - The relation-fact seed prefilter is off: `eval --set rel_prefilter=on` reads
   only the relations incident to the first query anchors instead of the global
   relation-vector KNN. Keep it off unless a large database needs the latency.

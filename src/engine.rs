@@ -154,6 +154,12 @@ pub struct Config {
     /// (`recall.rs` gates on `SCALE_MIN_MEMORIES`); `false` forces it off at
     /// every scale.
     pub rev_hop: bool,
+    /// Chain completion: the last-hop fact of a full-depth chain that ends on
+    /// the question's answer type is rendered after the 8-fact budget
+    /// (`recall.rs::CHAIN_FACTS`, `paths::chain_facts`). On at >= 50k memories
+    /// (`recall.rs` gates on `SCALE_MIN_MEMORIES`); `false` forces it off at
+    /// every scale. Measured in `docs/research/scale.md` (nc-hop3s).
+    pub chain_completion: bool,
     /// Rerank the top N fused memory candidates with the cross-encoder
     /// (0 = off). Without a model directory `recall` ignores it.
     pub rerank_top: usize,
@@ -250,6 +256,7 @@ impl Default for Config {
             prose_wide: true,
             bridge_pull: true,
             rev_hop: true,
+            chain_completion: true,
             rerank_top: 0,
             w_rerank: 0.5,
             hint_tau: 0.40,
