@@ -1433,6 +1433,8 @@ pub(crate) fn name_hop_on(name_hop: f64) -> bool {
 /// the residual question (the question vector minus what earlier hops already
 /// explained) and a path scores the sum, so a chain beats a single fact that
 /// matches only part of the question. Only paths of >= 2 hops are emitted.
+/// `prose_ondemand` loads bounded prose evidence per visited entity (scale
+/// gate); `prose_hops` still admits nearest-memory prose at any store size.
 #[allow(clippy::too_many_arguments)]
 pub(crate) fn search_semantic(
     db: &Db,
@@ -1441,6 +1443,7 @@ pub(crate) fn search_semantic(
     seeds: &[i64],
     anchors: &[i64],
     prose_hops: bool,
+    prose_ondemand: bool,
     nearest_memories: &[i64],
     relation_knn: &[(i64, f32)],
     vis: Visibility,
@@ -1558,7 +1561,9 @@ pub(crate) fn search_semantic(
         // answer often lives in a prose memory that is semantically far from
         // the question and only becomes reachable once the beam lands on the
         // entity it mentions. Load a small bounded set per visited entity.
-        if prose_hops && prose_loaded.insert(entity) {
+        // Gated to large stores: it widens the beam and small-store scores
+        // must stay byte-identical to the pre-nc-hop3d baseline.
+        if prose_hops && prose_ondemand && prose_loaded.insert(entity) {
             let mut p_mem = db.sql().prepare_cached(
                 "SELECT m.id,m.content,m.valid_from,m.valid_to,m.expired_at
                  FROM mentions mn JOIN memories m ON m.id=mn.memory_id
@@ -1865,13 +1870,17 @@ pub(crate) fn search_semantic(
             .then(a.steps.len().cmp(&b.steps.len()))
     });
     if hits.len() > PATH_HITS {
-        let mut kept: Vec<PathHit> = hits[..PATH_HITS].to_vec();
-        for hit in hits[PATH_HITS..].iter() {
-            if hit.steps.last().is_some_and(|s| s.memory.is_some()) {
-                kept.push(hit.clone());
+        if prose_ondemand {
+            let mut kept: Vec<PathHit> = hits[..PATH_HITS].to_vec();
+            for hit in hits[PATH_HITS..].iter() {
+                if hit.steps.last().is_some_and(|s| s.memory.is_some()) {
+                    kept.push(hit.clone());
+                }
             }
+            hits = kept;
+        } else {
+            hits.truncate(PATH_HITS);
         }
-        hits = kept;
     }
     Ok(hits)
 }
@@ -3345,6 +3354,7 @@ mod name_part_tests {
             &[seed],
             &[seed],
             true,
+            false,
             &[1],
             &super::relation_knn(db, &query).unwrap(),
             vis,
@@ -3517,6 +3527,7 @@ mod widen_tests {
             &query,
             &[noor],
             &[noor],
+            false,
             false,
             &[],
             &super::relation_knn(&db, &query).unwrap(),

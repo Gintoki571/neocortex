@@ -990,12 +990,12 @@ fn wh_frame(query: &str, anchors: &HashSet<String>) -> Option<WhFrame> {
 /// spellings a stored `entities.type` may carry ("organization" in every eval
 /// set, "org" in older data).
 fn answer_types(word: &str) -> Option<&'static [&'static str]> {
-    const WHO: &[&str] = &["person", "org", "organization"];
+    const PERSON: &[&str] = &["person"];
     const PLACE: &[&str] = &["place"];
     const ORG: &[&str] = &["org", "organization"];
     const TOOL: &[&str] = &["tool"];
     match word {
-        "who" | "whom" => Some(WHO),
+        "who" | "whom" => Some(PERSON),
         "employer" => Some(ORG),
         "where" | "city" | "town" | "village" | "country" | "place" | "location" | "region" => {
             Some(PLACE)
@@ -1011,13 +1011,43 @@ fn answer_types(word: &str) -> Option<&'static [&'static str]> {
     }
 }
 
+const WHO: &[&str] = &["person", "org", "organization"];
+
+fn who_types(query: &str) -> &'static [&'static str] {
+    let q = query.to_ascii_lowercase();
+    if [
+        "employs",
+        "employed",
+        "employer",
+        "hired",
+        "hires",
+        "work for",
+        "works for",
+        "worked for",
+        "working for",
+    ]
+    .iter()
+    .any(|cue| q.contains(cue))
+    {
+        WHO
+    } else {
+        &["person"]
+    }
+}
+
 /// The answer types the bridge pull fetches: the first answer-type word of
 /// the question decides, in question order. Inside a where-question the "who"
 /// names the bridge, not the answer.
 fn bridge_answer_type(query: &str) -> Option<&'static [&'static str]> {
-    text::tokens(query)
-        .iter()
-        .find_map(|word| answer_types(word))
+    for word in text::tokens(query) {
+        if matches!(word.as_str(), "who" | "whom") {
+            return Some(who_types(query));
+        }
+        if let Some(types) = answer_types(&word) {
+            return Some(types);
+        }
+    }
+    None
 }
 
 /// Answer types a question's wh-frame asks for. Only the head noun decides
@@ -1028,6 +1058,9 @@ fn bridge_answer_type(query: &str) -> Option<&'static [&'static str]> {
 fn answer_frame_types(query: &str) -> Option<&'static [&'static str]> {
     let words = text::tokens(query);
     let at = words.iter().position(|w| WH_WORDS.contains(&w.as_str()))?;
+    if matches!(words[at].as_str(), "who" | "whom") {
+        return Some(who_types(query));
+    }
     if let Some(types) = answer_types(&words[at]) {
         return Some(types);
     }
@@ -1230,8 +1263,21 @@ fn bridge_pull_facts(
     cutoff: i64,
     existing: &HashSet<i64>,
 ) -> Result<(Vec<FactHit>, Vec<i64>)> {
+    let at_scale = engine
+        .db
+        .sql()
+        .query_row("SELECT count(*) FROM memories", [], |r| r.get::<_, i64>(0))
+        .unwrap_or(0)
+        >= SCALE_MIN_MEMORIES;
     let Some(answer_types) = bridge_answer_type(query) else {
         return Ok((Vec::new(), Vec::new()));
+    };
+    // "who/whom" includes org answers only at scale (nc-hop3d): on small
+    // stores the wider type pulls in org bridges and shifts ranking.
+    let answer_types: &[&str] = if !at_scale && answer_types == ["person", "org", "organization"] {
+        &["person"]
+    } else {
+        answer_types
     };
     let mut bridges = Vec::new();
     for chain in chains {
@@ -2071,6 +2117,7 @@ pub fn recall(engine: &Engine, input: &RecallInput) -> Result<RecallOutput> {
                 &sem_starts,
                 &blocking,
                 anchors.prose,
+                anchors.prose && store_n >= SCALE_MIN_MEMORIES,
                 &nearest_memories,
                 &relation_knn,
                 vis,
