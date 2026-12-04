@@ -11,7 +11,12 @@ into the haystack's own name space (a deterministic whole-word rewrite, fixed se
   * places become "<haystack city> <suffix>", organisation/thing first words become
     haystack organisation prefixes; ~EXACT_OTHER non-answer entities collide exactly.
 Answer entities never collide exactly, so a haystack memory cannot satisfy an answer.
-Usage: python3 scripts/dev4/author_dev4.py [hay-entity-names.txt]
+An exact-collision person takes only a haystack person who shares no predicate family with
+the dev4 person's own relations (nc-dev4b): same-name persons merge at ingest, and a newer
+haystack fact on a shared exclusive predicate would end the gold fact, making the question
+unanswerable by design. The haystack's families come from a read-only one-off query:
+  python3 scripts/dev4/hay_preds.py lanes/tmp/nc-scale2/w10k-int8.db ../tmp/nc-dev4b/hay-person-preds.json
+Usage: python3 scripts/dev4/author_dev4.py [hay-entity-names.txt [hay-person-preds.json]]
 """
 import collections
 import json
@@ -22,6 +27,7 @@ import sys
 SRC = "eval/multihop-dev3.json"
 OUT = "eval/multihop-dev4.json"
 NAMES = sys.argv[1] if len(sys.argv) > 1 else "../tmp/hay-entity-names.txt"
+PREDS = sys.argv[2] if len(sys.argv) > 2 else "../tmp/nc-dev4b/hay-person-preds.json"
 SEED = 4
 EXACT_PERSONS = 8
 SINGLES = {"Kalvøya": "Tallinn", "Skarvholm Boat Works": "Meridian Registry"}  # non-answer entities
@@ -43,6 +49,7 @@ def lev(a, b):
 
 
 def pools(path):
+    hay = json.load(open(PREDS, encoding="utf-8"))
     names = [l.strip() for l in open(path, encoding="utf-8") if l.strip()]
     two = [tuple(n.split()) for n in names if len(n.split()) == 2]
     suffix = {w for w, c in collections.Counter(b for a, b in two).items() if c >= 8}
@@ -53,6 +60,8 @@ def pools(path):
     prefix = collections.Counter(a for a, b in orgs)
     return {
         "all": {n.lower() for n in names},
+        "hay": hay["persons"],  # haystack person -> predicate families
+        "surface": hay["surface"],  # predicate surface form -> family
         "pers": pers,
         "first": sorted(a for a, c in first.items() if c >= 10),
         "sur": sorted(b for b, c in sur.items() if 2 <= c <= 7),
@@ -95,10 +104,20 @@ def build_map(data, pool):
     near_people = {n for old in sum(NEAR, ()) for n in fam[old]}
     single = [fam[o][0] for o in fam if len(fam[o]) == 1 and fam[o][0] not in near_people]
     rnd.shuffle(single)
+    fams = collections.defaultdict(set)  # entity -> predicate families of its relations
+    for m in data["memories"]:
+        for r in m.get("relations", []):
+            f = pool["surface"].get(r["predicate"].lower(), r["predicate"].lower())
+            fams[r["source"]].add(f)
+            fams[r["target"]].add(f)
+
+    def free(n):  # haystack persons sharing no predicate family with n
+        return [p for p in pool["pers"] if " ".join(p) in pool["hay"] and fams[n].isdisjoint(pool["hay"][" ".join(p)])]
+
     exact = {}
-    for n in single[:EXACT_PERSONS]:
+    for n in [n for n in single if free(n)][:EXACT_PERSONS]:
         # a haystack person whose surname no other renamed family uses
-        a, b = rnd.choice([p for p in pool["pers"] if p[1] not in used and p[0] not in exact.values()])
+        a, b = rnd.choice([p for p in free(n) if p[1] not in used and p[0] not in exact.values()])
         exact[n] = f"{a} {b}"
         used.add(b)
         firsts = [f for f in firsts if f != a]

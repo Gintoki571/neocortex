@@ -3,7 +3,7 @@
  "memories": [
   {
    "key": "a01",
-   "content": "Eva Bakpore took a post at the Meridian Registry drawing hull lines.",
+   "content": "Jenna Redgan took a post at the Meridian Registry drawing hull lines.",
    "kind": "fact",
    "tags": [
     "career"
@@ -12,10 +12,10 @@
    "valid_from": "2024-11-03",
    "entities": [
     {
-     "name": "Eva Bakpore",
+     "name": "Jenna Redgan",
      "type": "person",
      "aliases": [
-      "Eva"
+      "Jen"
      ]
     },
     {
@@ -25,10 +25,10 @@
    ],
    "relations": [
     {
-     "source": "Eva Bakpore",
+     "source": "Jenna Redgan",
      "predicate": "works for",
      "target": "Meridian Registry",
-     "fact": "Eva Bakpore works for Meridian Registry",
+     "fact": "Jenna Redgan works for Meridian Registry",
      "exclusive": true,
      "valid_from": "2024-11-03"
     }
@@ -36,30 +36,30 @@
   },
   {
    "key": "u01o",
-   "content": "Until February 2026 Eva Bakpore reported to Jenna Mehappa as survey lead.",
+   "content": "Until February 2026 Jenna Redgan reported to Dora Mehappa as survey lead.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2024-12-02",
    "entities": [
     {
-     "name": "Eva Bakpore",
+     "name": "Jenna Redgan",
      "type": "person",
      "aliases": [
-      "Eva"
+      "Jen"
      ]
     },
     {
-     "name": "Jenna Mehappa",
+     "name": "Dora Mehappa",
      "type": "person"
     }
    ],
    "relations": [
     {
-     "source": "Eva Bakpore",
+     "source": "Jenna Redgan",
      "predicate": "reports to",
-     "target": "Jenna Mehappa",
-     "fact": "Eva Bakpore reports to Jenna Mehappa",
+     "target": "Dora Mehappa",
+     "fact": "Jenna Redgan reports to Dora Mehappa",
      "exclusive": true,
      "valid_from": "2024-12-02",
      "valid_to": "2026-02-27"
@@ -69,30 +69,30 @@
   },
   {
    "key": "u02o",
-   "content": "Omar Raogan answered to Dora Sriwala for the winter maintenance contract.",
+   "content": "Chloe Shashen answered to Omar Sriwala for the winter maintenance contract.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-01-05",
    "entities": [
     {
-     "name": "Omar Raogan",
+     "name": "Chloe Shashen",
      "type": "person",
      "aliases": [
-      "Oma"
+      "Chl"
      ]
     },
     {
-     "name": "Dora Sriwala",
+     "name": "Omar Sriwala",
      "type": "person"
     }
    ],
    "relations": [
     {
-     "source": "Omar Raogan",
+     "source": "Chloe Shashen",
      "predicate": "reports to",
-     "target": "Dora Sriwala",
-     "fact": "Omar Raogan reports to Dora Sriwala",
+     "target": "Omar Sriwala",
+     "fact": "Chloe Shashen reports to Omar Sriwala",
      "exclusive": true,
      "valid_from": "2025-01-05",
      "valid_to": "2026-01-15"
@@ -102,7 +102,7 @@
   },
   {
    "key": "r01",
-   "content": "Eva Bakpore has been mentored by Omar Raogan since her first survey season.",
+   "content": "Jenna Redgan has been mentored by Chloe Shashen since her first survey season.",
    "kind": "fact",
    "tags": [
     "career"
@@ -111,26 +111,26 @@
    "valid_from": "2025-01-14",
    "entities": [
     {
-     "name": "Eva Bakpore",
+     "name": "Jenna Redgan",
      "type": "person",
      "aliases": [
-      "Eva"
+      "Jen"
      ]
     },
     {
-     "name": "Omar Raogan",
+     "name": "Chloe Shashen",
      "type": "person",
      "aliases": [
-      "Oma"
+      "Chl"
      ]
     }
    ],
    "relations": [
     {
-     "source": "Eva Bakpore",
+     "source": "Jenna Redgan",
      "predicate": "mentored by",
-     "target": "Omar Raogan",
-     "fact": "Eva Bakpore mentored by Omar Raogan",
+     "target": "Chloe Shashen",
+     "fact": "Jenna Redgan mentored by Chloe Shashen",
      "exclusive": false,
      "valid_from": "2025-01-14"
     }
@@ -138,24 +138,24 @@
   },
   {
    "key": "r02",
-   "content": "Omar Raogan is the older brother of Ken Jaisri; they grew up on the outer skerries.",
+   "content": "Chloe Shashen is the older brother of Daniel Verani; they grew up on the outer skerries.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-01-20",
    "entities": [
     {
-     "name": "Omar Raogan",
+     "name": "Chloe Shashen",
      "type": "person",
      "aliases": [
-      "Oma"
+      "Chl"
      ]
     },
     {
-     "name": "Ken Jaisri",
+     "name": "Daniel Verani",
      "type": "person",
      "aliases": [
-      "Ken"
+      "Dan"
      ]
     }
    ],
@@ -163,17 +163,17 @@
   },
   {
    "key": "a02",
-   "content": "Omar Raogan tends the light on Marseille Haven through the winter half of the year.",
+   "content": "Chloe Shashen tends the light on Marseille Haven through the winter half of the year.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-01-21",
    "entities": [
     {
-     "name": "Omar Raogan",
+     "name": "Chloe Shashen",
      "type": "person",
      "aliases": [
-      "Oma"
+      "Chl"
      ]
     },
     {
@@ -183,10 +183,10 @@
    ],
    "relations": [
     {
-     "source": "Omar Raogan",
+     "source": "Chloe Shashen",
      "predicate": "keeps the light on",
      "target": "Marseille Haven",
-     "fact": "Omar Raogan keeps the light on Marseille Haven",
+     "fact": "Chloe Shashen keeps the light on Marseille Haven",
      "exclusive": true,
      "valid_from": "2025-01-21"
     }
@@ -194,33 +194,33 @@
   },
   {
    "key": "u03o",
-   "content": "Ken Jaisri used to report to Daniel Gargzai at the pharmacy stores.",
+   "content": "Daniel Verani used to report to Diego Gargzai at the pharmacy stores.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-02-01",
    "entities": [
     {
-     "name": "Ken Jaisri",
-     "type": "person",
-     "aliases": [
-      "Ken"
-     ]
-    },
-    {
-     "name": "Daniel Gargzai",
+     "name": "Daniel Verani",
      "type": "person",
      "aliases": [
       "Dan"
+     ]
+    },
+    {
+     "name": "Diego Gargzai",
+     "type": "person",
+     "aliases": [
+      "Die"
      ]
     }
    ],
    "relations": [
     {
-     "source": "Ken Jaisri",
+     "source": "Daniel Verani",
      "predicate": "reports to",
-     "target": "Daniel Gargzai",
-     "fact": "Ken Jaisri reports to Daniel Gargzai",
+     "target": "Diego Gargzai",
+     "fact": "Daniel Verani reports to Diego Gargzai",
      "exclusive": true,
      "valid_from": "2025-02-01",
      "valid_to": "2026-04-10"
@@ -230,30 +230,30 @@
   },
   {
    "key": "r03",
-   "content": "Ken Jaisri was apprenticed to Klara Sandran for three seasons of spar making.",
+   "content": "Daniel Verani was apprenticed to Suki Bhatsai for three seasons of spar making.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-02-06",
    "entities": [
     {
-     "name": "Ken Jaisri",
+     "name": "Daniel Verani",
      "type": "person",
      "aliases": [
-      "Ken"
+      "Dan"
      ]
     },
     {
-     "name": "Klara Sandran",
+     "name": "Suki Bhatsai",
      "type": "person"
     }
    ],
    "relations": [
     {
-     "source": "Ken Jaisri",
+     "source": "Daniel Verani",
      "predicate": "was apprenticed to",
-     "target": "Klara Sandran",
-     "fact": "Ken Jaisri was apprenticed to Klara Sandran",
+     "target": "Suki Bhatsai",
+     "fact": "Daniel Verani was apprenticed to Suki Bhatsai",
      "exclusive": false,
      "valid_from": "2025-02-06"
     }
@@ -261,7 +261,7 @@
   },
   {
    "key": "a03",
-   "content": "Ken Jaisri rents the top floor of a red house in Durban Quay.",
+   "content": "Daniel Verani rents the top floor of a red house in Durban Quay.",
    "kind": "event",
    "tags": [
     "home"
@@ -270,10 +270,10 @@
    "valid_from": "2025-02-07",
    "entities": [
     {
-     "name": "Ken Jaisri",
+     "name": "Daniel Verani",
      "type": "person",
      "aliases": [
-      "Ken"
+      "Dan"
      ]
     },
     {
@@ -283,10 +283,10 @@
    ],
    "relations": [
     {
-     "source": "Ken Jaisri",
+     "source": "Daniel Verani",
      "predicate": "lives in",
      "target": "Durban Quay",
-     "fact": "Ken Jaisri lives in Durban Quay",
+     "fact": "Daniel Verani lives in Durban Quay",
      "exclusive": true,
      "valid_from": "2025-02-07"
     }
@@ -294,30 +294,30 @@
   },
   {
    "key": "u04o",
-   "content": "Klara Sandran was supervised by Diego Mehappa when the bakery ordered spars.",
+   "content": "Suki Bhatsai was supervised by Meera Mehappa when the bakery ordered spars.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-02-10",
    "entities": [
     {
-     "name": "Klara Sandran",
+     "name": "Suki Bhatsai",
      "type": "person"
     },
     {
-     "name": "Diego Mehappa",
+     "name": "Meera Mehappa",
      "type": "person",
      "aliases": [
-      "Die"
+      "Mee"
      ]
     }
    ],
    "relations": [
     {
-     "source": "Klara Sandran",
+     "source": "Suki Bhatsai",
      "predicate": "reports to",
-     "target": "Diego Mehappa",
-     "fact": "Klara Sandran reports to Diego Mehappa",
+     "target": "Meera Mehappa",
+     "fact": "Suki Bhatsai reports to Meera Mehappa",
      "exclusive": true,
      "valid_from": "2025-02-10",
      "valid_to": "2026-02-05"
@@ -327,30 +327,30 @@
   },
   {
    "key": "r04",
-   "content": "Klara Sandran shares a workshop with Daniel Gargzai above the old chandlery.",
+   "content": "Suki Bhatsai shares a workshop with Diego Gargzai above the old chandlery.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-02-18",
    "entities": [
     {
-     "name": "Klara Sandran",
+     "name": "Suki Bhatsai",
      "type": "person"
     },
     {
-     "name": "Daniel Gargzai",
+     "name": "Diego Gargzai",
      "type": "person",
      "aliases": [
-      "Dan"
+      "Die"
      ]
     }
    ],
    "relations": [
     {
-     "source": "Klara Sandran",
+     "source": "Suki Bhatsai",
      "predicate": "shares a workshop with",
-     "target": "Daniel Gargzai",
-     "fact": "Klara Sandran shares a workshop with Daniel Gargzai",
+     "target": "Diego Gargzai",
+     "fact": "Suki Bhatsai shares a workshop with Diego Gargzai",
      "exclusive": false,
      "valid_from": "2025-02-18"
     }
@@ -358,14 +358,14 @@
   },
   {
    "key": "a04",
-   "content": "Klara Sandran plays an Raipur recorder in the winter consort.",
+   "content": "Suki Bhatsai plays an Raipur recorder in the winter consort.",
    "kind": "preference",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-02-19",
    "entities": [
     {
-     "name": "Klara Sandran",
+     "name": "Suki Bhatsai",
      "type": "person"
     },
     {
@@ -377,30 +377,30 @@
   },
   {
    "key": "u05o",
-   "content": "Daniel Gargzai reported to Meera Sriwala during the night pharmacy rota.",
+   "content": "Diego Gargzai reported to Daniela Sriwala during the night pharmacy rota.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-03-01",
    "entities": [
     {
-     "name": "Daniel Gargzai",
+     "name": "Diego Gargzai",
      "type": "person",
      "aliases": [
-      "Dan"
+      "Die"
      ]
     },
     {
-     "name": "Meera Sriwala",
+     "name": "Daniela Sriwala",
      "type": "person"
     }
    ],
    "relations": [
     {
-     "source": "Daniel Gargzai",
+     "source": "Diego Gargzai",
      "predicate": "reports to",
-     "target": "Meera Sriwala",
-     "fact": "Daniel Gargzai reports to Meera Sriwala",
+     "target": "Daniela Sriwala",
+     "fact": "Diego Gargzai reports to Daniela Sriwala",
      "exclusive": true,
      "valid_from": "2025-03-01",
      "valid_to": "2026-05-22"
@@ -410,21 +410,21 @@
   },
   {
    "key": "r05",
-   "content": "Daniel Gargzai delivers the early bread round to Jenna Mehappa on Tuesdays.",
+   "content": "Diego Gargzai delivers the early bread round to Dora Mehappa on Tuesdays.",
    "kind": "event",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-03-04",
    "entities": [
     {
-     "name": "Daniel Gargzai",
+     "name": "Diego Gargzai",
      "type": "person",
      "aliases": [
-      "Dan"
+      "Die"
      ]
     },
     {
-     "name": "Jenna Mehappa",
+     "name": "Dora Mehappa",
      "type": "person"
     }
    ],
@@ -432,7 +432,7 @@
   },
   {
    "key": "a05",
-   "content": "Daniel Gargzai dispenses at the Halo Apotek four days a week.",
+   "content": "Diego Gargzai dispenses at the Halo Apotek four days a week.",
    "kind": "fact",
    "tags": [
     "career"
@@ -441,10 +441,10 @@
    "valid_from": "2025-03-05",
    "entities": [
     {
-     "name": "Daniel Gargzai",
+     "name": "Diego Gargzai",
      "type": "person",
      "aliases": [
-      "Dan"
+      "Die"
      ]
     },
     {
@@ -454,10 +454,10 @@
    ],
    "relations": [
     {
-     "source": "Daniel Gargzai",
+     "source": "Diego Gargzai",
      "predicate": "works at",
      "target": "Halo Apotek",
-     "fact": "Daniel Gargzai works at Halo Apotek",
+     "fact": "Diego Gargzai works at Halo Apotek",
      "exclusive": true,
      "valid_from": "2025-03-05"
     }
@@ -465,30 +465,30 @@
   },
   {
    "key": "u06o",
-   "content": "Jenna Mehappa took his orders from Daniela Vohgari in the chart room.",
+   "content": "Dora Mehappa took his orders from Guy Vohgari in the chart room.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-03-08",
    "entities": [
     {
-     "name": "Jenna Mehappa",
+     "name": "Dora Mehappa",
      "type": "person"
     },
     {
-     "name": "Daniela Vohgari",
+     "name": "Guy Vohgari",
      "type": "person",
      "aliases": [
-      "Dan"
+      "Guy"
      ]
     }
    ],
    "relations": [
     {
-     "source": "Jenna Mehappa",
+     "source": "Dora Mehappa",
      "predicate": "reports to",
-     "target": "Daniela Vohgari",
-     "fact": "Jenna Mehappa reports to Daniela Vohgari",
+     "target": "Guy Vohgari",
+     "fact": "Dora Mehappa reports to Guy Vohgari",
      "exclusive": true,
      "valid_from": "2025-03-08",
      "valid_to": "2026-06-03"
@@ -498,30 +498,30 @@
   },
   {
    "key": "r06",
-   "content": "Jenna Mehappa has his hull and gear insured by Diego Mehappa, a broker in Onyx.",
+   "content": "Dora Mehappa has his hull and gear insured by Meera Mehappa, a broker in Onyx.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-03-11",
    "entities": [
     {
-     "name": "Jenna Mehappa",
+     "name": "Dora Mehappa",
      "type": "person"
     },
     {
-     "name": "Diego Mehappa",
+     "name": "Meera Mehappa",
      "type": "person",
      "aliases": [
-      "Die"
+      "Mee"
      ]
     }
    ],
    "relations": [
     {
-     "source": "Jenna Mehappa",
+     "source": "Dora Mehappa",
      "predicate": "is insured by",
-     "target": "Diego Mehappa",
-     "fact": "Jenna Mehappa is insured by Diego Mehappa",
+     "target": "Meera Mehappa",
+     "fact": "Dora Mehappa is insured by Meera Mehappa",
      "exclusive": false,
      "valid_from": "2025-03-11"
     }
@@ -529,14 +529,14 @@
   },
   {
    "key": "a06",
-   "content": "Jenna Mehappa keeps four hives at the Solstice Herb Farm.",
+   "content": "Dora Mehappa keeps four hives at the Solstice Herb Farm.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-03-12",
    "entities": [
     {
-     "name": "Jenna Mehappa",
+     "name": "Dora Mehappa",
      "type": "person"
     },
     {
@@ -546,10 +546,10 @@
    ],
    "relations": [
     {
-     "source": "Jenna Mehappa",
+     "source": "Dora Mehappa",
      "predicate": "keeps hives at",
      "target": "Solstice Herb Farm",
-     "fact": "Jenna Mehappa keeps hives at Solstice Herb Farm",
+     "fact": "Dora Mehappa keeps hives at Solstice Herb Farm",
      "exclusive": true,
      "valid_from": "2025-03-12"
     }
@@ -557,30 +557,30 @@
   },
   {
    "key": "u07o",
-   "content": "Diego Mehappa answered to Guy Sodgari on the winter market committee.",
+   "content": "Meera Mehappa answered to Aarohi Sodgari on the winter market committee.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-03-15",
    "entities": [
     {
-     "name": "Diego Mehappa",
+     "name": "Meera Mehappa",
      "type": "person",
      "aliases": [
-      "Die"
+      "Mee"
      ]
     },
     {
-     "name": "Guy Sodgari",
+     "name": "Aarohi Sodgari",
      "type": "person"
     }
    ],
    "relations": [
     {
-     "source": "Diego Mehappa",
+     "source": "Meera Mehappa",
      "predicate": "reports to",
-     "target": "Guy Sodgari",
-     "fact": "Diego Mehappa reports to Guy Sodgari",
+     "target": "Aarohi Sodgari",
+     "fact": "Meera Mehappa reports to Aarohi Sodgari",
      "exclusive": true,
      "valid_from": "2025-03-15",
      "valid_to": "2026-03-20"
@@ -590,30 +590,30 @@
   },
   {
    "key": "r07",
-   "content": "Diego Mehappa bakes rye loaves for Dora Sriwala's harbour kiosk every Friday.",
+   "content": "Meera Mehappa bakes rye loaves for Omar Sriwala's harbour kiosk every Friday.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-03-19",
    "entities": [
     {
-     "name": "Diego Mehappa",
+     "name": "Meera Mehappa",
      "type": "person",
      "aliases": [
-      "Die"
+      "Mee"
      ]
     },
     {
-     "name": "Dora Sriwala",
+     "name": "Omar Sriwala",
      "type": "person"
     }
    ],
    "relations": [
     {
-     "source": "Diego Mehappa",
+     "source": "Meera Mehappa",
      "predicate": "bakes for",
-     "target": "Dora Sriwala",
-     "fact": "Diego Mehappa bakes for Dora Sriwala",
+     "target": "Omar Sriwala",
+     "fact": "Meera Mehappa bakes for Omar Sriwala",
      "exclusive": false,
      "valid_from": "2025-03-19"
     }
@@ -621,17 +621,17 @@
   },
   {
    "key": "a07",
-   "content": "Diego Mehappa runs the Saltkvarn Bakery with her cousin.",
+   "content": "Meera Mehappa runs the Saltkvarn Bakery with her cousin.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-03-20",
    "entities": [
     {
-     "name": "Diego Mehappa",
+     "name": "Meera Mehappa",
      "type": "person",
      "aliases": [
-      "Die"
+      "Mee"
      ]
     },
     {
@@ -641,10 +641,10 @@
    ],
    "relations": [
     {
-     "source": "Diego Mehappa",
+     "source": "Meera Mehappa",
      "predicate": "runs",
      "target": "Saltkvarn Bakery",
-     "fact": "Diego Mehappa runs Saltkvarn Bakery",
+     "fact": "Meera Mehappa runs Saltkvarn Bakery",
      "exclusive": true,
      "valid_from": "2025-03-20"
     }
@@ -652,91 +652,14 @@
   },
   {
    "key": "u08o",
-   "content": "Dora Sriwala was hired under Aarohi Bankar for the herring survey.",
+   "content": "Omar Sriwala was hired under Aria Bankar for the herring survey.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-03-24",
    "entities": [
     {
-     "name": "Dora Sriwala",
-     "type": "person"
-    },
-    {
-     "name": "Aarohi Bankar",
-     "type": "person"
-    }
-   ],
-   "relations": [
-    {
-     "source": "Dora Sriwala",
-     "predicate": "reports to",
-     "target": "Aarohi Bankar",
-     "fact": "Dora Sriwala reports to Aarohi Bankar",
-     "exclusive": true,
-     "valid_from": "2025-03-24",
-     "valid_to": "2026-04-30"
-    }
-   ],
-   "valid_to": "2026-04-30"
-  },
-  {
-   "key": "r08",
-   "content": "Dora Sriwala fishes the spring herring with Meera Sriwala out of the same boat.",
-   "kind": "fact",
-   "tags": [],
-   "importance": 0.6,
-   "valid_from": "2025-03-27",
-   "entities": [
-    {
-     "name": "Dora Sriwala",
-     "type": "person"
-    },
-    {
-     "name": "Meera Sriwala",
-     "type": "person"
-    }
-   ],
-   "relations": []
-  },
-  {
-   "key": "a08",
-   "content": "Dora Sriwala moors his ketch at Bern Haven between trips.",
-   "kind": "event",
-   "tags": [],
-   "importance": 0.6,
-   "valid_from": "2025-03-28",
-   "entities": [
-    {
-     "name": "Dora Sriwala",
-     "type": "person"
-    },
-    {
-     "name": "Bern Haven",
-     "type": "place"
-    }
-   ],
-   "relations": [
-    {
-     "source": "Dora Sriwala",
-     "predicate": "moors at",
-     "target": "Bern Haven",
-     "fact": "Dora Sriwala moors at Bern Haven",
-     "exclusive": true,
-     "valid_from": "2025-03-28"
-    }
-   ]
-  },
-  {
-   "key": "u09o",
-   "content": "Meera Sriwala reported to Aria Bankar in the scouting year.",
-   "kind": "fact",
-   "tags": [],
-   "importance": 0.6,
-   "valid_from": "2025-03-30",
-   "entities": [
-    {
-     "name": "Meera Sriwala",
+     "name": "Omar Sriwala",
      "type": "person"
     },
     {
@@ -746,10 +669,87 @@
    ],
    "relations": [
     {
-     "source": "Meera Sriwala",
+     "source": "Omar Sriwala",
      "predicate": "reports to",
      "target": "Aria Bankar",
-     "fact": "Meera Sriwala reports to Aria Bankar",
+     "fact": "Omar Sriwala reports to Aria Bankar",
+     "exclusive": true,
+     "valid_from": "2025-03-24",
+     "valid_to": "2026-04-30"
+    }
+   ],
+   "valid_to": "2026-04-30"
+  },
+  {
+   "key": "r08",
+   "content": "Omar Sriwala fishes the spring herring with Daniela Sriwala out of the same boat.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-03-27",
+   "entities": [
+    {
+     "name": "Omar Sriwala",
+     "type": "person"
+    },
+    {
+     "name": "Daniela Sriwala",
+     "type": "person"
+    }
+   ],
+   "relations": []
+  },
+  {
+   "key": "a08",
+   "content": "Omar Sriwala moors his ketch at Bern Haven between trips.",
+   "kind": "event",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-03-28",
+   "entities": [
+    {
+     "name": "Omar Sriwala",
+     "type": "person"
+    },
+    {
+     "name": "Bern Haven",
+     "type": "place"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Omar Sriwala",
+     "predicate": "moors at",
+     "target": "Bern Haven",
+     "fact": "Omar Sriwala moors at Bern Haven",
+     "exclusive": true,
+     "valid_from": "2025-03-28"
+    }
+   ]
+  },
+  {
+   "key": "u09o",
+   "content": "Daniela Sriwala reported to Clara Bankar in the scouting year.",
+   "kind": "fact",
+   "tags": [],
+   "importance": 0.6,
+   "valid_from": "2025-03-30",
+   "entities": [
+    {
+     "name": "Daniela Sriwala",
+     "type": "person"
+    },
+    {
+     "name": "Clara Bankar",
+     "type": "person"
+    }
+   ],
+   "relations": [
+    {
+     "source": "Daniela Sriwala",
+     "predicate": "reports to",
+     "target": "Clara Bankar",
+     "fact": "Daniela Sriwala reports to Clara Bankar",
      "exclusive": true,
      "valid_from": "2025-03-30",
      "valid_to": "2026-06-15"
@@ -759,30 +759,30 @@
   },
   {
    "key": "r09",
-   "content": "Meera Sriwala has cared for Daniela Vohgari since his fall from the pier ladder.",
+   "content": "Daniela Sriwala has cared for Guy Vohgari since his fall from the pier ladder.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-04-02",
    "entities": [
     {
-     "name": "Meera Sriwala",
+     "name": "Daniela Sriwala",
      "type": "person"
     },
     {
-     "name": "Daniela Vohgari",
+     "name": "Guy Vohgari",
      "type": "person",
      "aliases": [
-      "Dan"
+      "Guy"
      ]
     }
    ],
    "relations": [
     {
-     "source": "Meera Sriwala",
+     "source": "Daniela Sriwala",
      "predicate": "cares for",
-     "target": "Daniela Vohgari",
-     "fact": "Meera Sriwala cares for Daniela Vohgari",
+     "target": "Guy Vohgari",
+     "fact": "Daniela Sriwala cares for Guy Vohgari",
      "exclusive": false,
      "valid_from": "2025-04-02"
     }
@@ -790,7 +790,7 @@
   },
   {
    "key": "a09",
-   "content": "Meera Sriwala works nights at the Vesper Clinic.",
+   "content": "Daniela Sriwala works nights at the Vesper Clinic.",
    "kind": "fact",
    "tags": [
     "career"
@@ -799,7 +799,7 @@
    "valid_from": "2025-04-03",
    "entities": [
     {
-     "name": "Meera Sriwala",
+     "name": "Daniela Sriwala",
      "type": "person"
     },
     {
@@ -809,10 +809,10 @@
    ],
    "relations": [
     {
-     "source": "Meera Sriwala",
+     "source": "Daniela Sriwala",
      "predicate": "works at",
      "target": "Vesper Clinic",
-     "fact": "Meera Sriwala works at Vesper Clinic",
+     "fact": "Daniela Sriwala works at Vesper Clinic",
      "exclusive": true,
      "valid_from": "2025-04-03"
     }
@@ -820,30 +820,30 @@
   },
   {
    "key": "u10o",
-   "content": "Daniela Vohgari answered to Clara Deshvari for the seed library survey.",
+   "content": "Guy Vohgari answered to Vijay Deshvari for the seed library survey.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-04-06",
    "entities": [
     {
-     "name": "Daniela Vohgari",
+     "name": "Guy Vohgari",
      "type": "person",
      "aliases": [
-      "Dan"
+      "Guy"
      ]
     },
     {
-     "name": "Clara Deshvari",
+     "name": "Vijay Deshvari",
      "type": "person"
     }
    ],
    "relations": [
     {
-     "source": "Daniela Vohgari",
+     "source": "Guy Vohgari",
      "predicate": "reports to",
-     "target": "Clara Deshvari",
-     "fact": "Daniela Vohgari reports to Clara Deshvari",
+     "target": "Vijay Deshvari",
+     "fact": "Guy Vohgari reports to Vijay Deshvari",
      "exclusive": true,
      "valid_from": "2025-04-06",
      "valid_to": "2026-07-01"
@@ -853,30 +853,30 @@
   },
   {
    "key": "r10",
-   "content": "Daniela Vohgari prepares the harbour charts together with Guy Sodgari.",
+   "content": "Guy Vohgari prepares the harbour charts together with Aarohi Sodgari.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-04-09",
    "entities": [
     {
-     "name": "Daniela Vohgari",
+     "name": "Guy Vohgari",
      "type": "person",
      "aliases": [
-      "Dan"
+      "Guy"
      ]
     },
     {
-     "name": "Guy Sodgari",
+     "name": "Aarohi Sodgari",
      "type": "person"
     }
    ],
    "relations": [
     {
-     "source": "Daniela Vohgari",
+     "source": "Guy Vohgari",
      "predicate": "draws charts with",
-     "target": "Guy Sodgari",
-     "fact": "Daniela Vohgari draws charts with Guy Sodgari",
+     "target": "Aarohi Sodgari",
+     "fact": "Guy Vohgari draws charts with Aarohi Sodgari",
      "exclusive": false,
      "valid_from": "2025-04-09"
     }
@@ -884,17 +884,17 @@
   },
   {
    "key": "a10",
-   "content": "Daniela Vohgari is on the payroll of Initech Cartography in Norrvik.",
+   "content": "Guy Vohgari is on the payroll of Initech Cartography in Norrvik.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-04-10",
    "entities": [
     {
-     "name": "Daniela Vohgari",
+     "name": "Guy Vohgari",
      "type": "person",
      "aliases": [
-      "Dan"
+      "Guy"
      ]
     },
     {
@@ -904,10 +904,10 @@
    ],
    "relations": [
     {
-     "source": "Daniela Vohgari",
+     "source": "Guy Vohgari",
      "predicate": "works for",
      "target": "Initech Cartography",
-     "fact": "Daniela Vohgari works for Initech Cartography",
+     "fact": "Guy Vohgari works for Initech Cartography",
      "exclusive": true,
      "valid_from": "2025-04-10"
     }
@@ -915,18 +915,18 @@
   },
   {
    "key": "r11",
-   "content": "Guy Sodgari translates the survey notes for Aarohi Bankar every winter.",
+   "content": "Aarohi Sodgari translates the survey notes for Aria Bankar every winter.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-04-17",
    "entities": [
     {
-     "name": "Guy Sodgari",
+     "name": "Aarohi Sodgari",
      "type": "person"
     },
     {
-     "name": "Aarohi Bankar",
+     "name": "Aria Bankar",
      "type": "person"
     }
    ],
@@ -934,14 +934,14 @@
   },
   {
    "key": "a11",
-   "content": "Guy Sodgari keeps a letterpress studio in Stuttgart Haven.",
+   "content": "Aarohi Sodgari keeps a letterpress studio in Stuttgart Haven.",
    "kind": "note",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-04-18",
    "entities": [
     {
-     "name": "Guy Sodgari",
+     "name": "Aarohi Sodgari",
      "type": "person"
     },
     {
@@ -953,27 +953,27 @@
   },
   {
    "key": "r12",
-   "content": "Aarohi Bankar sits on the same grant panel as Aria Bankar.",
+   "content": "Aria Bankar sits on the same grant panel as Clara Bankar.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-04-24",
    "entities": [
     {
-     "name": "Aarohi Bankar",
+     "name": "Aria Bankar",
      "type": "person"
     },
     {
-     "name": "Aria Bankar",
+     "name": "Clara Bankar",
      "type": "person"
     }
    ],
    "relations": [
     {
-     "source": "Aarohi Bankar",
+     "source": "Aria Bankar",
      "predicate": "sits on a grant panel with",
-     "target": "Aria Bankar",
-     "fact": "Aarohi Bankar sits on a grant panel with Aria Bankar",
+     "target": "Clara Bankar",
+     "fact": "Aria Bankar sits on a grant panel with Clara Bankar",
      "exclusive": false,
      "valid_from": "2025-04-24"
     }
@@ -981,7 +981,7 @@
   },
   {
    "key": "a12",
-   "content": "Aarohi Bankar analyses current data for Nova Hydrographic Survey.",
+   "content": "Aria Bankar analyses current data for Nova Hydrographic Survey.",
    "kind": "fact",
    "tags": [
     "career"
@@ -990,7 +990,7 @@
    "valid_from": "2025-04-25",
    "entities": [
     {
-     "name": "Aarohi Bankar",
+     "name": "Aria Bankar",
      "type": "person"
     },
     {
@@ -1000,10 +1000,10 @@
    ],
    "relations": [
     {
-     "source": "Aarohi Bankar",
+     "source": "Aria Bankar",
      "predicate": "works for",
      "target": "Nova Hydrographic Survey",
-     "fact": "Aarohi Bankar works for Nova Hydrographic Survey",
+     "fact": "Aria Bankar works for Nova Hydrographic Survey",
      "exclusive": true,
      "valid_from": "2025-04-25"
     }
@@ -1011,27 +1011,27 @@
   },
   {
    "key": "r13",
-   "content": "Aria Bankar taught Clara Deshvari biology in her last school year.",
+   "content": "Clara Bankar taught Vijay Deshvari biology in her last school year.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-05-02",
    "entities": [
     {
-     "name": "Aria Bankar",
+     "name": "Clara Bankar",
      "type": "person"
     },
     {
-     "name": "Clara Deshvari",
+     "name": "Vijay Deshvari",
      "type": "person"
     }
    ],
    "relations": [
     {
-     "source": "Aria Bankar",
+     "source": "Clara Bankar",
      "predicate": "taught",
-     "target": "Clara Deshvari",
-     "fact": "Aria Bankar taught Clara Deshvari",
+     "target": "Vijay Deshvari",
+     "fact": "Clara Bankar taught Vijay Deshvari",
      "exclusive": false,
      "valid_from": "2025-05-02"
     }
@@ -1039,14 +1039,14 @@
   },
   {
    "key": "a13",
-   "content": "Aria Bankar leads the Wayne Scout Group on weekend hikes.",
+   "content": "Clara Bankar leads the Wayne Scout Group on weekend hikes.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-05-03",
    "entities": [
     {
-     "name": "Aria Bankar",
+     "name": "Clara Bankar",
      "type": "person"
     },
     {
@@ -1056,10 +1056,10 @@
    ],
    "relations": [
     {
-     "source": "Aria Bankar",
+     "source": "Clara Bankar",
      "predicate": "leads",
      "target": "Wayne Scout Group",
-     "fact": "Aria Bankar leads Wayne Scout Group",
+     "fact": "Clara Bankar leads Wayne Scout Group",
      "exclusive": true,
      "valid_from": "2025-05-03"
     }
@@ -1067,18 +1067,18 @@
   },
   {
    "key": "r14",
-   "content": "Clara Deshvari is the aunt of Vijay Deshvari and taught him to row.",
+   "content": "Vijay Deshvari is the aunt of Suresh Deshvari and taught him to row.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-05-09",
    "entities": [
     {
-     "name": "Clara Deshvari",
+     "name": "Vijay Deshvari",
      "type": "person"
     },
     {
-     "name": "Vijay Deshvari",
+     "name": "Suresh Deshvari",
      "type": "person"
     }
    ],
@@ -1086,14 +1086,14 @@
   },
   {
    "key": "a14",
-   "content": "Clara Deshvari curates the Sälgen Botanical Garden's seed library.",
+   "content": "Vijay Deshvari curates the Sälgen Botanical Garden's seed library.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-05-10",
    "entities": [
     {
-     "name": "Clara Deshvari",
+     "name": "Vijay Deshvari",
      "type": "person"
     },
     {
@@ -1103,10 +1103,10 @@
    ],
    "relations": [
     {
-     "source": "Clara Deshvari",
+     "source": "Vijay Deshvari",
      "predicate": "curates",
      "target": "Sälgen Botanical Garden",
-     "fact": "Clara Deshvari curates Sälgen Botanical Garden",
+     "fact": "Vijay Deshvari curates Sälgen Botanical Garden",
      "exclusive": true,
      "valid_from": "2025-05-10"
     }
@@ -1114,27 +1114,27 @@
   },
   {
    "key": "r15",
-   "content": "Vijay Deshvari has lodged with Isha Shadhar since he moved to the coast.",
+   "content": "Suresh Deshvari has lodged with Charlotte Tamshah since he moved to the coast.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-05-16",
    "entities": [
     {
-     "name": "Vijay Deshvari",
+     "name": "Suresh Deshvari",
      "type": "person"
     },
     {
-     "name": "Isha Shadhar",
+     "name": "Charlotte Tamshah",
      "type": "person"
     }
    ],
    "relations": [
     {
-     "source": "Vijay Deshvari",
+     "source": "Suresh Deshvari",
      "predicate": "lodges with",
-     "target": "Isha Shadhar",
-     "fact": "Vijay Deshvari lodges with Isha Shadhar",
+     "target": "Charlotte Tamshah",
+     "fact": "Suresh Deshvari lodges with Charlotte Tamshah",
      "exclusive": false,
      "valid_from": "2025-05-16"
     }
@@ -1142,14 +1142,14 @@
   },
   {
    "key": "a15",
-   "content": "Vijay Deshvari sails a Folkboat he named Nässla.",
+   "content": "Suresh Deshvari sails a Folkboat he named Nässla.",
    "kind": "preference",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-05-17",
    "entities": [
     {
-     "name": "Vijay Deshvari",
+     "name": "Suresh Deshvari",
      "type": "person"
     },
     {
@@ -1159,10 +1159,10 @@
    ],
    "relations": [
     {
-     "source": "Vijay Deshvari",
+     "source": "Suresh Deshvari",
      "predicate": "sails",
      "target": "Nässla",
-     "fact": "Vijay Deshvari sails Nässla",
+     "fact": "Suresh Deshvari sails Nässla",
      "exclusive": true,
      "valid_from": "2025-05-17"
     }
@@ -1170,27 +1170,27 @@
   },
   {
    "key": "u11o",
-   "content": "Isha Shadhar was overseen by Vijay Deshvari during the pilot trial.",
+   "content": "Charlotte Tamshah was overseen by Suresh Deshvari during the pilot trial.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-05-20",
    "entities": [
     {
-     "name": "Isha Shadhar",
+     "name": "Charlotte Tamshah",
      "type": "person"
     },
     {
-     "name": "Vijay Deshvari",
+     "name": "Suresh Deshvari",
      "type": "person"
     }
    ],
    "relations": [
     {
-     "source": "Isha Shadhar",
+     "source": "Charlotte Tamshah",
      "predicate": "reports to",
-     "target": "Vijay Deshvari",
-     "fact": "Isha Shadhar reports to Vijay Deshvari",
+     "target": "Suresh Deshvari",
+     "fact": "Charlotte Tamshah reports to Suresh Deshvari",
      "exclusive": true,
      "valid_from": "2025-05-20",
      "valid_to": "2026-02-12"
@@ -1200,27 +1200,27 @@
   },
   {
    "key": "r16",
-   "content": "Isha Shadhar trained Suresh Chanzai as a harbour pilot one winter.",
+   "content": "Charlotte Tamshah trained Nakul Chanzai as a harbour pilot one winter.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-05-23",
    "entities": [
     {
-     "name": "Isha Shadhar",
+     "name": "Charlotte Tamshah",
      "type": "person"
     },
     {
-     "name": "Suresh Chanzai",
+     "name": "Nakul Chanzai",
      "type": "person"
     }
    ],
    "relations": [
     {
-     "source": "Isha Shadhar",
+     "source": "Charlotte Tamshah",
      "predicate": "trained",
-     "target": "Suresh Chanzai",
-     "fact": "Isha Shadhar trained Suresh Chanzai",
+     "target": "Nakul Chanzai",
+     "fact": "Charlotte Tamshah trained Nakul Chanzai",
      "exclusive": false,
      "valid_from": "2025-05-23"
     }
@@ -1228,14 +1228,14 @@
   },
   {
    "key": "a16",
-   "content": "Isha Shadhar keeps a flat in Minsk Landing near the pilot station.",
+   "content": "Charlotte Tamshah keeps a flat in Minsk Landing near the pilot station.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-05-24",
    "entities": [
     {
-     "name": "Isha Shadhar",
+     "name": "Charlotte Tamshah",
      "type": "person"
     },
     {
@@ -1245,10 +1245,10 @@
    ],
    "relations": [
     {
-     "source": "Isha Shadhar",
+     "source": "Charlotte Tamshah",
      "predicate": "lives in",
      "target": "Minsk Landing",
-     "fact": "Isha Shadhar lives in Minsk Landing",
+     "fact": "Charlotte Tamshah lives in Minsk Landing",
      "exclusive": true,
      "valid_from": "2025-05-24"
     }
@@ -1256,27 +1256,27 @@
   },
   {
    "key": "u12o",
-   "content": "Suresh Chanzai reported to Charlotte Chanzai at the reading room depot.",
+   "content": "Nakul Chanzai reported to Isaac Chanzai at the reading room depot.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-05-28",
    "entities": [
     {
-     "name": "Suresh Chanzai",
+     "name": "Nakul Chanzai",
      "type": "person"
     },
     {
-     "name": "Charlotte Chanzai",
+     "name": "Isaac Chanzai",
      "type": "person"
     }
    ],
    "relations": [
     {
-     "source": "Suresh Chanzai",
+     "source": "Nakul Chanzai",
      "predicate": "reports to",
-     "target": "Charlotte Chanzai",
-     "fact": "Suresh Chanzai reports to Charlotte Chanzai",
+     "target": "Isaac Chanzai",
+     "fact": "Nakul Chanzai reports to Isaac Chanzai",
      "exclusive": true,
      "valid_from": "2025-05-28",
      "valid_to": "2026-08-05"
@@ -1286,18 +1286,18 @@
   },
   {
    "key": "r17",
-   "content": "Suresh Chanzai is married to Charlotte Chanzai; the wedding was in Cyberdyne.",
+   "content": "Nakul Chanzai is married to Isaac Chanzai; the wedding was in Cyberdyne.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-05-30",
    "entities": [
     {
-     "name": "Suresh Chanzai",
+     "name": "Nakul Chanzai",
      "type": "person"
     },
     {
-     "name": "Charlotte Chanzai",
+     "name": "Isaac Chanzai",
      "type": "person"
     }
    ],
@@ -1305,14 +1305,14 @@
   },
   {
    "key": "a17",
-   "content": "Suresh Chanzai overhauls the engines of the Halo Ferry Line fleet.",
+   "content": "Nakul Chanzai overhauls the engines of the Halo Ferry Line fleet.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-05-31",
    "entities": [
     {
-     "name": "Suresh Chanzai",
+     "name": "Nakul Chanzai",
      "type": "person"
     },
     {
@@ -1322,10 +1322,10 @@
    ],
    "relations": [
     {
-     "source": "Suresh Chanzai",
+     "source": "Nakul Chanzai",
      "predicate": "works for",
      "target": "Halo Ferry Line",
-     "fact": "Suresh Chanzai works for Halo Ferry Line",
+     "fact": "Nakul Chanzai works for Halo Ferry Line",
      "exclusive": true,
      "valid_from": "2025-05-31"
     }
@@ -1333,27 +1333,27 @@
   },
   {
    "key": "u13o",
-   "content": "Charlotte Chanzai answered to Nakul Tamchand in the fish hall kitchen.",
+   "content": "Isaac Chanzai answered to Mihir Tamchand in the fish hall kitchen.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-06-04",
    "entities": [
     {
-     "name": "Charlotte Chanzai",
+     "name": "Isaac Chanzai",
      "type": "person"
     },
     {
-     "name": "Nakul Tamchand",
+     "name": "Mihir Tamchand",
      "type": "person"
     }
    ],
    "relations": [
     {
-     "source": "Charlotte Chanzai",
+     "source": "Isaac Chanzai",
      "predicate": "reports to",
-     "target": "Nakul Tamchand",
-     "fact": "Charlotte Chanzai reports to Nakul Tamchand",
+     "target": "Mihir Tamchand",
+     "fact": "Isaac Chanzai reports to Mihir Tamchand",
      "exclusive": true,
      "valid_from": "2025-06-04",
      "valid_to": "2026-05-09"
@@ -1363,27 +1363,27 @@
   },
   {
    "key": "r18",
-   "content": "Charlotte Chanzai supervises Nakul Tamchand on the evening shift.",
+   "content": "Isaac Chanzai supervises Mihir Tamchand on the evening shift.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-06-06",
    "entities": [
     {
-     "name": "Charlotte Chanzai",
+     "name": "Isaac Chanzai",
      "type": "person"
     },
     {
-     "name": "Nakul Tamchand",
+     "name": "Mihir Tamchand",
      "type": "person"
     }
    ],
    "relations": [
     {
-     "source": "Charlotte Chanzai",
+     "source": "Isaac Chanzai",
      "predicate": "supervises",
-     "target": "Nakul Tamchand",
-     "fact": "Charlotte Chanzai supervises Nakul Tamchand",
+     "target": "Mihir Tamchand",
+     "fact": "Isaac Chanzai supervises Mihir Tamchand",
      "exclusive": false,
      "valid_from": "2025-06-06"
     }
@@ -1391,14 +1391,14 @@
   },
   {
    "key": "a18",
-   "content": "Charlotte Chanzai runs the Tallinn reading room and keeps it open through the summer.",
+   "content": "Isaac Chanzai runs the Tallinn reading room and keeps it open through the summer.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-06-07",
    "entities": [
     {
-     "name": "Charlotte Chanzai",
+     "name": "Isaac Chanzai",
      "type": "person"
     },
     {
@@ -1408,10 +1408,10 @@
    ],
    "relations": [
     {
-     "source": "Charlotte Chanzai",
+     "source": "Isaac Chanzai",
      "predicate": "runs",
      "target": "Tallinn reading room",
-     "fact": "Charlotte Chanzai runs Tallinn reading room",
+     "fact": "Isaac Chanzai runs Tallinn reading room",
      "exclusive": true,
      "valid_from": "2025-06-07"
     }
@@ -1419,27 +1419,27 @@
   },
   {
    "key": "u14o",
-   "content": "Nakul Tamchand took orders from Isaac Tamchand on the galley boat.",
+   "content": "Mihir Tamchand took orders from Iris Tamchand on the galley boat.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-06-11",
    "entities": [
     {
-     "name": "Nakul Tamchand",
+     "name": "Mihir Tamchand",
      "type": "person"
     },
     {
-     "name": "Isaac Tamchand",
+     "name": "Iris Tamchand",
      "type": "person"
     }
    ],
    "relations": [
     {
-     "source": "Nakul Tamchand",
+     "source": "Mihir Tamchand",
      "predicate": "reports to",
-     "target": "Isaac Tamchand",
-     "fact": "Nakul Tamchand reports to Isaac Tamchand",
+     "target": "Iris Tamchand",
+     "fact": "Mihir Tamchand reports to Iris Tamchand",
      "exclusive": true,
      "valid_from": "2025-06-11",
      "valid_to": "2026-06-26"
@@ -1449,27 +1449,27 @@
   },
   {
    "key": "r19",
-   "content": "Nakul Tamchand shares the galley shift with Isaac Tamchand on the fish hall boat.",
+   "content": "Mihir Tamchand shares the galley shift with Iris Tamchand on the fish hall boat.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-06-13",
    "entities": [
     {
-     "name": "Nakul Tamchand",
+     "name": "Mihir Tamchand",
      "type": "person"
     },
     {
-     "name": "Isaac Tamchand",
+     "name": "Iris Tamchand",
      "type": "person"
     }
    ],
    "relations": [
     {
-     "source": "Nakul Tamchand",
+     "source": "Mihir Tamchand",
      "predicate": "shares a galley shift with",
-     "target": "Isaac Tamchand",
-     "fact": "Nakul Tamchand shares a galley shift with Isaac Tamchand",
+     "target": "Iris Tamchand",
+     "fact": "Mihir Tamchand shares a galley shift with Iris Tamchand",
      "exclusive": false,
      "valid_from": "2025-06-13"
     }
@@ -1477,14 +1477,14 @@
   },
   {
    "key": "a19",
-   "content": "Nakul Tamchand cooks at the Helix Fish Hall on the north quay.",
+   "content": "Mihir Tamchand cooks at the Helix Fish Hall on the north quay.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-06-14",
    "entities": [
     {
-     "name": "Nakul Tamchand",
+     "name": "Mihir Tamchand",
      "type": "person"
     },
     {
@@ -1494,10 +1494,10 @@
    ],
    "relations": [
     {
-     "source": "Nakul Tamchand",
+     "source": "Mihir Tamchand",
      "predicate": "cooks at",
      "target": "Helix Fish Hall",
-     "fact": "Nakul Tamchand cooks at Helix Fish Hall",
+     "fact": "Mihir Tamchand cooks at Helix Fish Hall",
      "exclusive": true,
      "valid_from": "2025-06-14"
     }
@@ -1505,27 +1505,27 @@
   },
   {
    "key": "u15o",
-   "content": "Isaac Tamchand reported to Mihir Chanwala for the dive season.",
+   "content": "Iris Tamchand reported to Jason Rajdhar for the dive season.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-06-18",
    "entities": [
     {
-     "name": "Isaac Tamchand",
+     "name": "Iris Tamchand",
      "type": "person"
     },
     {
-     "name": "Mihir Chanwala",
+     "name": "Jason Rajdhar",
      "type": "person"
     }
    ],
    "relations": [
     {
-     "source": "Isaac Tamchand",
+     "source": "Iris Tamchand",
      "predicate": "reports to",
-     "target": "Mihir Chanwala",
-     "fact": "Isaac Tamchand reports to Mihir Chanwala",
+     "target": "Jason Rajdhar",
+     "fact": "Iris Tamchand reports to Jason Rajdhar",
      "exclusive": true,
      "valid_from": "2025-06-18",
      "valid_to": "2026-07-14"
@@ -1535,18 +1535,18 @@
   },
   {
    "key": "r20",
-   "content": "Isaac Tamchand crews the dive boat for Mihir Chanwala on weekends.",
+   "content": "Iris Tamchand crews the dive boat for Jason Rajdhar on weekends.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-06-20",
    "entities": [
     {
-     "name": "Isaac Tamchand",
+     "name": "Iris Tamchand",
      "type": "person"
     },
     {
-     "name": "Mihir Chanwala",
+     "name": "Jason Rajdhar",
      "type": "person"
     }
    ],
@@ -1554,14 +1554,14 @@
   },
   {
    "key": "a20",
-   "content": "Isaac Tamchand grew up in Johannesburg Sound, two hours inland.",
+   "content": "Iris Tamchand grew up in Johannesburg Sound, two hours inland.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-06-21",
    "entities": [
     {
-     "name": "Isaac Tamchand",
+     "name": "Iris Tamchand",
      "type": "person"
     },
     {
@@ -1573,30 +1573,30 @@
   },
   {
    "key": "u16o",
-   "content": "Mihir Chanwala was supervised by Iris Prasingh during the outbreak survey.",
+   "content": "Jason Rajdhar was supervised by Cleo Prasingh during the outbreak survey.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-06-25",
    "entities": [
     {
-     "name": "Mihir Chanwala",
+     "name": "Jason Rajdhar",
      "type": "person"
     },
     {
-     "name": "Iris Prasingh",
+     "name": "Cleo Prasingh",
      "type": "person",
      "aliases": [
-      "Iri"
+      "Cle"
      ]
     }
    ],
    "relations": [
     {
-     "source": "Mihir Chanwala",
+     "source": "Jason Rajdhar",
      "predicate": "reports to",
-     "target": "Iris Prasingh",
-     "fact": "Mihir Chanwala reports to Iris Prasingh",
+     "target": "Cleo Prasingh",
+     "fact": "Jason Rajdhar reports to Cleo Prasingh",
      "exclusive": true,
      "valid_from": "2025-06-25",
      "valid_to": "2026-08-19"
@@ -1606,30 +1606,30 @@
   },
   {
    "key": "r21",
-   "content": "Mihir Chanwala co-owns the dive school with Iris Prasingh.",
+   "content": "Jason Rajdhar co-owns the dive school with Cleo Prasingh.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-06-27",
    "entities": [
     {
-     "name": "Mihir Chanwala",
+     "name": "Jason Rajdhar",
      "type": "person"
     },
     {
-     "name": "Iris Prasingh",
+     "name": "Cleo Prasingh",
      "type": "person",
      "aliases": [
-      "Iri"
+      "Cle"
      ]
     }
    ],
    "relations": [
     {
-     "source": "Mihir Chanwala",
+     "source": "Jason Rajdhar",
      "predicate": "co-owns a business with",
-     "target": "Iris Prasingh",
-     "fact": "Mihir Chanwala co-owns a business with Iris Prasingh",
+     "target": "Cleo Prasingh",
+     "fact": "Jason Rajdhar co-owns a business with Cleo Prasingh",
      "exclusive": false,
      "valid_from": "2025-06-27"
     }
@@ -1637,14 +1637,14 @@
   },
   {
    "key": "a21",
-   "content": "Mihir Chanwala teaches wreck courses for Harbor Diving School.",
+   "content": "Jason Rajdhar teaches wreck courses for Harbor Diving School.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-06-28",
    "entities": [
     {
-     "name": "Mihir Chanwala",
+     "name": "Jason Rajdhar",
      "type": "person"
     },
     {
@@ -1654,10 +1654,10 @@
    ],
    "relations": [
     {
-     "source": "Mihir Chanwala",
+     "source": "Jason Rajdhar",
      "predicate": "teaches for",
      "target": "Harbor Diving School",
-     "fact": "Mihir Chanwala teaches for Harbor Diving School",
+     "fact": "Jason Rajdhar teaches for Harbor Diving School",
      "exclusive": true,
      "valid_from": "2025-06-28"
     }
@@ -1665,30 +1665,30 @@
   },
   {
    "key": "r22",
-   "content": "Iris Prasingh reviews the outbreak reports that Cleo Prasingh files from the coast.",
+   "content": "Cleo Prasingh reviews the outbreak reports that Nyla Prasingh files from the coast.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-07-04",
    "entities": [
     {
-     "name": "Iris Prasingh",
+     "name": "Cleo Prasingh",
      "type": "person",
      "aliases": [
-      "Iri"
+      "Cle"
      ]
     },
     {
-     "name": "Cleo Prasingh",
+     "name": "Nyla Prasingh",
      "type": "person"
     }
    ],
    "relations": [
     {
-     "source": "Iris Prasingh",
+     "source": "Cleo Prasingh",
      "predicate": "reviews the reports of",
-     "target": "Cleo Prasingh",
-     "fact": "Iris Prasingh reviews the reports of Cleo Prasingh",
+     "target": "Nyla Prasingh",
+     "fact": "Cleo Prasingh reviews the reports of Nyla Prasingh",
      "exclusive": false,
      "valid_from": "2025-07-04"
     }
@@ -1696,7 +1696,7 @@
   },
   {
    "key": "a22",
-   "content": "Iris Prasingh holds a research post at the Halo Marine Institute.",
+   "content": "Cleo Prasingh holds a research post at the Halo Marine Institute.",
    "kind": "fact",
    "tags": [
     "career"
@@ -1705,10 +1705,10 @@
    "valid_from": "2025-07-05",
    "entities": [
     {
-     "name": "Iris Prasingh",
+     "name": "Cleo Prasingh",
      "type": "person",
      "aliases": [
-      "Iri"
+      "Cle"
      ]
     },
     {
@@ -1718,10 +1718,10 @@
    ],
    "relations": [
     {
-     "source": "Iris Prasingh",
+     "source": "Cleo Prasingh",
      "predicate": "works at",
      "target": "Halo Marine Institute",
-     "fact": "Iris Prasingh works at Halo Marine Institute",
+     "fact": "Cleo Prasingh works at Halo Marine Institute",
      "exclusive": true,
      "valid_from": "2025-07-05"
     }
@@ -1729,27 +1729,27 @@
   },
   {
    "key": "u17o",
-   "content": "Cleo Prasingh answered to Nyla Thaappa on the radio watch roster.",
+   "content": "Nyla Prasingh answered to Mario Thaappa on the radio watch roster.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-07-09",
    "entities": [
     {
-     "name": "Cleo Prasingh",
+     "name": "Nyla Prasingh",
      "type": "person"
     },
     {
-     "name": "Nyla Thaappa",
+     "name": "Mario Thaappa",
      "type": "person"
     }
    ],
    "relations": [
     {
-     "source": "Cleo Prasingh",
+     "source": "Nyla Prasingh",
      "predicate": "reports to",
-     "target": "Nyla Thaappa",
-     "fact": "Cleo Prasingh reports to Nyla Thaappa",
+     "target": "Mario Thaappa",
+     "fact": "Nyla Prasingh reports to Mario Thaappa",
      "exclusive": true,
      "valid_from": "2025-07-09",
      "valid_to": "2026-03-11"
@@ -1759,18 +1759,18 @@
   },
   {
    "key": "r23",
-   "content": "Cleo Prasingh shares the radio watch with Nyla Thaappa on storm nights.",
+   "content": "Nyla Prasingh shares the radio watch with Mario Thaappa on storm nights.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-07-11",
    "entities": [
     {
-     "name": "Cleo Prasingh",
+     "name": "Nyla Prasingh",
      "type": "person"
     },
     {
-     "name": "Nyla Thaappa",
+     "name": "Mario Thaappa",
      "type": "person"
     }
    ],
@@ -1778,14 +1778,14 @@
   },
   {
    "key": "a23",
-   "content": "Cleo Prasingh keeps the transmitter running at Morkullan Observatory.",
+   "content": "Nyla Prasingh keeps the transmitter running at Morkullan Observatory.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-07-12",
    "entities": [
     {
-     "name": "Cleo Prasingh",
+     "name": "Nyla Prasingh",
      "type": "person"
     },
     {
@@ -1795,10 +1795,10 @@
    ],
    "relations": [
     {
-     "source": "Cleo Prasingh",
+     "source": "Nyla Prasingh",
      "predicate": "maintains equipment at",
      "target": "Morkullan Observatory",
-     "fact": "Cleo Prasingh maintains equipment at Morkullan Observatory",
+     "fact": "Nyla Prasingh maintains equipment at Morkullan Observatory",
      "exclusive": true,
      "valid_from": "2025-07-12"
     }
@@ -1806,27 +1806,27 @@
   },
   {
    "key": "u18o",
-   "content": "Nyla Thaappa reported to Mario Thaappa in the sail loft.",
+   "content": "Mario Thaappa reported to Ivy Thaappa in the sail loft.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-07-16",
    "entities": [
     {
-     "name": "Nyla Thaappa",
+     "name": "Mario Thaappa",
      "type": "person"
     },
     {
-     "name": "Mario Thaappa",
+     "name": "Ivy Thaappa",
      "type": "person"
     }
    ],
    "relations": [
     {
-     "source": "Nyla Thaappa",
+     "source": "Mario Thaappa",
      "predicate": "reports to",
-     "target": "Mario Thaappa",
-     "fact": "Nyla Thaappa reports to Mario Thaappa",
+     "target": "Ivy Thaappa",
+     "fact": "Mario Thaappa reports to Ivy Thaappa",
      "exclusive": true,
      "valid_from": "2025-07-16",
      "valid_to": "2026-04-02"
@@ -1836,27 +1836,27 @@
   },
   {
    "key": "r24",
-   "content": "Nyla Thaappa fires glass in the same kiln as Mario Thaappa.",
+   "content": "Mario Thaappa fires glass in the same kiln as Ivy Thaappa.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-07-18",
    "entities": [
     {
-     "name": "Nyla Thaappa",
+     "name": "Mario Thaappa",
      "type": "person"
     },
     {
-     "name": "Mario Thaappa",
+     "name": "Ivy Thaappa",
      "type": "person"
     }
    ],
    "relations": [
     {
-     "source": "Nyla Thaappa",
+     "source": "Mario Thaappa",
      "predicate": "shares a kiln with",
-     "target": "Mario Thaappa",
-     "fact": "Nyla Thaappa shares a kiln with Mario Thaappa",
+     "target": "Ivy Thaappa",
+     "fact": "Mario Thaappa shares a kiln with Ivy Thaappa",
      "exclusive": false,
      "valid_from": "2025-07-18"
     }
@@ -1864,14 +1864,14 @@
   },
   {
    "key": "a24",
-   "content": "Nyla Thaappa blows the lab glassware sold by Cyberdyne Glassworks.",
+   "content": "Mario Thaappa blows the lab glassware sold by Cyberdyne Glassworks.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-07-19",
    "entities": [
     {
-     "name": "Nyla Thaappa",
+     "name": "Mario Thaappa",
      "type": "person"
     },
     {
@@ -1881,10 +1881,10 @@
    ],
    "relations": [
     {
-     "source": "Nyla Thaappa",
+     "source": "Mario Thaappa",
      "predicate": "works at",
      "target": "Cyberdyne Glassworks",
-     "fact": "Nyla Thaappa works at Cyberdyne Glassworks",
+     "fact": "Mario Thaappa works at Cyberdyne Glassworks",
      "exclusive": true,
      "valid_from": "2025-07-19"
     }
@@ -1892,27 +1892,27 @@
   },
   {
    "key": "u19o",
-   "content": "Mario Thaappa took his orders from Ivy Sodgari at the press.",
+   "content": "Ivy Thaappa took his orders from Pranav Sodgari at the press.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-07-23",
    "entities": [
     {
-     "name": "Mario Thaappa",
+     "name": "Ivy Thaappa",
      "type": "person"
     },
     {
-     "name": "Ivy Sodgari",
+     "name": "Pranav Sodgari",
      "type": "person"
     }
    ],
    "relations": [
     {
-     "source": "Mario Thaappa",
+     "source": "Ivy Thaappa",
      "predicate": "reports to",
-     "target": "Ivy Sodgari",
-     "fact": "Mario Thaappa reports to Ivy Sodgari",
+     "target": "Pranav Sodgari",
+     "fact": "Ivy Thaappa reports to Pranav Sodgari",
      "exclusive": true,
      "valid_from": "2025-07-23",
      "valid_to": "2026-05-14"
@@ -1922,27 +1922,27 @@
   },
   {
    "key": "r25",
-   "content": "Mario Thaappa stitches canvas covers for Ivy Sodgari's press.",
+   "content": "Ivy Thaappa stitches canvas covers for Pranav Sodgari's press.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-07-25",
    "entities": [
     {
-     "name": "Mario Thaappa",
+     "name": "Ivy Thaappa",
      "type": "person"
     },
     {
-     "name": "Ivy Sodgari",
+     "name": "Pranav Sodgari",
      "type": "person"
     }
    ],
    "relations": [
     {
-     "source": "Mario Thaappa",
+     "source": "Ivy Thaappa",
      "predicate": "stitches covers for",
-     "target": "Ivy Sodgari",
-     "fact": "Mario Thaappa stitches covers for Ivy Sodgari",
+     "target": "Pranav Sodgari",
+     "fact": "Ivy Thaappa stitches covers for Pranav Sodgari",
      "exclusive": false,
      "valid_from": "2025-07-25"
     }
@@ -1950,14 +1950,14 @@
   },
   {
    "key": "a25",
-   "content": "Mario Thaappa cuts and sews at Onyx Sailmakers.",
+   "content": "Ivy Thaappa cuts and sews at Onyx Sailmakers.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-07-26",
    "entities": [
     {
-     "name": "Mario Thaappa",
+     "name": "Ivy Thaappa",
      "type": "person"
     },
     {
@@ -1967,10 +1967,10 @@
    ],
    "relations": [
     {
-     "source": "Mario Thaappa",
+     "source": "Ivy Thaappa",
      "predicate": "works at",
      "target": "Onyx Sailmakers",
-     "fact": "Mario Thaappa works at Onyx Sailmakers",
+     "fact": "Ivy Thaappa works at Onyx Sailmakers",
      "exclusive": true,
      "valid_from": "2025-07-26"
     }
@@ -1978,27 +1978,27 @@
   },
   {
    "key": "u20o",
-   "content": "Ivy Sodgari answered to Pranav Yadgari during the concert season.",
+   "content": "Pranav Sodgari answered to Danny Yadgari during the concert season.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-07-30",
    "entities": [
     {
-     "name": "Ivy Sodgari",
+     "name": "Pranav Sodgari",
      "type": "person"
     },
     {
-     "name": "Pranav Yadgari",
+     "name": "Danny Yadgari",
      "type": "person"
     }
    ],
    "relations": [
     {
-     "source": "Ivy Sodgari",
+     "source": "Pranav Sodgari",
      "predicate": "reports to",
-     "target": "Pranav Yadgari",
-     "fact": "Ivy Sodgari reports to Pranav Yadgari",
+     "target": "Danny Yadgari",
+     "fact": "Pranav Sodgari reports to Danny Yadgari",
      "exclusive": true,
      "valid_from": "2025-07-30",
      "valid_to": "2026-06-05"
@@ -2008,18 +2008,18 @@
   },
   {
    "key": "r26",
-   "content": "Ivy Sodgari prints the concert programmes for Pranav Yadgari.",
+   "content": "Pranav Sodgari prints the concert programmes for Danny Yadgari.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-08-01",
    "entities": [
     {
-     "name": "Ivy Sodgari",
+     "name": "Pranav Sodgari",
      "type": "person"
     },
     {
-     "name": "Pranav Yadgari",
+     "name": "Danny Yadgari",
      "type": "person"
     }
    ],
@@ -2027,14 +2027,14 @@
   },
   {
    "key": "a26",
-   "content": "Ivy Sodgari presses her editions in a barn outside Toulouse Reach.",
+   "content": "Pranav Sodgari presses her editions in a barn outside Toulouse Reach.",
    "kind": "note",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-08-02",
    "entities": [
     {
-     "name": "Ivy Sodgari",
+     "name": "Pranav Sodgari",
      "type": "person"
     },
     {
@@ -2044,10 +2044,10 @@
    ],
    "relations": [
     {
-     "source": "Ivy Sodgari",
+     "source": "Pranav Sodgari",
      "predicate": "works from",
      "target": "Toulouse Reach",
-     "fact": "Ivy Sodgari works from Toulouse Reach",
+     "fact": "Pranav Sodgari works from Toulouse Reach",
      "exclusive": true,
      "valid_from": "2025-08-02"
     }
@@ -2055,27 +2055,27 @@
   },
   {
    "key": "r27",
-   "content": "Pranav Yadgari tunes the harpsichord that Danny Mohchand keeps in the chapel.",
+   "content": "Danny Yadgari tunes the harpsichord that Josh Mohchand keeps in the chapel.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-08-08",
    "entities": [
     {
-     "name": "Pranav Yadgari",
+     "name": "Danny Yadgari",
      "type": "person"
     },
     {
-     "name": "Danny Mohchand",
+     "name": "Josh Mohchand",
      "type": "person"
     }
    ],
    "relations": [
     {
-     "source": "Pranav Yadgari",
+     "source": "Danny Yadgari",
      "predicate": "tunes instruments for",
-     "target": "Danny Mohchand",
-     "fact": "Pranav Yadgari tunes instruments for Danny Mohchand",
+     "target": "Josh Mohchand",
+     "fact": "Danny Yadgari tunes instruments for Josh Mohchand",
      "exclusive": false,
      "valid_from": "2025-08-08"
     }
@@ -2083,14 +2083,14 @@
   },
   {
    "key": "a27",
-   "content": "Pranav Yadgari coxes the eight of the Halo Rowing Club.",
+   "content": "Danny Yadgari coxes the eight of the Halo Rowing Club.",
    "kind": "event",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-08-09",
    "entities": [
     {
-     "name": "Pranav Yadgari",
+     "name": "Danny Yadgari",
      "type": "person"
     },
     {
@@ -2102,27 +2102,27 @@
   },
   {
    "key": "r28",
-   "content": "Danny Mohchand restores the old instruments that Josh Mohchand finds at auctions.",
+   "content": "Josh Mohchand restores the old instruments that Ruhi Mohchand finds at auctions.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-08-15",
    "entities": [
     {
-     "name": "Danny Mohchand",
+     "name": "Josh Mohchand",
      "type": "person"
     },
     {
-     "name": "Josh Mohchand",
+     "name": "Ruhi Mohchand",
      "type": "person"
     }
    ],
    "relations": [
     {
-     "source": "Danny Mohchand",
+     "source": "Josh Mohchand",
      "predicate": "restores instruments for",
-     "target": "Josh Mohchand",
-     "fact": "Danny Mohchand restores instruments for Josh Mohchand",
+     "target": "Ruhi Mohchand",
+     "fact": "Josh Mohchand restores instruments for Ruhi Mohchand",
      "exclusive": false,
      "valid_from": "2025-08-15"
     }
@@ -2130,14 +2130,14 @@
   },
   {
    "key": "a28",
-   "content": "Danny Mohchand rents a bench at the Torvik Instrument Workshop.",
+   "content": "Josh Mohchand rents a bench at the Torvik Instrument Workshop.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-08-16",
    "entities": [
     {
-     "name": "Danny Mohchand",
+     "name": "Josh Mohchand",
      "type": "person"
     },
     {
@@ -2147,10 +2147,10 @@
    ],
    "relations": [
     {
-     "source": "Danny Mohchand",
+     "source": "Josh Mohchand",
      "predicate": "works at",
      "target": "Torvik Instrument Workshop",
-     "fact": "Danny Mohchand works at Torvik Instrument Workshop",
+     "fact": "Josh Mohchand works at Torvik Instrument Workshop",
      "exclusive": true,
      "valid_from": "2025-08-16"
     }
@@ -2158,21 +2158,21 @@
   },
   {
    "key": "r29",
-   "content": "Josh Mohchand delivers cheese to Ruhi Trisingh's market stall.",
+   "content": "Ruhi Mohchand delivers cheese to Raj Trisingh's market stall.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-08-22",
    "entities": [
     {
-     "name": "Josh Mohchand",
+     "name": "Ruhi Mohchand",
      "type": "person"
     },
     {
-     "name": "Ruhi Trisingh",
+     "name": "Raj Trisingh",
      "type": "person",
      "aliases": [
-      "Ruh"
+      "Raj"
      ]
     }
    ],
@@ -2180,14 +2180,14 @@
   },
   {
    "key": "a29",
-   "content": "Josh Mohchand sells at the Saturday market behind the Fjordlyckan Hotel.",
+   "content": "Ruhi Mohchand sells at the Saturday market behind the Fjordlyckan Hotel.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-08-23",
    "entities": [
     {
-     "name": "Josh Mohchand",
+     "name": "Ruhi Mohchand",
      "type": "person"
     },
     {
@@ -2197,10 +2197,10 @@
    ],
    "relations": [
     {
-     "source": "Josh Mohchand",
+     "source": "Ruhi Mohchand",
      "predicate": "trades at",
      "target": "Fjordlyckan Hotel",
-     "fact": "Josh Mohchand trades at Fjordlyckan Hotel",
+     "fact": "Ruhi Mohchand trades at Fjordlyckan Hotel",
      "exclusive": true,
      "valid_from": "2025-08-23"
     }
@@ -2208,30 +2208,30 @@
   },
   {
    "key": "r30",
-   "content": "Ruhi Trisingh inspects the catch that Raj Trisingh lands each morning.",
+   "content": "Raj Trisingh inspects the catch that Alma Trisingh lands each morning.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-08-29",
    "entities": [
     {
-     "name": "Ruhi Trisingh",
+     "name": "Raj Trisingh",
      "type": "person",
      "aliases": [
-      "Ruh"
+      "Raj"
      ]
     },
     {
-     "name": "Raj Trisingh",
+     "name": "Alma Trisingh",
      "type": "person"
     }
    ],
    "relations": [
     {
-     "source": "Ruhi Trisingh",
+     "source": "Raj Trisingh",
      "predicate": "inspects the catch of",
-     "target": "Raj Trisingh",
-     "fact": "Ruhi Trisingh inspects the catch of Raj Trisingh",
+     "target": "Alma Trisingh",
+     "fact": "Raj Trisingh inspects the catch of Alma Trisingh",
      "exclusive": false,
      "valid_from": "2025-08-29"
     }
@@ -2239,7 +2239,7 @@
   },
   {
    "key": "a30",
-   "content": "Ruhi Trisingh is stationed at the Opal Fish Co-op weighing hall.",
+   "content": "Raj Trisingh is stationed at the Opal Fish Co-op weighing hall.",
    "kind": "fact",
    "tags": [
     "career"
@@ -2248,10 +2248,10 @@
    "valid_from": "2025-08-30",
    "entities": [
     {
-     "name": "Ruhi Trisingh",
+     "name": "Raj Trisingh",
      "type": "person",
      "aliases": [
-      "Ruh"
+      "Raj"
      ]
     },
     {
@@ -2261,10 +2261,10 @@
    ],
    "relations": [
     {
-     "source": "Ruhi Trisingh",
+     "source": "Raj Trisingh",
      "predicate": "works at",
      "target": "Opal Fish Co-op",
-     "fact": "Ruhi Trisingh works at Opal Fish Co-op",
+     "fact": "Raj Trisingh works at Opal Fish Co-op",
      "exclusive": true,
      "valid_from": "2025-08-30"
     }
@@ -2272,27 +2272,27 @@
   },
   {
    "key": "r31",
-   "content": "Raj Trisingh boards with Zara Sriappa through the winter months.",
+   "content": "Alma Trisingh boards with Aadhya Agarsri through the winter months.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-09-05",
    "entities": [
     {
-     "name": "Raj Trisingh",
+     "name": "Alma Trisingh",
      "type": "person"
     },
     {
-     "name": "Zara Sriappa",
+     "name": "Aadhya Agarsri",
      "type": "person"
     }
    ],
    "relations": [
     {
-     "source": "Raj Trisingh",
+     "source": "Alma Trisingh",
      "predicate": "boards with",
-     "target": "Zara Sriappa",
-     "fact": "Raj Trisingh boards with Zara Sriappa",
+     "target": "Aadhya Agarsri",
+     "fact": "Alma Trisingh boards with Aadhya Agarsri",
      "exclusive": false,
      "valid_from": "2025-09-05"
     }
@@ -2300,14 +2300,14 @@
   },
   {
    "key": "a31",
-   "content": "Raj Trisingh stores his ladders and scaffolding in Munich Cove.",
+   "content": "Alma Trisingh stores his ladders and scaffolding in Munich Cove.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-09-06",
    "entities": [
     {
-     "name": "Raj Trisingh",
+     "name": "Alma Trisingh",
      "type": "person"
     },
     {
@@ -2317,10 +2317,10 @@
    ],
    "relations": [
     {
-     "source": "Raj Trisingh",
+     "source": "Alma Trisingh",
      "predicate": "keeps his gear in",
      "target": "Munich Cove",
-     "fact": "Raj Trisingh keeps his gear in Munich Cove",
+     "fact": "Alma Trisingh keeps his gear in Munich Cove",
      "exclusive": true,
      "valid_from": "2025-09-06"
     }
@@ -2328,18 +2328,18 @@
   },
   {
    "key": "r32",
-   "content": "Zara Sriappa buys the café's fish from Alma Gargvari every morning.",
+   "content": "Aadhya Agarsri buys the café's fish from Lucia Gargvari every morning.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-09-12",
    "entities": [
     {
-     "name": "Zara Sriappa",
+     "name": "Aadhya Agarsri",
      "type": "person"
     },
     {
-     "name": "Alma Gargvari",
+     "name": "Lucia Gargvari",
      "type": "person"
     }
    ],
@@ -2347,14 +2347,14 @@
   },
   {
    "key": "a32",
-   "content": "Zara Sriappa runs the Onyx pier café at the end of the quay.",
+   "content": "Aadhya Agarsri runs the Onyx pier café at the end of the quay.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-09-13",
    "entities": [
     {
-     "name": "Zara Sriappa",
+     "name": "Aadhya Agarsri",
      "type": "person"
     },
     {
@@ -2364,10 +2364,10 @@
    ],
    "relations": [
     {
-     "source": "Zara Sriappa",
+     "source": "Aadhya Agarsri",
      "predicate": "runs",
      "target": "Onyx pier café",
-     "fact": "Zara Sriappa runs Onyx pier café",
+     "fact": "Aadhya Agarsri runs Onyx pier café",
      "exclusive": true,
      "valid_from": "2025-09-13"
     }
@@ -2375,27 +2375,27 @@
   },
   {
    "key": "r33",
-   "content": "Alma Gargvari is the brother-in-law of Lucia Gargvari.",
+   "content": "Lucia Gargvari is the brother-in-law of Naomi Gargvari.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-09-19",
    "entities": [
     {
-     "name": "Alma Gargvari",
+     "name": "Lucia Gargvari",
      "type": "person"
     },
     {
-     "name": "Lucia Gargvari",
+     "name": "Naomi Gargvari",
      "type": "person"
     }
    ],
    "relations": [
     {
-     "source": "Alma Gargvari",
+     "source": "Lucia Gargvari",
      "predicate": "is the brother-in-law of",
-     "target": "Lucia Gargvari",
-     "fact": "Alma Gargvari is the brother-in-law of Lucia Gargvari",
+     "target": "Naomi Gargvari",
+     "fact": "Lucia Gargvari is the brother-in-law of Naomi Gargvari",
      "exclusive": false,
      "valid_from": "2025-09-19"
     }
@@ -2403,14 +2403,14 @@
   },
   {
    "key": "a33",
-   "content": "Alma Gargvari clears customs papers in Norrvik harbour.",
+   "content": "Lucia Gargvari clears customs papers in Norrvik harbour.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-09-20",
    "entities": [
     {
-     "name": "Alma Gargvari",
+     "name": "Lucia Gargvari",
      "type": "person"
     },
     {
@@ -2420,10 +2420,10 @@
    ],
    "relations": [
     {
-     "source": "Alma Gargvari",
+     "source": "Lucia Gargvari",
      "predicate": "is posted at",
      "target": "Norrvik harbour",
-     "fact": "Alma Gargvari is posted at Norrvik harbour",
+     "fact": "Lucia Gargvari is posted at Norrvik harbour",
      "exclusive": true,
      "valid_from": "2025-09-20"
     }
@@ -2431,27 +2431,27 @@
   },
   {
    "key": "r34",
-   "content": "Lucia Gargvari keeps the books for Eric Manzadeh's charter season.",
+   "content": "Naomi Gargvari keeps the books for Avani Zaibhai's charter season.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-09-26",
    "entities": [
     {
-     "name": "Lucia Gargvari",
+     "name": "Naomi Gargvari",
      "type": "person"
     },
     {
-     "name": "Eric Manzadeh",
+     "name": "Avani Zaibhai",
      "type": "person"
     }
    ],
    "relations": [
     {
-     "source": "Lucia Gargvari",
+     "source": "Naomi Gargvari",
      "predicate": "keeps the books for",
-     "target": "Eric Manzadeh",
-     "fact": "Lucia Gargvari keeps the books for Eric Manzadeh",
+     "target": "Avani Zaibhai",
+     "fact": "Naomi Gargvari keeps the books for Avani Zaibhai",
      "exclusive": false,
      "valid_from": "2025-09-26"
     }
@@ -2459,14 +2459,14 @@
   },
   {
    "key": "a34",
-   "content": "Lucia Gargvari audits the accounts of the Sänka Brewery.",
+   "content": "Naomi Gargvari audits the accounts of the Sänka Brewery.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-09-27",
    "entities": [
     {
-     "name": "Lucia Gargvari",
+     "name": "Naomi Gargvari",
      "type": "person"
     },
     {
@@ -2478,18 +2478,18 @@
   },
   {
    "key": "r35",
-   "content": "Eric Manzadeh sails ice convoys alongside Naomi Tankumar.",
+   "content": "Avani Zaibhai sails ice convoys alongside Eamon Tankumar.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-10-03",
    "entities": [
     {
-     "name": "Eric Manzadeh",
+     "name": "Avani Zaibhai",
      "type": "person"
     },
     {
-     "name": "Naomi Tankumar",
+     "name": "Eamon Tankumar",
      "type": "person"
     }
    ],
@@ -2497,14 +2497,14 @@
   },
   {
    "key": "a35",
-   "content": "Eric Manzadeh holds a master's ticket with Vindkast Shipping.",
+   "content": "Avani Zaibhai holds a master's ticket with Vindkast Shipping.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-10-04",
    "entities": [
     {
-     "name": "Eric Manzadeh",
+     "name": "Avani Zaibhai",
      "type": "person"
     },
     {
@@ -2514,10 +2514,10 @@
    ],
    "relations": [
     {
-     "source": "Eric Manzadeh",
+     "source": "Avani Zaibhai",
      "predicate": "holds a ticket with",
      "target": "Vindkast Shipping",
-     "fact": "Eric Manzadeh holds a ticket with Vindkast Shipping",
+     "fact": "Avani Zaibhai holds a ticket with Vindkast Shipping",
      "exclusive": true,
      "valid_from": "2025-10-04"
     }
@@ -2525,30 +2525,30 @@
   },
   {
    "key": "r36",
-   "content": "Naomi Tankumar has been engaged to Eamon Tankumar since the spring.",
+   "content": "Eamon Tankumar has been engaged to Pedro Tankumar since the spring.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-10-10",
    "entities": [
     {
-     "name": "Naomi Tankumar",
+     "name": "Eamon Tankumar",
      "type": "person"
     },
     {
-     "name": "Eamon Tankumar",
+     "name": "Pedro Tankumar",
      "type": "person",
      "aliases": [
-      "Eam"
+      "Ped"
      ]
     }
    ],
    "relations": [
     {
-     "source": "Naomi Tankumar",
+     "source": "Eamon Tankumar",
      "predicate": "is engaged to",
-     "target": "Eamon Tankumar",
-     "fact": "Naomi Tankumar is engaged to Eamon Tankumar",
+     "target": "Pedro Tankumar",
+     "fact": "Eamon Tankumar is engaged to Pedro Tankumar",
      "exclusive": false,
      "valid_from": "2025-10-10"
     }
@@ -2556,14 +2556,14 @@
   },
   {
    "key": "a36",
-   "content": "Naomi Tankumar runs the assay lab at Pulsar Quarry.",
+   "content": "Eamon Tankumar runs the assay lab at Pulsar Quarry.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-10-11",
    "entities": [
     {
-     "name": "Naomi Tankumar",
+     "name": "Eamon Tankumar",
      "type": "person"
     },
     {
@@ -2573,10 +2573,10 @@
    ],
    "relations": [
     {
-     "source": "Naomi Tankumar",
+     "source": "Eamon Tankumar",
      "predicate": "works at",
      "target": "Pulsar Quarry",
-     "fact": "Naomi Tankumar works at Pulsar Quarry",
+     "fact": "Eamon Tankumar works at Pulsar Quarry",
      "exclusive": true,
      "valid_from": "2025-10-11"
     }
@@ -2584,30 +2584,30 @@
   },
   {
    "key": "r37",
-   "content": "Eamon Tankumar forges the hinges and latches that Pedro Deshram uses in her frames.",
+   "content": "Pedro Tankumar forges the hinges and latches that Eric Deshram uses in her frames.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-10-17",
    "entities": [
     {
-     "name": "Eamon Tankumar",
+     "name": "Pedro Tankumar",
      "type": "person",
      "aliases": [
-      "Eam"
+      "Ped"
      ]
     },
     {
-     "name": "Pedro Deshram",
+     "name": "Eric Deshram",
      "type": "person"
     }
    ],
    "relations": [
     {
-     "source": "Eamon Tankumar",
+     "source": "Pedro Tankumar",
      "predicate": "forges for",
-     "target": "Pedro Deshram",
-     "fact": "Eamon Tankumar forges for Pedro Deshram",
+     "target": "Eric Deshram",
+     "fact": "Pedro Tankumar forges for Eric Deshram",
      "exclusive": false,
      "valid_from": "2025-10-17"
     }
@@ -2615,17 +2615,17 @@
   },
   {
    "key": "a37",
-   "content": "Eamon Tankumar keeps a coal forge in Barcelona Landing.",
+   "content": "Pedro Tankumar keeps a coal forge in Barcelona Landing.",
    "kind": "note",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-10-18",
    "entities": [
     {
-     "name": "Eamon Tankumar",
+     "name": "Pedro Tankumar",
      "type": "person",
      "aliases": [
-      "Eam"
+      "Ped"
      ]
     },
     {
@@ -2635,10 +2635,10 @@
    ],
    "relations": [
     {
-     "source": "Eamon Tankumar",
+     "source": "Pedro Tankumar",
      "predicate": "works from",
      "target": "Barcelona Landing",
-     "fact": "Eamon Tankumar works from Barcelona Landing",
+     "fact": "Pedro Tankumar works from Barcelona Landing",
      "exclusive": true,
      "valid_from": "2025-10-18"
     }
@@ -2646,14 +2646,14 @@
   },
   {
    "key": "r38",
-   "content": "Pedro Deshram shares a studio with Stefan Deshram above the bike shop.",
+   "content": "Eric Deshram shares a studio with Stefan Deshram above the bike shop.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-10-24",
    "entities": [
     {
-     "name": "Pedro Deshram",
+     "name": "Eric Deshram",
      "type": "person"
     },
     {
@@ -2665,14 +2665,14 @@
   },
   {
    "key": "a38",
-   "content": "Pedro Deshram keeps her loom at the Byske Weaving Mill.",
+   "content": "Eric Deshram keeps her loom at the Byske Weaving Mill.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2025-10-25",
    "entities": [
     {
-     "name": "Pedro Deshram",
+     "name": "Eric Deshram",
      "type": "person"
     },
     {
@@ -2682,10 +2682,10 @@
    ],
    "relations": [
     {
-     "source": "Pedro Deshram",
+     "source": "Eric Deshram",
      "predicate": "works at",
      "target": "Byske Weaving Mill",
-     "fact": "Pedro Deshram works at Byske Weaving Mill",
+     "fact": "Eric Deshram works at Byske Weaving Mill",
      "exclusive": true,
      "valid_from": "2025-10-25"
     }
@@ -3260,30 +3260,30 @@
   },
   {
    "key": "u02n",
-   "content": "Omar Raogan answers to Isha Shadhar since the pilot station took over.",
+   "content": "Chloe Shashen answers to Charlotte Tamshah since the pilot station took over.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2026-01-20",
    "entities": [
     {
-     "name": "Omar Raogan",
+     "name": "Chloe Shashen",
      "type": "person",
      "aliases": [
-      "Oma"
+      "Chl"
      ]
     },
     {
-     "name": "Isha Shadhar",
+     "name": "Charlotte Tamshah",
      "type": "person"
     }
    ],
    "relations": [
     {
-     "source": "Omar Raogan",
+     "source": "Chloe Shashen",
      "predicate": "reports to",
-     "target": "Isha Shadhar",
-     "fact": "Omar Raogan reports to Isha Shadhar",
+     "target": "Charlotte Tamshah",
+     "fact": "Chloe Shashen reports to Charlotte Tamshah",
      "exclusive": true,
      "valid_from": "2026-01-20"
     }
@@ -3291,7 +3291,7 @@
   },
   {
    "key": "r48",
-   "content": "Ahmed Kapappa fitted the boiler for Eva Bakpore's house.",
+   "content": "Ahmed Kapappa fitted the boiler for Jenna Redgan's house.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
@@ -3302,10 +3302,10 @@
      "type": "person"
     },
     {
-     "name": "Eva Bakpore",
+     "name": "Jenna Redgan",
      "type": "person",
      "aliases": [
-      "Eva"
+      "Jen"
      ]
     }
    ],
@@ -3313,8 +3313,8 @@
     {
      "source": "Ahmed Kapappa",
      "predicate": "did the plumbing for",
-     "target": "Eva Bakpore",
-     "fact": "Ahmed Kapappa did the plumbing for Eva Bakpore",
+     "target": "Jenna Redgan",
+     "fact": "Ahmed Kapappa did the plumbing for Jenna Redgan",
      "exclusive": false,
      "valid_from": "2026-01-23"
     }
@@ -3350,7 +3350,7 @@
   },
   {
    "key": "r49",
-   "content": "Thomas Royvari rowed the coastal double with Henry Zaishen two summers running.",
+   "content": "Thomas Royvari rowed the coastal double with Rami Zaiwala two summers running.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
@@ -3361,7 +3361,7 @@
      "type": "person"
     },
     {
-     "name": "Henry Zaishen",
+     "name": "Rami Zaiwala",
      "type": "person"
     }
    ],
@@ -3369,8 +3369,8 @@
     {
      "source": "Thomas Royvari",
      "predicate": "rowed with",
-     "target": "Henry Zaishen",
-     "fact": "Thomas Royvari rowed with Henry Zaishen",
+     "target": "Rami Zaiwala",
+     "fact": "Thomas Royvari rowed with Rami Zaiwala",
      "exclusive": false,
      "valid_from": "2026-01-30"
     }
@@ -3406,7 +3406,7 @@
   },
   {
    "key": "n04",
-   "content": "Omar Raogan reported that the reflector in the lamp room cracked during the gale.",
+   "content": "Chloe Shashen reported that the reflector in the lamp room cracked during the gale.",
    "kind": "observation",
    "tags": [],
    "importance": 0.6,
@@ -3416,14 +3416,14 @@
   },
   {
    "key": "r50",
-   "content": "Henry Zaishen coaches the juniors that Anna Sridhar ferries to regattas.",
+   "content": "Rami Zaiwala coaches the juniors that Anna Sridhar ferries to regattas.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2026-02-06",
    "entities": [
     {
-     "name": "Henry Zaishen",
+     "name": "Rami Zaiwala",
      "type": "person"
     },
     {
@@ -3438,14 +3438,14 @@
   },
   {
    "key": "a50",
-   "content": "Henry Zaishen keeps the boats of the Orion Boat Club.",
+   "content": "Rami Zaiwala keeps the boats of the Orion Boat Club.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2026-02-07",
    "entities": [
     {
-     "name": "Henry Zaishen",
+     "name": "Rami Zaiwala",
      "type": "person"
     },
     {
@@ -3455,10 +3455,10 @@
    ],
    "relations": [
     {
-     "source": "Henry Zaishen",
+     "source": "Rami Zaiwala",
      "predicate": "maintains boats at",
      "target": "Orion Boat Club",
-     "fact": "Henry Zaishen maintains boats at Orion Boat Club",
+     "fact": "Rami Zaiwala maintains boats at Orion Boat Club",
      "exclusive": true,
      "valid_from": "2026-02-07"
     }
@@ -3466,27 +3466,27 @@
   },
   {
    "key": "u04n",
-   "content": "Klara Sandran is supervised by Henry Zaishen these days.",
+   "content": "Suki Bhatsai is supervised by Rami Zaiwala these days.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2026-02-09",
    "entities": [
     {
-     "name": "Klara Sandran",
+     "name": "Suki Bhatsai",
      "type": "person"
     },
     {
-     "name": "Henry Zaishen",
+     "name": "Rami Zaiwala",
      "type": "person"
     }
    ],
    "relations": [
     {
-     "source": "Klara Sandran",
+     "source": "Suki Bhatsai",
      "predicate": "reports to",
-     "target": "Henry Zaishen",
-     "fact": "Klara Sandran reports to Henry Zaishen",
+     "target": "Rami Zaiwala",
+     "fact": "Suki Bhatsai reports to Rami Zaiwala",
      "exclusive": true,
      "valid_from": "2026-02-09"
     }
@@ -3494,7 +3494,7 @@
   },
   {
    "key": "r51",
-   "content": "Anna Sridhar reads the regatta proofs for Henry Zaishen every February.",
+   "content": "Anna Sridhar reads the regatta proofs for Rami Zaiwala every February.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
@@ -3508,7 +3508,7 @@
      ]
     },
     {
-     "name": "Henry Zaishen",
+     "name": "Rami Zaiwala",
      "type": "person"
     }
    ],
@@ -3516,8 +3516,8 @@
     {
      "source": "Anna Sridhar",
      "predicate": "reads proofs for",
-     "target": "Henry Zaishen",
-     "fact": "Anna Sridhar reads proofs for Henry Zaishen",
+     "target": "Rami Zaiwala",
+     "fact": "Anna Sridhar reads proofs for Rami Zaiwala",
      "exclusive": false,
      "valid_from": "2026-02-13"
     }
@@ -3556,14 +3556,14 @@
   },
   {
    "key": "u11n",
-   "content": "Isha Shadhar is overseen by Ishan Kapappa for the kiln works.",
+   "content": "Charlotte Tamshah is overseen by Ishan Kapappa for the kiln works.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2026-02-17",
    "entities": [
     {
-     "name": "Isha Shadhar",
+     "name": "Charlotte Tamshah",
      "type": "person"
     },
     {
@@ -3575,30 +3575,30 @@
   },
   {
    "key": "r52",
-   "content": "Arun Tiwmani shares the lighthouse watch with Omar Raogan.",
+   "content": "Trisha Redbhai shares the lighthouse watch with Chloe Shashen.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2026-02-20",
    "entities": [
     {
-     "name": "Arun Tiwmani",
+     "name": "Trisha Redbhai",
      "type": "person"
     },
     {
-     "name": "Omar Raogan",
+     "name": "Chloe Shashen",
      "type": "person",
      "aliases": [
-      "Oma"
+      "Chl"
      ]
     }
    ],
    "relations": [
     {
-     "source": "Arun Tiwmani",
+     "source": "Trisha Redbhai",
      "predicate": "shares the watch with",
-     "target": "Omar Raogan",
-     "fact": "Arun Tiwmani shares the watch with Omar Raogan",
+     "target": "Chloe Shashen",
+     "fact": "Trisha Redbhai shares the watch with Chloe Shashen",
      "exclusive": false,
      "valid_from": "2026-02-20"
     }
@@ -3606,14 +3606,14 @@
   },
   {
    "key": "a52",
-   "content": "Arun Tiwmani rents a cottage in Milan Landing.",
+   "content": "Trisha Redbhai rents a cottage in Milan Landing.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2026-02-21",
    "entities": [
     {
-     "name": "Arun Tiwmani",
+     "name": "Trisha Redbhai",
      "type": "person"
     },
     {
@@ -3625,27 +3625,27 @@
   },
   {
    "key": "r53",
-   "content": "Rohan Sahzadeh buys rope and tar from Arun Tiwmani's chandlery.",
+   "content": "Fiona Jharao buys rope and tar from Trisha Redbhai's chandlery.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2026-02-27",
    "entities": [
     {
-     "name": "Rohan Sahzadeh",
+     "name": "Fiona Jharao",
      "type": "person"
     },
     {
-     "name": "Arun Tiwmani",
+     "name": "Trisha Redbhai",
      "type": "person"
     }
    ],
    "relations": [
     {
-     "source": "Rohan Sahzadeh",
+     "source": "Fiona Jharao",
      "predicate": "buys from",
-     "target": "Arun Tiwmani",
-     "fact": "Rohan Sahzadeh buys from Arun Tiwmani",
+     "target": "Trisha Redbhai",
+     "fact": "Fiona Jharao buys from Trisha Redbhai",
      "exclusive": false,
      "valid_from": "2026-02-27"
     }
@@ -3653,14 +3653,14 @@
   },
   {
    "key": "a53",
-   "content": "Rohan Sahzadeh runs the smokehouse at Kvarnbo harbour.",
+   "content": "Fiona Jharao runs the smokehouse at Kvarnbo harbour.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2026-02-28",
    "entities": [
     {
-     "name": "Rohan Sahzadeh",
+     "name": "Fiona Jharao",
      "type": "person"
     },
     {
@@ -3672,30 +3672,30 @@
   },
   {
    "key": "u01n",
-   "content": "Since the reorganisation Eva Bakpore reports to Aarohi Bankar.",
+   "content": "Since the reorganisation Jenna Redgan reports to Aria Bankar.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2026-03-02",
    "entities": [
     {
-     "name": "Eva Bakpore",
+     "name": "Jenna Redgan",
      "type": "person",
      "aliases": [
-      "Eva"
+      "Jen"
      ]
     },
     {
-     "name": "Aarohi Bankar",
+     "name": "Aria Bankar",
      "type": "person"
     }
    ],
    "relations": [
     {
-     "source": "Eva Bakpore",
+     "source": "Jenna Redgan",
      "predicate": "reports to",
-     "target": "Aarohi Bankar",
-     "fact": "Eva Bakpore reports to Aarohi Bankar",
+     "target": "Aria Bankar",
+     "fact": "Jenna Redgan reports to Aria Bankar",
      "exclusive": true,
      "valid_from": "2026-03-02"
     }
@@ -3703,30 +3703,30 @@
   },
   {
    "key": "r54",
-   "content": "Valentina Gargzai shares the delivery van with Daniel Gargzai on the north route.",
+   "content": "Rohan Gargzai shares the delivery van with Diego Gargzai on the north route.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2026-03-06",
    "entities": [
     {
-     "name": "Valentina Gargzai",
+     "name": "Rohan Gargzai",
      "type": "person"
     },
     {
-     "name": "Daniel Gargzai",
+     "name": "Diego Gargzai",
      "type": "person",
      "aliases": [
-      "Dan"
+      "Die"
      ]
     }
    ],
    "relations": [
     {
-     "source": "Valentina Gargzai",
+     "source": "Rohan Gargzai",
      "predicate": "shares a delivery van with",
-     "target": "Daniel Gargzai",
-     "fact": "Valentina Gargzai shares a delivery van with Daniel Gargzai",
+     "target": "Diego Gargzai",
+     "fact": "Rohan Gargzai shares a delivery van with Diego Gargzai",
      "exclusive": false,
      "valid_from": "2026-03-06"
     }
@@ -3734,14 +3734,14 @@
   },
   {
    "key": "a54",
-   "content": "Valentina Gargzai parks the courier van overnight in Ludhiana Haven.",
+   "content": "Rohan Gargzai parks the courier van overnight in Ludhiana Haven.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2026-03-07",
    "entities": [
     {
-     "name": "Valentina Gargzai",
+     "name": "Rohan Gargzai",
      "type": "person"
     },
     {
@@ -3751,10 +3751,10 @@
    ],
    "relations": [
     {
-     "source": "Valentina Gargzai",
+     "source": "Rohan Gargzai",
      "predicate": "parks overnight in",
      "target": "Ludhiana Haven",
-     "fact": "Valentina Gargzai parks overnight in Ludhiana Haven",
+     "fact": "Rohan Gargzai parks overnight in Ludhiana Haven",
      "exclusive": true,
      "valid_from": "2026-03-07"
     }
@@ -3772,27 +3772,27 @@
   },
   {
    "key": "u17n",
-   "content": "Cleo Prasingh answers to Henry Zaishen for the regatta broadcasts.",
+   "content": "Nyla Prasingh answers to Rami Zaiwala for the regatta broadcasts.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2026-03-16",
    "entities": [
     {
-     "name": "Cleo Prasingh",
+     "name": "Nyla Prasingh",
      "type": "person"
     },
     {
-     "name": "Henry Zaishen",
+     "name": "Rami Zaiwala",
      "type": "person"
     }
    ],
    "relations": [
     {
-     "source": "Cleo Prasingh",
+     "source": "Nyla Prasingh",
      "predicate": "reports to",
-     "target": "Henry Zaishen",
-     "fact": "Cleo Prasingh reports to Henry Zaishen",
+     "target": "Rami Zaiwala",
+     "fact": "Nyla Prasingh reports to Rami Zaiwala",
      "exclusive": true,
      "valid_from": "2026-03-16"
     }
@@ -3800,17 +3800,17 @@
   },
   {
    "key": "u07n",
-   "content": "Diego Mehappa answers to Charlie Sharao on the same committee now.",
+   "content": "Meera Mehappa answers to Charlie Sharao on the same committee now.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2026-03-24",
    "entities": [
     {
-     "name": "Diego Mehappa",
+     "name": "Meera Mehappa",
      "type": "person",
      "aliases": [
-      "Die"
+      "Mee"
      ]
     },
     {
@@ -3822,14 +3822,14 @@
   },
   {
    "key": "u18n",
-   "content": "Nyla Thaappa reports to Thomas Royvari for the glass catalogue.",
+   "content": "Mario Thaappa reports to Thomas Royvari for the glass catalogue.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2026-04-07",
    "entities": [
     {
-     "name": "Nyla Thaappa",
+     "name": "Mario Thaappa",
      "type": "person"
     },
     {
@@ -3839,10 +3839,10 @@
    ],
    "relations": [
     {
-     "source": "Nyla Thaappa",
+     "source": "Mario Thaappa",
      "predicate": "reports to",
      "target": "Thomas Royvari",
-     "fact": "Nyla Thaappa reports to Thomas Royvari",
+     "fact": "Mario Thaappa reports to Thomas Royvari",
      "exclusive": true,
      "valid_from": "2026-04-07"
     }
@@ -3850,21 +3850,21 @@
   },
   {
    "key": "u03n",
-   "content": "Ken Jaisri reports to Suresh Chanzai in the ferry yard now.",
+   "content": "Daniel Verani reports to Nakul Chanzai in the ferry yard now.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2026-04-14",
    "entities": [
     {
-     "name": "Ken Jaisri",
+     "name": "Daniel Verani",
      "type": "person",
      "aliases": [
-      "Ken"
+      "Dan"
      ]
     },
     {
-     "name": "Suresh Chanzai",
+     "name": "Nakul Chanzai",
      "type": "person"
     }
    ],
@@ -3872,7 +3872,7 @@
   },
   {
    "key": "n06",
-   "content": "Aria Bankar's scouts cleared the path down to the old quarry gate.",
+   "content": "Clara Bankar's scouts cleared the path down to the old quarry gate.",
    "kind": "event",
    "tags": [],
    "importance": 0.6,
@@ -3882,14 +3882,14 @@
   },
   {
    "key": "u08n",
-   "content": "Dora Sriwala is hired under Felix Garglal for the sawmill runs.",
+   "content": "Omar Sriwala is hired under Felix Garglal for the sawmill runs.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2026-05-04",
    "entities": [
     {
-     "name": "Dora Sriwala",
+     "name": "Omar Sriwala",
      "type": "person"
     },
     {
@@ -3899,10 +3899,10 @@
    ],
    "relations": [
     {
-     "source": "Dora Sriwala",
+     "source": "Omar Sriwala",
      "predicate": "reports to",
      "target": "Felix Garglal",
-     "fact": "Dora Sriwala reports to Felix Garglal",
+     "fact": "Omar Sriwala reports to Felix Garglal",
      "exclusive": true,
      "valid_from": "2026-05-04"
     }
@@ -3910,14 +3910,14 @@
   },
   {
    "key": "u13n",
-   "content": "Charlotte Chanzai answers to Thomas Royvari in the back list team.",
+   "content": "Isaac Chanzai answers to Thomas Royvari in the back list team.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2026-05-13",
    "entities": [
     {
-     "name": "Charlotte Chanzai",
+     "name": "Isaac Chanzai",
      "type": "person"
     },
     {
@@ -3927,10 +3927,10 @@
    ],
    "relations": [
     {
-     "source": "Charlotte Chanzai",
+     "source": "Isaac Chanzai",
      "predicate": "reports to",
      "target": "Thomas Royvari",
-     "fact": "Charlotte Chanzai reports to Thomas Royvari",
+     "fact": "Isaac Chanzai reports to Thomas Royvari",
      "exclusive": true,
      "valid_from": "2026-05-13"
     }
@@ -3938,14 +3938,14 @@
   },
   {
    "key": "u19n",
-   "content": "Mario Thaappa takes his orders from Anna Sridhar at the print works.",
+   "content": "Ivy Thaappa takes his orders from Anna Sridhar at the print works.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2026-05-19",
    "entities": [
     {
-     "name": "Mario Thaappa",
+     "name": "Ivy Thaappa",
      "type": "person"
     },
     {
@@ -3958,10 +3958,10 @@
    ],
    "relations": [
     {
-     "source": "Mario Thaappa",
+     "source": "Ivy Thaappa",
      "predicate": "reports to",
      "target": "Anna Sridhar",
-     "fact": "Mario Thaappa reports to Anna Sridhar",
+     "fact": "Ivy Thaappa reports to Anna Sridhar",
      "exclusive": true,
      "valid_from": "2026-05-19"
     }
@@ -3969,30 +3969,30 @@
   },
   {
    "key": "u05n",
-   "content": "Daniel Gargzai reports to Lucia Gargvari after the merger.",
+   "content": "Diego Gargzai reports to Naomi Gargvari after the merger.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2026-05-26",
    "entities": [
     {
-     "name": "Daniel Gargzai",
+     "name": "Diego Gargzai",
      "type": "person",
      "aliases": [
-      "Dan"
+      "Die"
      ]
     },
     {
-     "name": "Lucia Gargvari",
+     "name": "Naomi Gargvari",
      "type": "person"
     }
    ],
    "relations": [
     {
-     "source": "Daniel Gargzai",
+     "source": "Diego Gargzai",
      "predicate": "reports to",
-     "target": "Lucia Gargvari",
-     "fact": "Daniel Gargzai reports to Lucia Gargvari",
+     "target": "Naomi Gargvari",
+     "fact": "Diego Gargzai reports to Naomi Gargvari",
      "exclusive": true,
      "valid_from": "2026-05-26"
     }
@@ -4010,14 +4010,14 @@
   },
   {
    "key": "u06n",
-   "content": "Jenna Mehappa takes his orders from Ved Garglal since June 2026.",
+   "content": "Dora Mehappa takes his orders from Ved Garglal since June 2026.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2026-06-08",
    "entities": [
     {
-     "name": "Jenna Mehappa",
+     "name": "Dora Mehappa",
      "type": "person"
     },
     {
@@ -4027,10 +4027,10 @@
    ],
    "relations": [
     {
-     "source": "Jenna Mehappa",
+     "source": "Dora Mehappa",
      "predicate": "reports to",
      "target": "Ved Garglal",
-     "fact": "Jenna Mehappa reports to Ved Garglal",
+     "fact": "Dora Mehappa reports to Ved Garglal",
      "exclusive": true,
      "valid_from": "2026-06-08"
     }
@@ -4038,27 +4038,27 @@
   },
   {
    "key": "u20n",
-   "content": "Ivy Sodgari answers to Danny Mohchand for the instrument plates.",
+   "content": "Pranav Sodgari answers to Josh Mohchand for the instrument plates.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2026-06-10",
    "entities": [
     {
-     "name": "Ivy Sodgari",
+     "name": "Pranav Sodgari",
      "type": "person"
     },
     {
-     "name": "Danny Mohchand",
+     "name": "Josh Mohchand",
      "type": "person"
     }
    ],
    "relations": [
     {
-     "source": "Ivy Sodgari",
+     "source": "Pranav Sodgari",
      "predicate": "reports to",
-     "target": "Danny Mohchand",
-     "fact": "Ivy Sodgari reports to Danny Mohchand",
+     "target": "Josh Mohchand",
+     "fact": "Pranav Sodgari reports to Josh Mohchand",
      "exclusive": true,
      "valid_from": "2026-06-10"
     }
@@ -4066,14 +4066,14 @@
   },
   {
    "key": "u09n",
-   "content": "Meera Sriwala reports to Vidya Sodgari since the school year ended.",
+   "content": "Daniela Sriwala reports to Vidya Sodgari since the school year ended.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2026-06-19",
    "entities": [
     {
-     "name": "Meera Sriwala",
+     "name": "Daniela Sriwala",
      "type": "person"
     },
     {
@@ -4086,10 +4086,10 @@
    ],
    "relations": [
     {
-     "source": "Meera Sriwala",
+     "source": "Daniela Sriwala",
      "predicate": "reports to",
      "target": "Vidya Sodgari",
-     "fact": "Meera Sriwala reports to Vidya Sodgari",
+     "fact": "Daniela Sriwala reports to Vidya Sodgari",
      "exclusive": true,
      "valid_from": "2026-06-19"
     }
@@ -4097,14 +4097,14 @@
   },
   {
    "key": "u14n",
-   "content": "Nakul Tamchand takes orders from Anna Sridhar since the print works order.",
+   "content": "Mihir Tamchand takes orders from Anna Sridhar since the print works order.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2026-06-30",
    "entities": [
     {
-     "name": "Nakul Tamchand",
+     "name": "Mihir Tamchand",
      "type": "person"
     },
     {
@@ -4117,10 +4117,10 @@
    ],
    "relations": [
     {
-     "source": "Nakul Tamchand",
+     "source": "Mihir Tamchand",
      "predicate": "reports to",
      "target": "Anna Sridhar",
-     "fact": "Nakul Tamchand reports to Anna Sridhar",
+     "fact": "Mihir Tamchand reports to Anna Sridhar",
      "exclusive": true,
      "valid_from": "2026-06-30"
     }
@@ -4128,17 +4128,17 @@
   },
   {
    "key": "u10n",
-   "content": "Daniela Vohgari answers to Rory Yadgari on the slip rebuild.",
+   "content": "Guy Vohgari answers to Rory Yadgari on the slip rebuild.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2026-07-06",
    "entities": [
     {
-     "name": "Daniela Vohgari",
+     "name": "Guy Vohgari",
      "type": "person",
      "aliases": [
-      "Dan"
+      "Guy"
      ]
     },
     {
@@ -4148,10 +4148,10 @@
    ],
    "relations": [
     {
-     "source": "Daniela Vohgari",
+     "source": "Guy Vohgari",
      "predicate": "reports to",
      "target": "Rory Yadgari",
-     "fact": "Daniela Vohgari reports to Rory Yadgari",
+     "fact": "Guy Vohgari reports to Rory Yadgari",
      "exclusive": true,
      "valid_from": "2026-07-06"
     }
@@ -4169,27 +4169,27 @@
   },
   {
    "key": "u15n",
-   "content": "Isaac Tamchand reports to Arun Tiwmani for the chandlery deliveries.",
+   "content": "Iris Tamchand reports to Trisha Redbhai for the chandlery deliveries.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2026-07-18",
    "entities": [
     {
-     "name": "Isaac Tamchand",
+     "name": "Iris Tamchand",
      "type": "person"
     },
     {
-     "name": "Arun Tiwmani",
+     "name": "Trisha Redbhai",
      "type": "person"
     }
    ],
    "relations": [
     {
-     "source": "Isaac Tamchand",
+     "source": "Iris Tamchand",
      "predicate": "reports to",
-     "target": "Arun Tiwmani",
-     "fact": "Isaac Tamchand reports to Arun Tiwmani",
+     "target": "Trisha Redbhai",
+     "fact": "Iris Tamchand reports to Trisha Redbhai",
      "exclusive": true,
      "valid_from": "2026-07-18"
     }
@@ -4197,14 +4197,14 @@
   },
   {
    "key": "u12n",
-   "content": "Suresh Chanzai reports to Ahmed Kapappa at the heating works.",
+   "content": "Nakul Chanzai reports to Ahmed Kapappa at the heating works.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2026-08-10",
    "entities": [
     {
-     "name": "Suresh Chanzai",
+     "name": "Nakul Chanzai",
      "type": "person"
     },
     {
@@ -4214,10 +4214,10 @@
    ],
    "relations": [
     {
-     "source": "Suresh Chanzai",
+     "source": "Nakul Chanzai",
      "predicate": "reports to",
      "target": "Ahmed Kapappa",
-     "fact": "Suresh Chanzai reports to Ahmed Kapappa",
+     "fact": "Nakul Chanzai reports to Ahmed Kapappa",
      "exclusive": true,
      "valid_from": "2026-08-10"
     }
@@ -4225,27 +4225,27 @@
   },
   {
    "key": "u16n",
-   "content": "Mihir Chanwala is supervised by Rohan Sahzadeh at the smokehouse now.",
+   "content": "Jason Rajdhar is supervised by Fiona Jharao at the smokehouse now.",
    "kind": "fact",
    "tags": [],
    "importance": 0.6,
    "valid_from": "2026-08-24",
    "entities": [
     {
-     "name": "Mihir Chanwala",
+     "name": "Jason Rajdhar",
      "type": "person"
     },
     {
-     "name": "Rohan Sahzadeh",
+     "name": "Fiona Jharao",
      "type": "person"
     }
    ],
    "relations": [
     {
-     "source": "Mihir Chanwala",
+     "source": "Jason Rajdhar",
      "predicate": "reports to",
-     "target": "Rohan Sahzadeh",
-     "fact": "Mihir Chanwala reports to Rohan Sahzadeh",
+     "target": "Fiona Jharao",
+     "fact": "Jason Rajdhar reports to Fiona Jharao",
      "exclusive": true,
      "valid_from": "2026-08-24"
     }
@@ -4274,7 +4274,7 @@
  ],
  "queries": [
   {
-   "q": "Which skerry light does the person mentoring Eva Bakpore keep?",
+   "q": "Which skerry light does the person mentoring Jenna Redgan keep?",
    "category": "two-hop",
    "shape": "mentor->light",
    "expect": [
@@ -4285,10 +4285,10 @@
     "Marseille Haven"
    ],
    "k": 5,
-   "note": "r01 Eva mentored by Omar; a02 Omar keeps the light on Marseille Haven"
+   "note": "r01 Jenna mentored by Chloe; a02 Chloe keeps the light on Marseille Haven"
   },
   {
-   "q": "In which village does Omar Raogan's sister live?",
+   "q": "In which village does Chloe Shashen's sister live?",
    "category": "two-hop",
    "shape": "sibling->residence",
    "expect": [
@@ -4299,10 +4299,10 @@
     "Durban Quay"
    ],
    "k": 5,
-   "note": "r02 Omar's sister Ken; a03 Ken lives in Durban Quay"
+   "note": "r02 Chloe's sister Daniel; a03 Daniel lives in Durban Quay"
   },
   {
-   "q": "Which instrument does the craftsman who trained Ken Jaisri play?",
+   "q": "Which instrument does the craftsman who trained Daniel Verani play?",
    "category": "two-hop",
    "shape": "apprentice->instrument",
    "expect": [
@@ -4313,10 +4313,10 @@
     "Raipur recorder"
    ],
    "k": 5,
-   "note": "r03 Ken apprenticed to Klara; a04 Klara plays Raipur recorder"
+   "note": "r03 Daniel apprenticed to Suki; a04 Suki plays Raipur recorder"
   },
   {
-   "q": "Where does the pharmacist who shares Klara Sandran's workshop dispense?",
+   "q": "Where does the pharmacist who shares Suki Bhatsai's workshop dispense?",
    "category": "two-hop",
    "shape": "co-tenant->workplace",
    "expect": [
@@ -4327,10 +4327,10 @@
     "Halo Apotek"
    ],
    "k": 5,
-   "note": "r04 Klara shares a workshop with Daniel; a05 Daniel at Halo Apotek"
+   "note": "r04 Suki shares a workshop with Diego; a05 Diego at Halo Apotek"
   },
   {
-   "q": "At which farm does the man on Daniel Gargzai's bread round keep his hives?",
+   "q": "At which farm does the man on Diego Gargzai's bread round keep his hives?",
    "category": "two-hop",
    "shape": "bread-round->hives",
    "expect": [
@@ -4341,10 +4341,10 @@
     "Solstice Herb Farm"
    ],
    "k": 5,
-   "note": "r05 Daniel delivers to Jenna; a06 Jenna keeps hives at Solstice"
+   "note": "r05 Diego delivers to Dora; a06 Dora keeps hives at Solstice"
   },
   {
-   "q": "What bakery does the broker who insures Jenna Mehappa run?",
+   "q": "What bakery does the broker who insures Dora Mehappa run?",
    "category": "two-hop",
    "shape": "insurer->bakery",
    "expect": [
@@ -4355,10 +4355,10 @@
     "Saltkvarn Bakery"
    ],
    "k": 5,
-   "note": "r06 Jenna insured by Diego; a07 Diego runs Saltkvarn Bakery"
+   "note": "r06 Dora insured by Meera; a07 Meera runs Saltkvarn Bakery"
   },
   {
-   "q": "Which harbour does the harbour-kiosk keeper that Diego Mehappa bakes for moor in?",
+   "q": "Which harbour does the harbour-kiosk keeper that Meera Mehappa bakes for moor in?",
    "category": "two-hop",
    "shape": "customer->mooring",
    "expect": [
@@ -4369,10 +4369,10 @@
     "Bern Haven"
    ],
    "k": 5,
-   "note": "r07 Diego bakes for Dora; a08 Dora moors at Bern Haven"
+   "note": "r07 Meera bakes for Omar; a08 Omar moors at Bern Haven"
   },
   {
-   "q": "Which clinic employs the nurse who fishes with Dora Sriwala?",
+   "q": "Which clinic employs the nurse who fishes with Omar Sriwala?",
    "category": "two-hop",
    "shape": "fishing-partner->clinic",
    "expect": [
@@ -4383,10 +4383,10 @@
     "Vesper Clinic"
    ],
    "k": 5,
-   "note": "r08 Dora fishes with Meera; a09 Meera works at Vesper Clinic"
+   "note": "r08 Omar fishes with Daniela; a09 Daniela works at Vesper Clinic"
   },
   {
-   "q": "Which chart maker pays the nurse looking after Daniela Vohgari?",
+   "q": "Which chart maker pays the nurse looking after Guy Vohgari?",
    "category": "two-hop",
    "shape": "carer->employer",
    "expect": [
@@ -4397,10 +4397,10 @@
     "Initech Cartography"
    ],
    "k": 5,
-   "note": "r09 Meera cares for Daniela; a10 Daniela works for Initech Cartography"
+   "note": "r09 Daniela cares for Guy; a10 Guy works for Initech Cartography"
   },
   {
-   "q": "In which town does the cartographer working beside Daniela Vohgari keep a letterpress?",
+   "q": "In which town does the cartographer working beside Guy Vohgari keep a letterpress?",
    "category": "two-hop",
    "shape": "colleague->studio-town",
    "expect": [
@@ -4411,10 +4411,10 @@
     "Stuttgart Haven"
    ],
    "k": 5,
-   "note": "r10 Daniela draws charts with Guy; a11 Guy keeps a studio in Stuttgart Haven"
+   "note": "r10 Guy draws charts with Aarohi; a11 Aarohi keeps a studio in Stuttgart Haven"
   },
   {
-   "q": "For which survey company does the translator on Guy Sodgari's crew analyse data?",
+   "q": "For which survey company does the translator on Aarohi Sodgari's crew analyse data?",
    "category": "two-hop",
    "shape": "translator->employer",
    "expect": [
@@ -4425,10 +4425,10 @@
     "Nova Hydrographic Survey"
    ],
    "k": 5,
-   "note": "r11 Guy translates for Aarohi; a12 Aarohi works for Nova"
+   "note": "r11 Aarohi translates for Aria; a12 Aria works for Nova"
   },
   {
-   "q": "Which scout group does the fellow grant-panellist of Aarohi Bankar lead?",
+   "q": "Which scout group does the fellow grant-panellist of Aria Bankar lead?",
    "category": "two-hop",
    "shape": "panel-colleague->club",
    "expect": [
@@ -4439,10 +4439,10 @@
     "Wayne Scout Group"
    ],
    "k": 5,
-   "note": "r12 Aarohi shares a panel with Aria; a13 Aria leads Wayne"
+   "note": "r12 Aria shares a panel with Clara; a13 Clara leads Wayne"
   },
   {
-   "q": "Which garden does the biology teacher of Clara Deshvari curate?",
+   "q": "Which garden does the biology teacher of Vijay Deshvari curate?",
    "category": "two-hop",
    "shape": "teacher->garden",
    "expect": [
@@ -4453,10 +4453,10 @@
     "Sälgen Botanical Garden"
    ],
    "k": 5,
-   "note": "r13 Aria taught Clara; a14 Aria curates Sälgen Botanical Garden"
+   "note": "r13 Clara taught Vijay; a14 Clara curates Sälgen Botanical Garden"
   },
   {
-   "q": "What is the boat sailed by the nephew of Clara Deshvari called?",
+   "q": "What is the boat sailed by the nephew of Vijay Deshvari called?",
    "category": "two-hop",
    "shape": "aunt->boat",
    "expect": [
@@ -4467,10 +4467,10 @@
     "Nässla"
    ],
    "k": 5,
-   "note": "r14 Clara is Vijay's aunt... a15 Vijay sails Nässla (chain inverted: r14 names Clara+Vijay)"
+   "note": "r14 Vijay is Suresh's aunt... a15 Suresh sails Nässla (chain inverted: r14 names Vijay+Suresh)"
   },
   {
-   "q": "Which town is home to the harbourmaster that Vijay Deshvari lodges with?",
+   "q": "Which town is home to the harbourmaster that Suresh Deshvari lodges with?",
    "category": "two-hop",
    "shape": "landlord->town",
    "expect": [
@@ -4481,10 +4481,10 @@
     "Minsk Landing"
    ],
    "k": 5,
-   "note": "r15 Vijay lodges with Isha; a16 Isha lives in Minsk Landing"
+   "note": "r15 Suresh lodges with Charlotte; a16 Charlotte lives in Minsk Landing"
   },
   {
-   "q": "Which ferry company does the pilot whom Isha Shadhar trained work for?",
+   "q": "Which ferry company does the pilot whom Charlotte Tamshah trained work for?",
    "category": "two-hop",
    "shape": "trainer->employer",
    "expect": [
@@ -4495,10 +4495,10 @@
     "Halo Ferry Line"
    ],
    "k": 5,
-   "note": "r16 Isha trained Suresh; a17 Suresh works for Halo Ferry Line"
+   "note": "r16 Charlotte trained Nakul; a17 Nakul works for Halo Ferry Line"
   },
   {
-   "q": "Where does the woman married to Suresh Chanzai keep her reading room open?",
+   "q": "Where does the woman married to Nakul Chanzai keep her reading room open?",
    "category": "two-hop",
    "shape": "spouse->venue",
    "expect": [
@@ -4509,10 +4509,10 @@
     "Tallinn reading room"
    ],
    "k": 5,
-   "note": "r17 Suresh married to Charlotte; a18 Charlotte runs the Tallinn reading room"
+   "note": "r17 Nakul married to Isaac; a18 Isaac runs the Tallinn reading room"
   },
   {
-   "q": "Which fish hall does the cook supervised by Charlotte Chanzai work in?",
+   "q": "Which fish hall does the cook supervised by Isaac Chanzai work in?",
    "category": "two-hop",
    "shape": "supervisor->workplace",
    "expect": [
@@ -4523,10 +4523,10 @@
     "Helix Fish Hall"
    ],
    "k": 5,
-   "note": "r18 Charlotte supervises Nakul; a19 Nakul cooks at Helix Fish Hall"
+   "note": "r18 Isaac supervises Mihir; a19 Mihir cooks at Helix Fish Hall"
   },
   {
-   "q": "Where was the deckhand who shares Nakul Tamchand's galley shift born?",
+   "q": "Where was the deckhand who shares Mihir Tamchand's galley shift born?",
    "category": "two-hop",
    "shape": "shift-mate->birthplace",
    "expect": [
@@ -4537,10 +4537,10 @@
     "Johannesburg Sound"
    ],
    "k": 5,
-   "note": "r19 Nakul shares the galley with Isaac; a20 Isaac born in Johannesburg Sound"
+   "note": "r19 Mihir shares the galley with Iris; a20 Iris born in Johannesburg Sound"
   },
   {
-   "q": "Which school does the diver Isaac Tamchand crews for teach for?",
+   "q": "Which school does the diver Iris Tamchand crews for teach for?",
    "category": "two-hop",
    "shape": "crew-boss->school",
    "expect": [
@@ -4551,10 +4551,10 @@
     "Harbor Diving School"
    ],
    "k": 5,
-   "note": "r20 Isaac crews for Mihir; a21 Mihir teaches for Harbor"
+   "note": "r20 Iris crews for Jason; a21 Jason teaches for Harbor"
   },
   {
-   "q": "At which institute does Mihir Chanwala's business partner hold a research post?",
+   "q": "At which institute does Jason Rajdhar's business partner hold a research post?",
    "category": "two-hop",
    "shape": "partner->institute",
    "expect": [
@@ -4565,10 +4565,10 @@
     "Halo Marine Institute"
    ],
    "k": 5,
-   "note": "r21 Mihir co-owns with Iris; a22 Iris at Halo Marine Institute"
+   "note": "r21 Jason co-owns with Cleo; a22 Cleo at Halo Marine Institute"
   },
   {
-   "q": "Where does the operator whose reports Iris Prasingh reviews keep the transmitter?",
+   "q": "Where does the operator whose reports Cleo Prasingh reviews keep the transmitter?",
    "category": "two-hop",
    "shape": "reviewer->station",
    "expect": [
@@ -4579,10 +4579,10 @@
     "Morkullan Observatory"
    ],
    "k": 5,
-   "note": "r22 Iris reviews Cleo's reports; a23 Cleo at Morkullan Observatory"
+   "note": "r22 Cleo reviews Nyla's reports; a23 Nyla at Morkullan Observatory"
   },
   {
-   "q": "Which glassworks does the blower sharing Cleo Prasingh's storm watch work at?",
+   "q": "Which glassworks does the blower sharing Nyla Prasingh's storm watch work at?",
    "category": "two-hop",
    "shape": "watch-mate->glassworks",
    "expect": [
@@ -4593,10 +4593,10 @@
     "Cyberdyne Glassworks"
    ],
    "k": 5,
-   "note": "r23 Cleo shares the watch with Nyla; a24 Nyla at Cyberdyne Glassworks"
+   "note": "r23 Nyla shares the watch with Mario; a24 Mario at Cyberdyne Glassworks"
   },
   {
-   "q": "Where does the sailmaker who fires in Nyla Thaappa's kiln work?",
+   "q": "Where does the sailmaker who fires in Mario Thaappa's kiln work?",
    "category": "two-hop",
    "shape": "kiln-mate->loft",
    "expect": [
@@ -4607,10 +4607,10 @@
     "Onyx Sailmakers"
    ],
    "k": 5,
-   "note": "r24 Nyla shares a kiln with Mario; a25 Mario at Onyx Sailmakers"
+   "note": "r24 Mario shares a kiln with Ivy; a25 Ivy at Onyx Sailmakers"
   },
   {
-   "q": "Which parish does the printer whose press covers Mario Thaappa stitches work out of?",
+   "q": "Which parish does the printer whose press covers Ivy Thaappa stitches work out of?",
    "category": "two-hop",
    "shape": "stitch-client->parish",
    "expect": [
@@ -4621,10 +4621,10 @@
     "Toulouse Reach"
    ],
    "k": 5,
-   "note": "r25 Mario stitches for Ivy; a26 Ivy presses in Toulouse Reach"
+   "note": "r25 Ivy stitches for Pranav; a26 Pranav presses in Toulouse Reach"
   },
   {
-   "q": "Which rowing club does the cox that Ivy Sodgari prints for serve?",
+   "q": "Which rowing club does the cox that Pranav Sodgari prints for serve?",
    "category": "two-hop",
    "shape": "print-client->club",
    "expect": [
@@ -4635,10 +4635,10 @@
     "Halo Rowing Club"
    ],
    "k": 5,
-   "note": "r26 Ivy prints for Pranav; a27 Pranav coxes Halo Rowing Club"
+   "note": "r26 Pranav prints for Danny; a27 Danny coxes Halo Rowing Club"
   },
   {
-   "q": "Which workshop does the restorer whose harpsichord Pranav Yadgari tunes rent a bench at?",
+   "q": "Which workshop does the restorer whose harpsichord Danny Yadgari tunes rent a bench at?",
    "category": "two-hop",
    "shape": "tuning-client->bench",
    "expect": [
@@ -4649,10 +4649,10 @@
     "Torvik Instrument Workshop"
    ],
    "k": 5,
-   "note": "r27 Pranav tunes for Danny; a28 Danny rents a bench at Torvik"
+   "note": "r27 Danny tunes for Josh; a28 Josh rents a bench at Torvik"
   },
   {
-   "q": "Behind which hotel does the cheese seller whose finds Danny Mohchand restores trade on Saturdays?",
+   "q": "Behind which hotel does the cheese seller whose finds Josh Mohchand restores trade on Saturdays?",
    "category": "two-hop",
    "shape": "find-source->market",
    "expect": [
@@ -4663,10 +4663,10 @@
     "Fjordlyckan Hotel"
    ],
    "k": 5,
-   "note": "r28 Danny restores for Josh; a29 Josh trades behind Fjordlyckan Hotel"
+   "note": "r28 Josh restores for Ruhi; a29 Ruhi trades behind Fjordlyckan Hotel"
   },
   {
-   "q": "At which co-op is the inspector on Josh Mohchand's cheese round stationed?",
+   "q": "At which co-op is the inspector on Ruhi Mohchand's cheese round stationed?",
    "category": "two-hop",
    "shape": "cheese-round->coop",
    "expect": [
@@ -4677,10 +4677,10 @@
     "Opal Fish Co-op"
    ],
    "k": 5,
-   "note": "r29 Josh delivers to Ruhi; a30 Ruhi at Opal Fish Co-op"
+   "note": "r29 Ruhi delivers to Raj; a30 Raj at Opal Fish Co-op"
   },
   {
-   "q": "Where does the roofer whose catch Ruhi Trisingh inspects store his ladders?",
+   "q": "Where does the roofer whose catch Raj Trisingh inspects store his ladders?",
    "category": "two-hop",
    "shape": "inspectee->gear",
    "expect": [
@@ -4691,10 +4691,10 @@
     "Munich Cove"
    ],
    "k": 5,
-   "note": "r30 Ruhi inspects Raj's catch; a31 Raj keeps gear in Munich Cove"
+   "note": "r30 Raj inspects Alma's catch; a31 Alma keeps gear in Munich Cove"
   },
   {
-   "q": "What is the name of the café run by the woman Raj Trisingh boards with?",
+   "q": "What is the name of the café run by the woman Alma Trisingh boards with?",
    "category": "two-hop",
    "shape": "landlady->cafe",
    "expect": [
@@ -4705,10 +4705,10 @@
     "Onyx pier café"
    ],
    "k": 5,
-   "note": "r31 Raj boards with Zara; a32 Zara runs the Onyx pier café"
+   "note": "r31 Alma boards with Aadhya; a32 Aadhya runs the Onyx pier café"
   },
   {
-   "q": "Where is the customs officer who supplies Zara Sriappa's café posted?",
+   "q": "Where is the customs officer who supplies Aadhya Agarsri's café posted?",
    "category": "two-hop",
    "shape": "supplier->post",
    "expect": [
@@ -4719,10 +4719,10 @@
     "Norrvik harbour"
    ],
    "k": 5,
-   "note": "r32 Zara buys from Alma; a33 Alma posted at Norrvik harbour"
+   "note": "r32 Aadhya buys from Lucia; a33 Lucia posted at Norrvik harbour"
   },
   {
-   "q": "Which brewery does the accountant related to Alma Gargvari audit?",
+   "q": "Which brewery does the accountant related to Lucia Gargvari audit?",
    "category": "two-hop",
    "shape": "in-law->brewery",
    "expect": [
@@ -4733,10 +4733,10 @@
     "Sänka Brewery"
    ],
    "k": 5,
-   "note": "r33 Alma is Lucia's brother-in-law; a34 Lucia audits Sänka Brewery"
+   "note": "r33 Lucia is Naomi's brother-in-law; a34 Naomi audits Sänka Brewery"
   },
   {
-   "q": "Which shipping line holds the ticket of the skipper whose books Lucia Gargvari keeps?",
+   "q": "Which shipping line holds the ticket of the skipper whose books Naomi Gargvari keeps?",
    "category": "two-hop",
    "shape": "bookkeeping-client->line",
    "expect": [
@@ -4747,10 +4747,10 @@
     "Vindkast Shipping"
    ],
    "k": 5,
-   "note": "r34 Lucia keeps books for Eric; a35 Eric has a ticket with Vindkast Shipping"
+   "note": "r34 Naomi keeps books for Avani; a35 Avani has a ticket with Vindkast Shipping"
   },
   {
-   "q": "At which quarry does the chemist sailing convoys with Eric Manzadeh run the lab?",
+   "q": "At which quarry does the chemist sailing convoys with Avani Zaibhai run the lab?",
    "category": "two-hop",
    "shape": "convoy-mate->quarry",
    "expect": [
@@ -4761,10 +4761,10 @@
     "Pulsar Quarry"
    ],
    "k": 5,
-   "note": "r35 Eric sails with Naomi; a36 Naomi at Pulsar Quarry"
+   "note": "r35 Avani sails with Eamon; a36 Eamon at Pulsar Quarry"
   },
   {
-   "q": "In which village does the blacksmith engaged to Naomi Tankumar keep his forge?",
+   "q": "In which village does the blacksmith engaged to Eamon Tankumar keep his forge?",
    "category": "two-hop",
    "shape": "fiance->forge",
    "expect": [
@@ -4775,10 +4775,10 @@
     "Barcelona Landing"
    ],
    "k": 5,
-   "note": "r36 Naomi engaged to Eamon; a37 Eamon forges in Barcelona Landing"
+   "note": "r36 Eamon engaged to Pedro; a37 Pedro forges in Barcelona Landing"
   },
   {
-   "q": "Which mill houses the loom of the conservator whose frames Eamon Tankumar forges?",
+   "q": "Which mill houses the loom of the conservator whose frames Pedro Tankumar forges?",
    "category": "two-hop",
    "shape": "forge-client->mill",
    "expect": [
@@ -4789,10 +4789,10 @@
     "Byske Weaving Mill"
    ],
    "k": 5,
-   "note": "r37 Eamon forges for Pedro; a38 Pedro at Byske Weaving Mill"
+   "note": "r37 Pedro forges for Eric; a38 Eric at Byske Weaving Mill"
   },
   {
-   "q": "Beside which village's bus stop does the mechanic sharing Pedro Deshram's studio work?",
+   "q": "Beside which village's bus stop does the mechanic sharing Eric Deshram's studio work?",
    "category": "two-hop",
    "shape": "studio-mate->workshop",
    "expect": [
@@ -4803,7 +4803,7 @@
     "Zurich Quay"
    ],
    "k": 5,
-   "note": "r38 Pedro shares a studio with Stefan; a39 Stefan's workshop in Zurich Quay"
+   "note": "r38 Eric shares a studio with Stefan; a39 Stefan's workshop in Zurich Quay"
   },
   {
    "q": "Which rescue service does the ferrywoman whose bicycles Stefan Deshram repairs skipper for?",
@@ -4904,7 +4904,7 @@
    "note": "r46 Rory checks pours with Ishan; a47 Ishan fires at Beacon Sawmill"
   },
   {
-   "q": "In which village does the sister of the man who mentors Eva Bakpore live?",
+   "q": "In which village does the sister of the man who mentors Jenna Redgan live?",
    "category": "three-hop",
    "shape": "mentor-sister-residence",
    "expect": [
@@ -4916,10 +4916,10 @@
     "Durban Quay"
    ],
    "k": 5,
-   "note": "Eva -mentored by-> Omar -brother of-> Ken -> Durban Quay"
+   "note": "Jenna -mentored by-> Chloe -brother of-> Daniel -> Durban Quay"
   },
   {
-   "q": "What does the apprentice of Omar Raogan's brother play?",
+   "q": "What does the apprentice of Chloe Shashen's brother play?",
    "category": "three-hop",
    "shape": "brother-apprentice-instrument",
    "expect": [
@@ -4931,10 +4931,10 @@
     "Raipur recorder"
    ],
    "k": 5,
-   "note": "Omar -brother-> Ken -apprenticed to-> Klara -> Raipur recorder"
+   "note": "Chloe -brother-> Daniel -apprenticed to-> Suki -> Raipur recorder"
   },
   {
-   "q": "Where is the workshop partner of the man Ken Jaisri trained employed?",
+   "q": "Where is the workshop partner of the man Daniel Verani trained employed?",
    "category": "three-hop",
    "shape": "trainee-partner-workplace",
    "expect": [
@@ -4946,10 +4946,10 @@
     "Halo Apotek"
    ],
    "k": 5,
-   "note": "Ken -apprenticed to-> Klara -workshop-> Daniel -> Halo Apotek"
+   "note": "Daniel -apprenticed to-> Suki -workshop-> Diego -> Halo Apotek"
   },
   {
-   "q": "Which farm do the hives of the bread man of Klara Sandran's workshop partner sit at?",
+   "q": "Which farm do the hives of the bread man of Suki Bhatsai's workshop partner sit at?",
    "category": "three-hop",
    "shape": "partner-round-farm",
    "expect": [
@@ -4961,10 +4961,10 @@
     "Solstice Herb Farm"
    ],
    "k": 5,
-   "note": "Klara -workshop-> Daniel -bread round-> Jenna -> Solstice"
+   "note": "Suki -workshop-> Diego -bread round-> Dora -> Solstice"
   },
   {
-   "q": "What does the insurer of the man on Daniel Gargzai's bread round run?",
+   "q": "What does the insurer of the man on Diego Gargzai's bread round run?",
    "category": "three-hop",
    "shape": "round-insurer-bakery",
    "expect": [
@@ -4976,10 +4976,10 @@
     "Saltkvarn Bakery"
    ],
    "k": 5,
-   "note": "Daniel -delivers to-> Jenna -insured by-> Diego -> Saltkvarn Bakery"
+   "note": "Diego -delivers to-> Dora -insured by-> Meera -> Saltkvarn Bakery"
   },
   {
-   "q": "Which harbour does the kiosk owner supplied by the broker of Jenna Mehappa moor in?",
+   "q": "Which harbour does the kiosk owner supplied by the broker of Dora Mehappa moor in?",
    "category": "three-hop",
    "shape": "insured-broker-customer",
    "expect": [
@@ -4991,10 +4991,10 @@
     "Bern Haven"
    ],
    "k": 5,
-   "note": "Jenna -insured by-> Diego -bakes for-> Dora -> Bern Haven"
+   "note": "Dora -insured by-> Meera -bakes for-> Omar -> Bern Haven"
   },
   {
-   "q": "Which clinic does the nurse of the fisherman whom Diego Mehappa supplies work at?",
+   "q": "Which clinic does the nurse of the fisherman whom Meera Mehappa supplies work at?",
    "category": "three-hop",
    "shape": "bake-client-fisher-clinic",
    "expect": [
@@ -5006,10 +5006,10 @@
     "Vesper Clinic"
    ],
    "k": 5,
-   "note": "Diego -bakes for-> Dora -fishes with-> Meera -> Vesper Clinic"
+   "note": "Meera -bakes for-> Omar -fishes with-> Daniela -> Vesper Clinic"
   },
   {
-   "q": "Who employs the patient that the fishing partner of Dora Sriwala looks after?",
+   "q": "Who employs the patient that the fishing partner of Omar Sriwala looks after?",
    "category": "three-hop",
    "shape": "fisher-carer-employer",
    "expect": [
@@ -5021,10 +5021,10 @@
     "Initech Cartography"
    ],
    "k": 5,
-   "note": "Dora -fishes with-> Meera -cares for-> Daniela -> Initech Cartography"
+   "note": "Omar -fishes with-> Daniela -cares for-> Guy -> Initech Cartography"
   },
   {
-   "q": "In which town does the colleague of the man nursed by Meera Sriwala keep a studio?",
+   "q": "In which town does the colleague of the man nursed by Daniela Sriwala keep a studio?",
    "category": "three-hop",
    "shape": "carer-colleague-town",
    "expect": [
@@ -5036,10 +5036,10 @@
     "Stuttgart Haven"
    ],
    "k": 5,
-   "note": "Meera -cares for-> Daniela -draws charts with-> Guy -> Stuttgart Haven"
+   "note": "Daniela -cares for-> Guy -draws charts with-> Aarohi -> Stuttgart Haven"
   },
   {
-   "q": "Which survey firm does the grant panellist working with the translator of Daniela Vohgari work for?",
+   "q": "Which survey firm does the grant panellist working with the translator of Guy Vohgari work for?",
    "category": "three-hop",
    "shape": "chart-colleague-priya-employer",
    "expect": [
@@ -5051,10 +5051,10 @@
     "Nova Hydrographic Survey"
    ],
    "k": 5,
-   "note": "Daniela -charts with-> Guy -translates for-> Aarohi -> Nova"
+   "note": "Guy -charts with-> Aarohi -translates for-> Aria -> Nova"
   },
   {
-   "q": "Which scout group is led by the panellist sitting beside the translator Guy Sodgari works with?",
+   "q": "Which scout group is led by the panellist sitting beside the translator Aarohi Sodgari works with?",
    "category": "three-hop",
    "shape": "translator-client-panel-club",
    "expect": [
@@ -5066,10 +5066,10 @@
     "Wayne Scout Group"
    ],
    "k": 5,
-   "note": "Guy -translates for-> Aarohi -panel-> Aria -> Wayne"
+   "note": "Aarohi -translates for-> Aria -panel-> Clara -> Wayne"
   },
   {
-   "q": "Which garden does the teacher of the panellist Aria Bankar's pupil curate?",
+   "q": "Which garden does the teacher of the panellist Clara Bankar's pupil curate?",
    "category": "three-hop",
    "shape": "panel-pupil-garden",
    "expect": [
@@ -5081,10 +5081,10 @@
     "Sälgen Botanical Garden"
    ],
    "k": 5,
-   "note": "Aarohi -panel-> Aria -taught-> Clara -> Sälgen Botanical Garden"
+   "note": "Aria -panel-> Clara -taught-> Vijay -> Sälgen Botanical Garden"
   },
   {
-   "q": "What is the boat of the nephew of the biology teacher who taught Clara Deshvari called?",
+   "q": "What is the boat of the nephew of the biology teacher who taught Vijay Deshvari called?",
    "category": "three-hop",
    "shape": "teacher-aunt-nephew-boat",
    "expect": [
@@ -5096,10 +5096,10 @@
     "Nässla"
    ],
    "k": 5,
-   "note": "Aria -taught-> Clara -aunt of-> Vijay -> Nässla"
+   "note": "Clara -taught-> Vijay -aunt of-> Suresh -> Nässla"
   },
   {
-   "q": "In which town does the lodger of the aunt of Vijay Deshvari live?",
+   "q": "In which town does the lodger of the aunt of Suresh Deshvari live?",
    "category": "three-hop",
    "shape": "aunt-lodger-town",
    "expect": [
@@ -5111,10 +5111,10 @@
     "Minsk Landing"
    ],
    "k": 5,
-   "note": "Clara -aunt of-> Vijay -lodges with-> Isha -> Minsk Landing"
+   "note": "Vijay -aunt of-> Suresh -lodges with-> Charlotte -> Minsk Landing"
   },
   {
-   "q": "Which ferry line does the pilot trained by the woman Vijay Deshvari lodges with work for?",
+   "q": "Which ferry line does the pilot trained by the woman Suresh Deshvari lodges with work for?",
    "category": "three-hop",
    "shape": "lodger-trainee-line",
    "expect": [
@@ -5126,10 +5126,10 @@
     "Halo Ferry Line"
    ],
    "k": 5,
-   "note": "Vijay -lodges with-> Isha -trained-> Suresh -> Halo Ferry Line"
+   "note": "Suresh -lodges with-> Charlotte -trained-> Nakul -> Halo Ferry Line"
   },
   {
-   "q": "Where does the wife of the engine fitter trained by Isha Shadhar keep the reading room?",
+   "q": "Where does the wife of the engine fitter trained by Charlotte Tamshah keep the reading room?",
    "category": "three-hop",
    "shape": "pilot-fitter-wife-room",
    "expect": [
@@ -5141,10 +5141,10 @@
     "Tallinn reading room"
    ],
    "k": 5,
-   "note": "Isha -trained-> Suresh -married to-> Charlotte -> Tallinn reading room"
+   "note": "Charlotte -trained-> Nakul -married to-> Isaac -> Tallinn reading room"
   },
   {
-   "q": "Which fish hall does the cook supervised by the wife of Suresh Chanzai work in?",
+   "q": "Which fish hall does the cook supervised by the wife of Nakul Chanzai work in?",
    "category": "three-hop",
    "shape": "fitter-wife-cook-hall",
    "expect": [
@@ -5156,10 +5156,10 @@
     "Helix Fish Hall"
    ],
    "k": 5,
-   "note": "Suresh -married to-> Charlotte -supervises-> Nakul -> Helix Fish Hall"
+   "note": "Nakul -married to-> Isaac -supervises-> Mihir -> Helix Fish Hall"
   },
   {
-   "q": "Where was the galley partner of the cook that Charlotte Chanzai supervises born?",
+   "q": "Where was the galley partner of the cook that Isaac Chanzai supervises born?",
    "category": "three-hop",
    "shape": "supervisee-galley-birth",
    "expect": [
@@ -5171,10 +5171,10 @@
     "Johannesburg Sound"
    ],
    "k": 5,
-   "note": "Charlotte -supervises-> Nakul -galley-> Isaac -> Johannesburg Sound"
+   "note": "Isaac -supervises-> Mihir -galley-> Iris -> Johannesburg Sound"
   },
   {
-   "q": "Which school does the dive boss of the deckhand sharing Nakul Tamchand's shift teach for?",
+   "q": "Which school does the dive boss of the deckhand sharing Mihir Tamchand's shift teach for?",
    "category": "three-hop",
    "shape": "galley-crew-school",
    "expect": [
@@ -5186,10 +5186,10 @@
     "Harbor Diving School"
    ],
    "k": 5,
-   "note": "Nakul -galley-> Isaac -crews for-> Mihir -> Harbor Diving School"
+   "note": "Mihir -galley-> Iris -crews for-> Jason -> Harbor Diving School"
   },
   {
-   "q": "At which institute does the business partner of Isaac Tamchand's dive boss hold a post?",
+   "q": "At which institute does the business partner of Iris Tamchand's dive boss hold a post?",
    "category": "three-hop",
    "shape": "crew-owner-partner",
    "expect": [
@@ -5201,10 +5201,10 @@
     "Halo Marine Institute"
    ],
    "k": 5,
-   "note": "Isaac -crews for-> Mihir -co-owns-> Iris -> Halo Marine Institute"
+   "note": "Iris -crews for-> Jason -co-owns-> Cleo -> Halo Marine Institute"
   },
   {
-   "q": "Where does the operator whose reports the co-owner of Mihir Chanwala's school reviews keep the transmitter?",
+   "q": "Where does the operator whose reports the co-owner of Jason Rajdhar's school reviews keep the transmitter?",
    "category": "three-hop",
    "shape": "partner-review-report",
    "expect": [
@@ -5216,10 +5216,10 @@
     "Morkullan Observatory"
    ],
    "k": 5,
-   "note": "Mihir -co-owns-> Iris -reviews-> Cleo -> Morkullan Observatory"
+   "note": "Jason -co-owns-> Cleo -reviews-> Nyla -> Morkullan Observatory"
   },
   {
-   "q": "Which glassworks does the storm-watch partner of the operator Iris Prasingh reviews work at?",
+   "q": "Which glassworks does the storm-watch partner of the operator Cleo Prasingh reviews work at?",
    "category": "three-hop",
    "shape": "review-watch-glass",
    "expect": [
@@ -5231,10 +5231,10 @@
     "Cyberdyne Glassworks"
    ],
    "k": 5,
-   "note": "Iris -reviews-> Cleo -watch-> Nyla -> Cyberdyne Glassworks"
+   "note": "Cleo -reviews-> Nyla -watch-> Mario -> Cyberdyne Glassworks"
   },
   {
-   "q": "Where does the sailmaker who fires in the kiln of Cleo Prasingh's watch partner work?",
+   "q": "Where does the sailmaker who fires in the kiln of Nyla Prasingh's watch partner work?",
    "category": "three-hop",
    "shape": "watch-kiln-sails",
    "expect": [
@@ -5246,10 +5246,10 @@
     "Onyx Sailmakers"
    ],
    "k": 5,
-   "note": "Cleo -watch-> Nyla -kiln-> Mario -> Onyx Sailmakers"
+   "note": "Nyla -watch-> Mario -kiln-> Ivy -> Onyx Sailmakers"
   },
   {
-   "q": "In which parish does the printer whose covers the kiln partner of Nyla Thaappa stitches work?",
+   "q": "In which parish does the printer whose covers the kiln partner of Mario Thaappa stitches work?",
    "category": "three-hop",
    "shape": "kiln-stitch-print",
    "expect": [
@@ -5261,10 +5261,10 @@
     "Toulouse Reach"
    ],
    "k": 5,
-   "note": "Nyla -kiln-> Mario -stitches-> Ivy -> Toulouse Reach"
+   "note": "Mario -kiln-> Ivy -stitches-> Pranav -> Toulouse Reach"
   },
   {
-   "q": "Which club does the programme printer's client of the sailmaker Mario Thaappa stitches for cox?",
+   "q": "Which club does the programme printer's client of the sailmaker Ivy Thaappa stitches for cox?",
    "category": "three-hop",
    "shape": "stitch-print-cox",
    "expect": [
@@ -5276,10 +5276,10 @@
     "Halo Rowing Club"
    ],
    "k": 5,
-   "note": "Mario -stitches-> Ivy -prints-> Pranav -> Halo Rowing Club"
+   "note": "Ivy -stitches-> Pranav -prints-> Danny -> Halo Rowing Club"
   },
   {
-   "q": "At which workshop does the restorer served by the printer of Ivy Sodgari's client rent a bench?",
+   "q": "At which workshop does the restorer served by the printer of Pranav Sodgari's client rent a bench?",
    "category": "three-hop",
    "shape": "print-tune-bench",
    "expect": [
@@ -5291,10 +5291,10 @@
     "Torvik Instrument Workshop"
    ],
    "k": 5,
-   "note": "Ivy -prints-> Pranav -tunes-> Danny -> Torvik Instrument Workshop"
+   "note": "Pranav -prints-> Danny -tunes-> Josh -> Torvik Instrument Workshop"
   },
   {
-   "q": "Which hotel's market does the cheese dealer whose auction finds Danny Mohchand's tuning client trade at?",
+   "q": "Which hotel's market does the cheese dealer whose auction finds Josh Mohchand's tuning client trade at?",
    "category": "three-hop",
    "shape": "tune-restore-market",
    "expect": [
@@ -5306,10 +5306,10 @@
     "Fjordlyckan Hotel"
    ],
    "k": 5,
-   "note": "Pranav -tunes-> Danny -restores-> Josh -> Fjordlyckan Hotel"
+   "note": "Danny -tunes-> Josh -restores-> Ruhi -> Fjordlyckan Hotel"
   },
   {
-   "q": "At which co-op is the woman who buys the cheese of Josh Mohchand's restoration client stationed?",
+   "q": "At which co-op is the woman who buys the cheese of Ruhi Mohchand's restoration client stationed?",
    "category": "three-hop",
    "shape": "restore-cheese-inspect",
    "expect": [
@@ -5321,10 +5321,10 @@
     "Opal Fish Co-op"
    ],
    "k": 5,
-   "note": "Danny -restores-> Josh -delivers-> Ruhi -> Opal Fish Co-op"
+   "note": "Josh -restores-> Ruhi -delivers-> Raj -> Opal Fish Co-op"
   },
   {
-   "q": "Where does the roofer whose catch is inspected by the buyer of Josh Mohchand's cheese keep his gear?",
+   "q": "Where does the roofer whose catch is inspected by the buyer of Ruhi Mohchand's cheese keep his gear?",
    "category": "three-hop",
    "shape": "cheese-inspect-roof",
    "expect": [
@@ -5336,10 +5336,10 @@
     "Munich Cove"
    ],
    "k": 5,
-   "note": "Josh -delivers-> Ruhi -inspects-> Raj -> Munich Cove"
+   "note": "Ruhi -delivers-> Raj -inspects-> Alma -> Munich Cove"
   },
   {
-   "q": "What café does the landlady of the roofer inspected by Ruhi Trisingh run?",
+   "q": "What café does the landlady of the roofer inspected by Raj Trisingh run?",
    "category": "three-hop",
    "shape": "inspect-board-cafe",
    "expect": [
@@ -5351,10 +5351,10 @@
     "Onyx pier café"
    ],
    "k": 5,
-   "note": "Ruhi -inspects-> Raj -boards-> Zara -> Onyx pier café"
+   "note": "Raj -inspects-> Alma -boards-> Aadhya -> Onyx pier café"
   },
   {
-   "q": "Where is the customs officer who supplies the landlady of Raj Trisingh posted?",
+   "q": "Where is the customs officer who supplies the landlady of Alma Trisingh posted?",
    "category": "three-hop",
    "shape": "board-cafe-customs",
    "expect": [
@@ -5366,10 +5366,10 @@
     "Norrvik harbour"
    ],
    "k": 5,
-   "note": "Raj -boards-> Zara -buys-> Alma -> Norrvik harbour"
+   "note": "Alma -boards-> Aadhya -buys-> Lucia -> Norrvik harbour"
   },
   {
-   "q": "Which brewery does the sister-in-law of the fish seller Zara Sriappa buys from audit?",
+   "q": "Which brewery does the sister-in-law of the fish seller Aadhya Agarsri buys from audit?",
    "category": "three-hop",
    "shape": "buy-inlaw-audit",
    "expect": [
@@ -5381,10 +5381,10 @@
     "Sänka Brewery"
    ],
    "k": 5,
-   "note": "Zara -buys-> Alma -in-law-> Lucia -> Sänka Brewery"
+   "note": "Aadhya -buys-> Lucia -in-law-> Naomi -> Sänka Brewery"
   },
   {
-   "q": "Which shipping line does the skipper whose books Alma Gargvari's sister-in-law keeps hold a ticket with?",
+   "q": "Which shipping line does the skipper whose books Lucia Gargvari's sister-in-law keeps hold a ticket with?",
    "category": "three-hop",
    "shape": "inlaw-books-ticket",
    "expect": [
@@ -5396,10 +5396,10 @@
     "Vindkast Shipping"
    ],
    "k": 5,
-   "note": "Alma -in-law-> Lucia -keeps books-> Eric -> Vindkast Shipping"
+   "note": "Lucia -in-law-> Naomi -keeps books-> Avani -> Vindkast Shipping"
   },
   {
-   "q": "At which quarry does the chemist sailing convoys with the client of Lucia Gargvari run the lab?",
+   "q": "At which quarry does the chemist sailing convoys with the client of Naomi Gargvari run the lab?",
    "category": "three-hop",
    "shape": "books-convoy-quarry",
    "expect": [
@@ -5411,10 +5411,10 @@
     "Pulsar Quarry"
    ],
    "k": 5,
-   "note": "Lucia -books-> Eric -convoy-> Naomi -> Pulsar Quarry"
+   "note": "Naomi -books-> Avani -convoy-> Eamon -> Pulsar Quarry"
   },
   {
-   "q": "In which village does the fiancé of the chemist who sails convoys with Eric Manzadeh keep his forge?",
+   "q": "In which village does the fiancé of the chemist who sails convoys with Avani Zaibhai keep his forge?",
    "category": "three-hop",
    "shape": "convoy-fiance-forge",
    "expect": [
@@ -5426,10 +5426,10 @@
     "Barcelona Landing"
    ],
    "k": 5,
-   "note": "Eric -convoy-> Naomi -engaged-> Eamon -> Barcelona Landing"
+   "note": "Avani -convoy-> Eamon -engaged-> Pedro -> Barcelona Landing"
   },
   {
-   "q": "Which survey company does the manager Eva Bakpore reports to now work for?",
+   "q": "Which survey company does the manager Jenna Redgan reports to now work for?",
    "category": "updated-chain",
    "shape": "new-manager-employer",
    "expect": [
@@ -5440,13 +5440,13 @@
     "Nova Hydrographic Survey"
    ],
    "k": 5,
-   "note": "now Aarohi, was Jenna",
+   "note": "now Aria, was Dora",
    "expect_absent": [
     "a06"
    ]
   },
   {
-   "q": "Where does the person Omar Raogan answers to these days live?",
+   "q": "Where does the person Chloe Shashen answers to these days live?",
    "category": "updated-chain",
    "shape": "new-supervisor-residence",
    "expect": [
@@ -5457,13 +5457,13 @@
     "Minsk Landing"
    ],
    "k": 5,
-   "note": "now Isha, was Dora",
+   "note": "now Charlotte, was Omar",
    "expect_absent": [
     "a08"
    ]
   },
   {
-   "q": "Which ferry company employs the man Ken Jaisri currently reports to?",
+   "q": "Which ferry company employs the man Daniel Verani currently reports to?",
    "category": "updated-chain",
    "shape": "new-manager-employer-2",
    "expect": [
@@ -5474,13 +5474,13 @@
     "Halo Ferry Line"
    ],
    "k": 5,
-   "note": "now Suresh, was Daniel",
+   "note": "now Nakul, was Diego",
    "expect_absent": [
     "a05"
    ]
   },
   {
-   "q": "Which club does the supervisor Klara Sandran has now coach at?",
+   "q": "Which club does the supervisor Suki Bhatsai has now coach at?",
    "category": "updated-chain",
    "shape": "new-supervisor-club",
    "expect": [
@@ -5491,13 +5491,13 @@
     "Orion Boat Club"
    ],
    "k": 5,
-   "note": "now Henry, was Diego",
+   "note": "now Rami, was Meera",
    "expect_absent": [
     "a07"
    ]
   },
   {
-   "q": "Which brewery is audited by the accountant Daniel Gargzai answers to since the merger?",
+   "q": "Which brewery is audited by the accountant Diego Gargzai answers to since the merger?",
    "category": "updated-chain",
    "shape": "new-manager-audit",
    "expect": [
@@ -5508,13 +5508,13 @@
     "Sänka Brewery"
    ],
    "k": 5,
-   "note": "now Lucia, was Meera",
+   "note": "now Naomi, was Daniela",
    "expect_absent": [
     "a09"
    ]
   },
   {
-   "q": "Where does the doctor whom Jenna Mehappa takes orders from keep her horses?",
+   "q": "Where does the doctor whom Dora Mehappa takes orders from keep her horses?",
    "category": "updated-chain",
    "shape": "new-boss-stables",
    "expect": [
@@ -5525,13 +5525,13 @@
     "Lumen Stables"
    ],
    "k": 5,
-   "note": "now Ved, was Daniela",
+   "note": "now Ved, was Guy",
    "expect_absent": [
     "a10"
    ]
   },
   {
-   "q": "Which cinema does the committee chief Diego Mehappa answers to now project at?",
+   "q": "Which cinema does the committee chief Meera Mehappa answers to now project at?",
    "category": "updated-chain",
    "shape": "new-chair-cinema",
    "expect": [
@@ -5542,13 +5542,13 @@
     "Lyra Cinema"
    ],
    "k": 5,
-   "note": "now Charlie, was Guy",
+   "note": "now Charlie, was Aarohi",
    "expect_absent": [
     "a11"
    ]
   },
   {
-   "q": "Which mill does the sawyer whom Dora Sriwala is now hired under work at?",
+   "q": "Which mill does the sawyer whom Omar Sriwala is now hired under work at?",
    "category": "updated-chain",
    "shape": "new-hirer-mill",
    "expect": [
@@ -5559,13 +5559,13 @@
     "Sågbäck mill"
    ],
    "k": 5,
-   "note": "now Felix, was Aarohi",
+   "note": "now Felix, was Aria",
    "expect_absent": [
     "a12"
    ]
   },
   {
-   "q": "Which school does the person Meera Sriwala reports to now teach at?",
+   "q": "Which school does the person Daniela Sriwala reports to now teach at?",
    "category": "updated-chain",
    "shape": "new-head-school",
    "expect": [
@@ -5576,13 +5576,13 @@
     "Summit Lyceum"
    ],
    "k": 5,
-   "note": "now Vidya, was Aria",
+   "note": "now Vidya, was Clara",
    "expect_absent": [
     "a13"
    ]
   },
   {
-   "q": "What slip does the engineer Daniela Vohgari answers to now survey?",
+   "q": "What slip does the engineer Guy Vohgari answers to now survey?",
    "category": "updated-chain",
    "shape": "new-lead-slip",
    "expect": [
@@ -5593,13 +5593,13 @@
     "Vilnius slip"
    ],
    "k": 5,
-   "note": "now Rory, was Clara",
+   "note": "now Rory, was Vijay",
    "expect_absent": [
     "a14"
    ]
   },
   {
-   "q": "At which sawmill does the potter Isha Shadhar is overseen by now fire?",
+   "q": "At which sawmill does the potter Charlotte Tamshah is overseen by now fire?",
    "category": "updated-chain",
    "shape": "new-overseer-kiln",
    "expect": [
@@ -5610,13 +5610,13 @@
     "Beacon Sawmill"
    ],
    "k": 5,
-   "note": "now Ishan, was Vijay",
+   "note": "now Ishan, was Suresh",
    "expect_absent": [
     "a15"
    ]
   },
   {
-   "q": "In which village is the heating contractor Suresh Chanzai reports to now based?",
+   "q": "In which village is the heating contractor Nakul Chanzai reports to now based?",
    "category": "updated-chain",
    "shape": "new-lead-base",
    "expect": [
@@ -5627,13 +5627,13 @@
     "Ottawa Cove"
    ],
    "k": 5,
-   "note": "now Ahmed, was Charlotte",
+   "note": "now Ahmed, was Isaac",
    "expect_absent": [
     "a18"
    ]
   },
   {
-   "q": "Which publisher does the team lead Charlotte Chanzai answers to now work for?",
+   "q": "Which publisher does the team lead Isaac Chanzai answers to now work for?",
    "category": "updated-chain",
    "shape": "new-lead-publisher",
    "expect": [
@@ -5644,13 +5644,13 @@
     "Lyktan Publishing"
    ],
    "k": 5,
-   "note": "now Thomas, was Nakul",
+   "note": "now Thomas, was Mihir",
    "expect_absent": [
     "a19"
    ]
   },
   {
-   "q": "Which print works does the man Nakul Tamchand takes orders from now work at?",
+   "q": "Which print works does the man Mihir Tamchand takes orders from now work at?",
    "category": "updated-chain",
    "shape": "new-principal-print",
    "expect": [
@@ -5661,13 +5661,13 @@
     "Acme Print Works"
    ],
    "k": 5,
-   "note": "now Anna, was Isaac",
+   "note": "now Anna, was Iris",
    "expect_absent": [
     "a20"
    ]
   },
   {
-   "q": "Where does the chandler Isaac Tamchand reports to now live?",
+   "q": "Where does the chandler Iris Tamchand reports to now live?",
    "category": "updated-chain",
    "shape": "new-principal-town",
    "expect": [
@@ -5678,13 +5678,13 @@
     "Milan Landing"
    ],
    "k": 5,
-   "note": "now Arun, was Mihir",
+   "note": "now Trisha, was Jason",
    "expect_absent": [
     "a21"
    ]
   },
   {
-   "q": "At which harbour does the smokehouse boss Mihir Chanwala is supervised by now work?",
+   "q": "At which harbour does the smokehouse boss Jason Rajdhar is supervised by now work?",
    "category": "updated-chain",
    "shape": "new-boss-harbour",
    "expect": [
@@ -5695,13 +5695,13 @@
     "Kvarnbo harbour"
    ],
    "k": 5,
-   "note": "now Rohan, was Iris",
+   "note": "now Fiona, was Cleo",
    "expect_absent": [
     "a22"
    ]
   },
   {
-   "q": "Which club does the coach Cleo Prasingh answers to now maintain boats for?",
+   "q": "Which club does the coach Nyla Prasingh answers to now maintain boats for?",
    "category": "updated-chain",
    "shape": "new-coach-boats",
    "expect": [
@@ -5712,13 +5712,13 @@
     "Orion Boat Club"
    ],
    "k": 5,
-   "note": "now Henry, was Nyla",
+   "note": "now Rami, was Mario",
    "expect_absent": [
     "a24"
    ]
   },
   {
-   "q": "Which publisher does the catalogue lead Nyla Thaappa reports to now work for?",
+   "q": "Which publisher does the catalogue lead Mario Thaappa reports to now work for?",
    "category": "updated-chain",
    "shape": "new-catalogue-publisher",
    "expect": [
@@ -5729,13 +5729,13 @@
     "Lyktan Publishing"
    ],
    "k": 5,
-   "note": "now Thomas, was Mario",
+   "note": "now Thomas, was Ivy",
    "expect_absent": [
     "a25"
    ]
   },
   {
-   "q": "Which print works does the man Mario Thaappa takes his orders from now work at?",
+   "q": "Which print works does the man Ivy Thaappa takes his orders from now work at?",
    "category": "updated-chain",
    "shape": "new-orders-print",
    "expect": [
@@ -5746,13 +5746,13 @@
     "Acme Print Works"
    ],
    "k": 5,
-   "note": "now Anna, was Ivy",
+   "note": "now Anna, was Pranav",
    "expect_absent": [
     "a26"
    ]
   },
   {
-   "q": "At which workshop does the restorer Ivy Sodgari answers to now rent a bench?",
+   "q": "At which workshop does the restorer Pranav Sodgari answers to now rent a bench?",
    "category": "updated-chain",
    "shape": "new-plate-restorer",
    "expect": [
@@ -5763,13 +5763,13 @@
     "Torvik Instrument Workshop"
    ],
    "k": 5,
-   "note": "now Danny, was Pranav",
+   "note": "now Josh, was Danny",
    "expect_absent": [
     "a27"
    ]
   },
   {
-   "q": "At which farm does the boat owner whose hull broker is Diego Mehappa keep his hives?",
+   "q": "At which farm does the boat owner whose hull broker is Meera Mehappa keep his hives?",
    "category": "distractor",
    "shape": "surname-twin-hives",
    "expect": [
@@ -5780,13 +5780,13 @@
     "Solstice Herb Farm"
    ],
    "k": 5,
-   "note": "Mehappa twin: Jenna asked, Diego near",
+   "note": "Mehappa twin: Dora asked, Meera near",
    "expect_absent": [
     "a07"
    ]
   },
   {
-   "q": "Which harbour does the fisherman who crews with Meera Sriwala moor in?",
+   "q": "Which harbour does the fisherman who crews with Daniela Sriwala moor in?",
    "category": "distractor",
    "shape": "surname-twin-mooring",
    "expect": [
@@ -5803,7 +5803,7 @@
    ]
   },
   {
-   "q": "Which firm employs the chart maker who prepares charts alongside Guy Sodgari?",
+   "q": "Which firm employs the chart maker who prepares charts alongside Aarohi Sodgari?",
    "category": "distractor",
    "shape": "one-edit-surname-employer",
    "expect": [
@@ -5820,7 +5820,7 @@
    ]
   },
   {
-   "q": "For which survey company does the analyst sitting on Aria Bankar's grant panel work?",
+   "q": "For which survey company does the analyst sitting on Clara Bankar's grant panel work?",
    "category": "distractor",
    "shape": "surname-twin-survey",
    "expect": [
@@ -5837,7 +5837,7 @@
    ]
   },
   {
-   "q": "Which garden does the curator who is Vijay Deshvari's aunt look after?",
+   "q": "Which garden does the curator who is Suresh Deshvari's aunt look after?",
    "category": "distractor",
    "shape": "surname-twin-garden",
    "expect": [
@@ -5854,7 +5854,7 @@
    ]
   },
   {
-   "q": "Which ferry operator does the engine fitter who married Charlotte Chanzai work for?",
+   "q": "Which ferry operator does the engine fitter who married Isaac Chanzai work for?",
    "category": "distractor",
    "shape": "surname-twin-ferry",
    "expect": [
@@ -5871,7 +5871,7 @@
    ]
   },
   {
-   "q": "Which fish hall does the cook who shares Isaac Tamchand's galley shift work at?",
+   "q": "Which fish hall does the cook who shares Iris Tamchand's galley shift work at?",
    "category": "distractor",
    "shape": "surname-twin-hall",
    "expect": [
@@ -5888,7 +5888,7 @@
    ]
   },
   {
-   "q": "Which glassworks does the glass blower who shares Mario Thaappa's kiln work at?",
+   "q": "Which glassworks does the glass blower who shares Ivy Thaappa's kiln work at?",
    "category": "distractor",
    "shape": "surname-twin-glass",
    "expect": [
@@ -5905,7 +5905,7 @@
    ]
   },
   {
-   "q": "Where does the printer who produces Pranav Yadgari's programmes press her editions?",
+   "q": "Where does the printer who produces Danny Yadgari's programmes press her editions?",
    "category": "distractor",
    "shape": "inflection-twin-press",
    "expect": [
@@ -5922,7 +5922,7 @@
    ]
   },
   {
-   "q": "At which workshop does the restorer who buys through Josh Mohchand rent a bench?",
+   "q": "At which workshop does the restorer who buys through Ruhi Mohchand rent a bench?",
    "category": "distractor",
    "shape": "surname-twin-bench",
    "expect": [
@@ -5939,7 +5939,7 @@
    ]
   },
   {
-   "q": "Which co-op does the inspector who checks Raj Trisingh's catch belong to?",
+   "q": "Which co-op does the inspector who checks Alma Trisingh's catch belong to?",
    "category": "distractor",
    "shape": "surname-twin-coop",
    "expect": [
@@ -5956,7 +5956,7 @@
    ]
   },
   {
-   "q": "Where is the customs officer who is Lucia Gargvari's brother-in-law posted?",
+   "q": "Where is the customs officer who is Naomi Gargvari's brother-in-law posted?",
    "category": "distractor",
    "shape": "surname-twin-customs",
    "expect": [
@@ -5973,7 +5973,7 @@
    ]
   },
   {
-   "q": "At which quarry does the chemist engaged to Eamon Tankumar run the lab?",
+   "q": "At which quarry does the chemist engaged to Pedro Tankumar run the lab?",
    "category": "distractor",
    "shape": "surname-twin-quarry",
    "expect": [
@@ -6092,7 +6092,7 @@
    ]
   },
   {
-   "q": "Where does the courier who shares Daniel Gargzai's delivery van park overnight?",
+   "q": "Where does the courier who shares Diego Gargzai's delivery van park overnight?",
    "category": "distractor",
    "shape": "surname-twin-van",
    "expect": [
