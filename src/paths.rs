@@ -1433,6 +1433,8 @@ pub(crate) fn name_hop_on(name_hop: f64) -> bool {
 /// the residual question (the question vector minus what earlier hops already
 /// explained) and a path scores the sum, so a chain beats a single fact that
 /// matches only part of the question. Only paths of >= 2 hops are emitted.
+/// `prose_ondemand` loads bounded prose evidence per visited entity (scale
+/// gate); `prose_hops` still admits nearest-memory prose at any store size.
 #[allow(clippy::too_many_arguments)]
 pub(crate) fn search_semantic(
     db: &Db,
@@ -1441,6 +1443,7 @@ pub(crate) fn search_semantic(
     seeds: &[i64],
     anchors: &[i64],
     prose_hops: bool,
+    prose_ondemand: bool,
     nearest_memories: &[i64],
     relation_knn: &[(i64, f32)],
     vis: Visibility,
@@ -1544,6 +1547,7 @@ pub(crate) fn search_semantic(
     let mut memory_vectors: HashMap<i64, Vec<f32>> = HashMap::new();
     let mut cache: HashMap<i64, Vec<(Step, i64, Vec<f32>)>> = HashMap::new();
     let mut degree_cache: HashMap<i64, f64> = HashMap::new();
+    let mut prose_loaded: HashSet<i64> = HashSet::new();
     // Training dump (`NEOCORTEX_DUMP_HOPS=<file>`): features of every candidate.
     let dump = std::env::var("NEOCORTEX_DUMP_HOPS")
         .ok()
@@ -1552,6 +1556,45 @@ pub(crate) fn search_semantic(
     let mut edges = |entity: i64| -> Result<Vec<(Step, i64, Vec<f32>)>> {
         if let Some(hit) = cache.get(&entity) {
             return Ok(hit.clone());
+        }
+        // On-demand prose: nearest_memories seed the pool, but a multi-hop
+        // answer often lives in a prose memory that is semantically far from
+        // the question and only becomes reachable once the beam lands on the
+        // entity it mentions. Load a small bounded set per visited entity.
+        // Gated to large stores: it widens the beam and small-store scores
+        // must stay byte-identical to the pre-nc-hop3d baseline.
+        if prose_hops && prose_ondemand && prose_loaded.insert(entity) {
+            let mut p_mem = db.sql().prepare_cached(
+                "SELECT m.id,m.content,m.valid_from,m.valid_to,m.expired_at
+                 FROM mentions mn JOIN memories m ON m.id=mn.memory_id
+                 WHERE mn.entity_id=?1
+                   AND NOT EXISTS (SELECT 1 FROM relation_evidence e WHERE e.memory_id=m.id)
+                 ORDER BY m.valid_from DESC LIMIT 8",
+            )?;
+            let mut p_mentions = db
+                .sql()
+                .prepare_cached("SELECT DISTINCT entity_id FROM mentions WHERE memory_id=?1")?;
+            let mut p_rows = p_mem.query([entity])?;
+            while let Some(r) = p_rows.next()? {
+                let (id, content, from, to, expired) = (
+                    r.get::<_, i64>(0)?,
+                    r.get::<_, String>(1)?,
+                    r.get::<_, i64>(2)?,
+                    r.get::<_, Option<i64>>(3)?,
+                    r.get::<_, Option<i64>>(4)?,
+                );
+                if !vis.shows(from, to, expired) {
+                    continue;
+                }
+                let mentioned: Vec<i64> = p_mentions
+                    .query_map([id], |r| r.get(0))?
+                    .collect::<rusqlite::Result<_>>()?;
+                let others: Vec<i64> = mentioned.iter().copied().filter(|x| *x != entity).collect();
+                let bucket = prose.entry(entity).or_default();
+                if !bucket.iter().any(|(mid, _, _)| *mid == id) {
+                    bucket.push((id, content, others));
+                }
+            }
         }
         let mut out = Vec::new();
         // A chain can always continue through a small-degree bridge's own
@@ -1826,7 +1869,19 @@ pub(crate) fn search_semantic(
             .total_cmp(&a.score)
             .then(a.steps.len().cmp(&b.steps.len()))
     });
-    hits.truncate(PATH_HITS);
+    if hits.len() > PATH_HITS {
+        if prose_ondemand {
+            let mut kept: Vec<PathHit> = hits[..PATH_HITS].to_vec();
+            for hit in hits[PATH_HITS..].iter() {
+                if hit.steps.last().is_some_and(|s| s.memory.is_some()) {
+                    kept.push(hit.clone());
+                }
+            }
+            hits = kept;
+        } else {
+            hits.truncate(PATH_HITS);
+        }
+    }
     Ok(hits)
 }
 
@@ -2153,13 +2208,14 @@ pub(crate) fn evidence(db: &Db, hits: &[PathHit]) -> Result<Vec<i64>> {
     Ok(ranked.into_iter().map(|(id, _)| id).collect())
 }
 
-/// The last-hop facts of the full-depth chains, best chain first. A three-hop
-/// question is answered by the fact that finishes the chain, but that
-/// relation shares no words with the question, so at 108k it sits outside
-/// every forward channel (nc-hop3s: the gold memory lands at fused 11-17).
-/// `types` is the question's answer frame: only a chain that ends on that type
-/// is an answer chain. Shorter chains contribute nothing: a two-hop question
-/// does not need a third hop.
+/// The last-hop facts of the answer-completing chains, best chain first. A
+/// multi-hop question is answered by the fact that finishes the chain, but
+/// that fact may share no words with the question (nc-hop3s: the gold memory
+/// landed at fused 11-17 at 108k). `types` is the question's answer frame:
+/// only a chain that ends on that type is an answer chain. A relation
+/// terminal comes from a full-depth chain; a prose terminal (relation-less
+/// memory, the only place the answer is stated) is accepted from depth >= 2,
+/// because it cannot be rendered by the relation channels.
 pub(crate) fn chain_facts(
     db: &Db,
     hits: &[PathHit],
@@ -2167,12 +2223,26 @@ pub(crate) fn chain_facts(
     cutoff: i64,
     limit: usize,
 ) -> Result<Vec<FactHit>> {
-    let mut ids = Vec::new();
-    let mut seen: HashSet<i64> = HashSet::new();
+    let mut out = Vec::new();
+    let mut seen_rel: HashSet<i64> = HashSet::new();
+    let mut seen_mem: HashSet<i64> = HashSet::new();
     let mut type_st = db
         .sql()
         .prepare_cached("SELECT type FROM entities WHERE id=?1")?;
-    for hit in hits.iter().filter(|hit| hit.steps.len() >= MAX_DEPTH) {
+    let mut rel_st = db.sql().prepare_cached(
+        "SELECT COALESCE(NULLIF(r.predicate_text,''),NULLIF(p.display,''),p.canonical),
+                r.fact,r.valid_from,r.valid_to,r.expired_at,s.name,d.name,r.polarity
+         FROM relations r
+         JOIN predicates p ON p.id=r.predicate_id
+         JOIN entities s ON s.id=r.src
+         JOIN entities d ON d.id=r.dst
+         WHERE r.id=?1",
+    )?;
+    for hit in hits {
+        let depth = hit.steps.len();
+        if depth < 2 {
+            continue;
+        }
         let Some(step) = hit.steps.last() else {
             continue;
         };
@@ -2180,24 +2250,60 @@ pub(crate) fn chain_facts(
         // that ends anywhere else is a plausible path to a different question.
         let end = if step.reverse { step.src } else { step.dst };
         let kind: Option<String> = type_st.query_row([end], |r| r.get(0)).optional()?;
-        if !kind.is_some_and(|kind| types.contains(&kind.as_str())) {
+        if !kind.as_deref().is_some_and(|k| types.contains(&k)) {
             continue;
         }
-        // A containment hop is a link between names, not a fact.
         if step.relation_id == 0 {
-            continue;
+            let Some(mid) = step.memory else { continue };
+            if depth < 2 || !seen_mem.insert(mid) {
+                continue;
+            }
+            if let Some(fact) = prose_fact(db, step, cutoff)? {
+                out.push(fact);
+            }
+        } else {
+            if depth < MAX_DEPTH || !seen_rel.insert(step.relation_id) {
+                continue;
+            }
+            let Ok(mut rows) = rel_st.query(params![step.relation_id]) else {
+                continue;
+            };
+            let Some(row) = rows.next()? else { continue };
+            let (predicate, fact, valid_from, valid_to, expired, source, target, polarity) = (
+                row.get::<_, String>(0)?,
+                row.get::<_, String>(1)?,
+                row.get::<_, i64>(2)?,
+                row.get::<_, Option<i64>>(3)?,
+                row.get::<_, Option<i64>>(4)?,
+                row.get::<_, String>(5)?,
+                row.get::<_, String>(6)?,
+                row.get::<_, i64>(7)?,
+            );
+            if valid_from > cutoff {
+                continue;
+            }
+            out.push(FactHit {
+                id: step.relation_id,
+                source,
+                predicate,
+                target,
+                fact,
+                valid_from,
+                valid_to,
+                ended: expired.is_some() || valid_to.is_some_and(|v| v <= cutoff),
+                retracted: expired.is_some() && valid_to.is_none(),
+                polarity,
+                memory: false,
+                current_values: None,
+                replaced_by: None,
+                duration: None,
+            });
         }
-        if seen.insert(step.relation_id) {
-            ids.push(step.relation_id);
-        }
-        if ids.len() >= limit {
+        if out.len() >= limit {
             break;
         }
     }
-    if ids.is_empty() {
-        return Ok(Vec::new());
-    }
-    facts_by_ids(db, &ids, cutoff, limit)
+    Ok(out)
 }
 
 /// The relations along the best paths, destination hop first, ready to render
@@ -3248,6 +3354,7 @@ mod name_part_tests {
             &[seed],
             &[seed],
             true,
+            false,
             &[1],
             &super::relation_knn(db, &query).unwrap(),
             vis,
@@ -3420,6 +3527,7 @@ mod widen_tests {
             &query,
             &[noor],
             &[noor],
+            false,
             false,
             &[],
             &super::relation_knn(&db, &query).unwrap(),
@@ -3752,13 +3860,12 @@ mod chain_tests {
         }
     }
 
-    #[test]
-    fn only_a_full_depth_chain_contributes_its_terminal_memory() {
+    fn chain_db() -> (Db, i64) {
         let db = Db::open_in_memory().unwrap();
         db.sql()
             .execute(
                 "INSERT INTO entities(name,norm,type,homonym,created_at,updated_at)
-                 VALUES ('a','a','person',0,0,0),('b','b','person',0,0,0)",
+                 VALUES ('a','a','person',0,0,0),('b','b','place',0,0,0)",
                 [],
             )
             .unwrap();
@@ -3797,9 +3904,12 @@ mod chain_tests {
                 )
                 .unwrap();
         }
-        db.sql()
-            .execute("UPDATE entities SET type='place' WHERE id=2", [])
-            .unwrap();
+        (db, pid)
+    }
+
+    #[test]
+    fn only_a_full_depth_chain_contributes_its_terminal_memory() {
+        let (db, _) = chain_db();
         let two = hit(vec![step(1), step(2)]);
         let three = hit(vec![step(1), step(2), step(3)]);
         let out = chain_facts(&db, &[two, three.clone()], &["place"], 0, 2).unwrap();
@@ -3815,5 +3925,67 @@ mod chain_tests {
                 .is_empty(),
             "a chain that ends on another type is not an answer chain"
         );
+    }
+
+    #[test]
+    fn a_prose_terminal_completes_a_full_depth_chain() {
+        let (db, _pid) = chain_db();
+        // A relation-less prose memory at the end of a 3-hop chain: the
+        // memory is the answer but has no relation row, so relation-only
+        // rendering cannot emit it.
+        db.sql()
+            .execute(
+                "INSERT INTO memories(id,content,kind,created_at,valid_from,content_hash)
+                 VALUES (200,'a lives in b','fact',0,0,'m200')",
+                [],
+            )
+            .unwrap();
+        let prose = Step {
+            relation_id: 0,
+            src: 1,
+            dst: 2,
+            predicate: String::new(),
+            fact: "a lives in b".into(),
+            reverse: false,
+            matched: 0,
+            memory: Some(200),
+        };
+        let three = hit(vec![step(1), step(2), prose]);
+        let out = chain_facts(&db, &[three], &["place"], 0, 2).unwrap();
+        assert_eq!(out.len(), 1, "prose terminal should be rendered: {out:?}");
+        assert_eq!(out[0].id, 200);
+        assert!(out[0].memory, "prose terminal is a memory fact");
+        assert_eq!(out[0].target, "b");
+    }
+
+    #[test]
+    fn a_prose_terminal_completes_a_two_hop_chain() {
+        let (db, _pid) = chain_db();
+        db.sql()
+            .execute(
+                "INSERT INTO memories(id,content,kind,created_at,valid_from,content_hash)
+                 VALUES (201,'a lives in b','fact',0,0,'m201')",
+                [],
+            )
+            .unwrap();
+        let prose = Step {
+            relation_id: 0,
+            src: 1,
+            dst: 2,
+            predicate: String::new(),
+            fact: "a lives in b".into(),
+            reverse: false,
+            matched: 0,
+            memory: Some(201),
+        };
+        let two = hit(vec![step(1), prose]);
+        let out = chain_facts(&db, &[two], &["place"], 0, 2).unwrap();
+        assert_eq!(
+            out.len(),
+            1,
+            "depth-2 prose terminal should render: {out:?}"
+        );
+        assert_eq!(out[0].id, 201);
+        assert!(out[0].memory);
     }
 }
